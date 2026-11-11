@@ -14,7 +14,7 @@
 
 ---
 
-Navegue pelo sistema de arquivos da máquina host de dentro do Harness: listagens de diretórios com tipos, tamanhos e horários de modificação, prévias de arquivos de texto e criação de pastas. Toda leitura passa pelo canal Remote Host/Client, o mesmo limite que as ferramentas de sistema de arquivos do próprio agente usam. Os arquivos podem ser baixados para o navegador e as imagens são pré-visualizadas na própria página. Os arquivos também podem ser enviados para o diretório aberto.
+Navegue pelo sistema de arquivos da máquina host de dentro do Harness: listagens de diretórios com tipos, tamanhos e horários de modificação, prévias de arquivos de texto e criação de pastas. Toda leitura passa pelo canal Remote Host/Client, o mesmo limite que as ferramentas de sistema de arquivos do próprio agente usam. Os arquivos podem ser baixados para o navegador e as imagens são pré-visualizadas na própria página. Os arquivos também podem ser enviados para o diretório aberto. Os arquivos podem ser arrastados direto para o painel, o painel lê os primeiros bytes de um arquivo para saber o que ele realmente é, e o diretório aberto pode ser contado e exportado.
 
 ![Painel de arquivos do host](assets/screenshot-1.png)
 
@@ -30,6 +30,12 @@ Navegue pelo sistema de arquivos da máquina host de dentro do Harness: listagen
 | Criação de pastas | Cria um subdiretório de um único segmento dentro do diretório atual |
 | Interface multilíngue | Todo o texto visível passa por `ctx.locale`; o painel traz doze idiomas e segue o idioma da interface |
 | Envio de arquivo | Envia um arquivo do navegador para o diretório aberto, em uma chamada Remote que carrega os bytes |
+| Enviar arrastando | Recebe os arquivos e pastas soltos no painel e os grava no diretório aberto |
+| Detecção de conteúdo | Lê os primeiros bytes de um arquivo: uma imagem renomeada continua sendo imagem e um texto sem extensão continua sendo texto |
+| Envios seguros | Os mesmos bytes nunca são gravados duas vezes: um envio que repete o que já está fica como está, e os bytes diferentes são gravados ao lado com o primeiro nome livre |
+| Resumo do diretório | Conta os arquivos, as pastas e os bytes do diretório aberto e mostra quais tipos de arquivo ocupam espaço |
+| Exportar a lista | Grava a lista aberta em um arquivo CSV ou JSON que o navegador baixa |
+| Quebrar linhas longas | Um botão na visualização quebra as linhas longas; o navegador lembra a escolha |
 
 ## Instalação
 
@@ -93,7 +99,9 @@ A **metade Host** fornece um serviço `ctx.hostFiles` e marca seus verbos para o
 | `stat(path, signal)` | `path` | `{ path, kind, size, modified, mime }` |
 | `read(path, signal)` | `path` | `{ path, size, modified, binary, truncated, text }` |
 | `mkdir(path, name, signal)` | `path`, `name` | `{ path }` |
-| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, size }` |
+| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, name, size, deduplicated }` |
+| `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
+| `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | O maior arquivo que um download pode transportar |
 
 `signal` precisa ser o último parâmetro: o gateway analisa a assinatura do método com `Function.prototype.toString()` para derivar os parâmetros do fio, e uma assinatura quebrada faz a chamada falhar.
@@ -124,7 +132,7 @@ A **metade Client** escreve à mão uma contribuição Remote do Typert, a monta
 ## Permissões e limites
 
 - O plugin lê o sistema de arquivos do host com os **privilégios do próprio processo do Harness**: ele pode ler tudo o que a conta que o executa consegue ler. Isso é inerente ao que é um explorador de arquivos do host, portanto habilite-o apenas em máquinas e contas em que você confia.
-- O plugin é **somente leitura, além de criar pastas e receber arquivos enviados**. Ele não modifica, não apaga e não renomeia um arquivo que já existe, e um envio nunca substitui um arquivo.
+- O plugin é **somente leitura, além de criar pastas e enviar arquivos**. Ele não modifica, não apaga e não renomeia um arquivo que já existe: um envio nunca substitui um arquivo com o mesmo nome, ele é gravado ao lado com um nome livre.
 - Uma listagem retorna no máximo 2000 entradas, e uma prévia lê no máximo 256 KiB.
 - Um download transporta no máximo o limite de bytes de anexos do Harness (20 MiB por padrão); ao ultrapassar, o painel explica o motivo antes.
 

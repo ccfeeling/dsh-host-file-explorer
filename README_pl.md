@@ -14,7 +14,7 @@
 
 ---
 
-Przeglądaj system plików maszyny Host z wnętrza Harness: listy katalogów z rodzajami, rozmiarami i czasami modyfikacji, podgląd plików tekstowych oraz tworzenie folderów. Każdy odczyt przechodzi przez kanał Remote Host/Client — tę samą granicę, której używają własne narzędzia systemu plików agenta. Pliki można pobrać do przeglądarki, a obrazy wyświetlać w miejscu. Pliki można też wgrać do otwartego katalogu.
+Przeglądaj system plików maszyny Host z wnętrza Harness: listy katalogów z rodzajami, rozmiarami i czasami modyfikacji, podgląd plików tekstowych oraz tworzenie folderów. Każdy odczyt przechodzi przez kanał Remote Host/Client — tę samą granicę, której używają własne narzędzia systemu plików agenta. Pliki można pobrać do przeglądarki, a obrazy wyświetlać w miejscu. Pliki można też wgrać do otwartego katalogu. Pliki można przeciągnąć wprost na panel, panel czyta pierwsze bajty pliku i wie, co on naprawdę zawiera, a otwarty katalog można policzyć i wyeksportować.
 
 ![Пanel plików hosta](assets/screenshot-1.png)
 
@@ -30,6 +30,12 @@ Przeglądaj system plików maszyny Host z wnętrza Harness: listy katalogów z r
 | Tworzenie folderów | Tworzy podkatalog jednopoziomowy w bieżącym katalogu |
 | Interfejs wielojęzyczny | Każdy widoczny tekst przechodzi przez `ctx.locale`; panel ma dwanaście języków i podąża za językiem interfejsu |
 | Wgrywanie pliku | Wysyła plik z przeglądarki do otwartego katalogu jednym wywołaniem Remote przenoszącym bajty |
+| Przesyłanie przeciąganiem | Przyjmuje pliki i foldery upuszczone na panel i zapisuje je w otwartym katalogu |
+| Rozpoznawanie zawartości | Czyta pierwsze bajty pliku: obraz po zmianie nazwy pozostaje obrazem, a tekst bez rozszerzenia pozostaje tekstem |
+| Bezpieczne przesyłanie | Te same bajty nie są zapisywane dwa razy: przesłanie powtarzające to, co już jest, zostaje na miejscu, a inne bajty trafiają obok pod pierwszą wolną nazwą |
+| Podsumowanie katalogu | Liczy pliki, foldery i bajty otwartego katalogu oraz pokazuje, jakie typy plików zajmują miejsce |
+| Eksport listy | Zapisuje otwartą listę w pliku CSV lub JSON, który pobiera przeglądarka |
+| Zawijanie długich wierszy | Przełącznik w podglądzie zawija długie wiersze; przeglądarka zapamiętuje wybór |
 
 ## Instalacja
 
@@ -93,7 +99,9 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 | `stat(path, signal)` | `path` | `{ path, kind, size, modified, mime }` |
 | `read(path, signal)` | `path` | `{ path, size, modified, binary, truncated, text }` |
 | `mkdir(path, name, signal)` | `path`, `name` | `{ path }` |
-| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, size }` |
+| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, name, size, deduplicated }` |
+| `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
+| `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | Największy plik, jaki jedno pobranie może przenieść |
 
 `signal` musi być ostatnim parametrem: brama parsuje sygnaturę metody za pomocą `Function.prototype.toString()`, aby wyznaczyć parametry przesyłane po łączu, a uszkodzona sygnatura powoduje niepowodzenie wywołania.
@@ -124,7 +132,7 @@ Jedna odpowiedź jest ograniczona limitem bajtów załączników Harness (domyś
 ## Uprawnienia i granice
 
 - Plugin czyta system plików hosta z **uprawnieniami samego procesu Harness**: może odczytać wszystko, co może odczytać konto, które go uruchamia. To jest nieodłączne od natury eksploratora plików hosta, więc włączaj go tylko na maszynach i kontach, którym ufasz.
-- Wtyczka **tylko odczytuje, a także tworzy katalogi i przyjmuje wgrane pliki**. Nie modyfikuje, nie usuwa i nie zmienia nazwy istniejącego pliku, a wgranie nigdy go nie nadpisuje.
+- Wtyczka **tylko odczytuje, a poza tym tworzy foldery i przyjmuje pliki**. Nie modyfikuje, nie usuwa i nie zmienia nazwy istniejącego pliku: przesłanie nigdy nie zastępuje pliku o tej samej nazwie, lecz trafia obok pod wolną nazwą.
 - Jedno listowanie zwraca najwyżej 2000 wpisów, a jeden podgląd odczytuje najwyżej 256 KiB.
 - Jedno pobranie przenosi najwyżej limit bajtów załączników Harness (domyślnie 20 MiB); przy przekroczeniu panel najpierw wyjaśnia powód.
 

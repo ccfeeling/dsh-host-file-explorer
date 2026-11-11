@@ -14,7 +14,7 @@
 
 ---
 
-Durchsuchen Sie das Dateisystem des Host-Rechners direkt aus dem Harness heraus: Verzeichnislisten mit Arten, Größen und Änderungszeiten, Vorschauen von Textdateien und das Anlegen von Ordnern. Jeder Lesezugriff läuft über den Host/Client Remote-Kanal – dieselbe Grenze, die auch die eigenen Dateisystem-Tools des Agenten verwenden. Dateien lassen sich in den Browser herunterladen, Bilder werden direkt in der Leiste angezeigt. Dateien lassen sich außerdem in den geöffneten Ordner hochladen.
+Durchsuchen Sie das Dateisystem des Host-Rechners direkt aus dem Harness heraus: Verzeichnislisten mit Arten, Größen und Änderungszeiten, Vorschauen von Textdateien und das Anlegen von Ordnern. Jeder Lesezugriff läuft über den Host/Client Remote-Kanal – dieselbe Grenze, die auch die eigenen Dateisystem-Tools des Agenten verwenden. Dateien lassen sich in den Browser herunterladen, Bilder werden direkt in der Leiste angezeigt. Dateien lassen sich außerdem in den geöffneten Ordner hochladen. Dateien lassen sich direkt auf das Panel ziehen, das Panel liest die ersten Bytes einer Datei und erkennt, was sie wirklich enthält, und das geöffnete Verzeichnis lässt sich zählen und exportieren.
 
 ![Host-Dateien-Bereich](assets/screenshot-1.png)
 
@@ -30,6 +30,12 @@ Durchsuchen Sie das Dateisystem des Host-Rechners direkt aus dem Harness heraus:
 | Ordneranlage | Erstellt ein einstufiges Unterverzeichnis im aktuellen Verzeichnis |
 | Mehrsprachige Oberfläche | Jeder sichtbare Text läuft durch `ctx.locale`; das Panel bringt zwölf Sprachen mit und folgt der Sprache der Oberfläche |
 | Datei-Upload | Sendet eine Datei aus dem Browser in den geöffneten Ordner, als ein Remote-Aufruf, der die Bytes mitführt |
+| Hochladen per Ziehen | Übernimmt die auf das Panel gezogenen Dateien und Ordner und schreibt sie in das geöffnete Verzeichnis |
+| Inhaltserkennung | Liest die ersten Bytes einer Datei: ein umbenanntes Bild bleibt ein Bild, eine Textdatei ohne Endung bleibt Text |
+| Sicheres Hochladen | Dieselben Bytes werden nie zweimal geschrieben: ein Upload, der das Vorhandene wiederholt, bleibt liegen, und abweichende Bytes werden daneben unter dem ersten freien Namen geschrieben |
+| Verzeichnisüberblick | Zählt Dateien, Ordner und Bytes des geöffneten Verzeichnisses und zeigt, welche Dateitypen Platz brauchen |
+| Liste exportieren | Schreibt die offene Liste in eine CSV- oder JSON-Datei, die der Browser herunterlädt |
+| Lange Zeilen umbrechen | Eine Umschaltung in der Vorschau bricht lange Zeilen um; der Browser merkt sich die Wahl |
 
 ## Installation
 
@@ -93,7 +99,9 @@ Die **Host-Hälfte** stellt einen `ctx.hostFiles`-Service bereit und markiert de
 | `stat(path, signal)` | `path` | `{ path, kind, size, modified, mime }` |
 | `read(path, signal)` | `path` | `{ path, size, modified, binary, truncated, text }` |
 | `mkdir(path, name, signal)` | `path`, `name` | `{ path }` |
-| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, size }` |
+| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, name, size, deduplicated }` |
+| `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
+| `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | Die größte Datei, die ein Download tragen darf |
 
 `signal` muss der letzte Parameter sein: Das Gateway parst die Methodensignatur mit `Function.prototype.toString()`, um die Wire-Parameter abzuleiten, und eine fehlerhafte Signatur lässt den Aufruf scheitern.
@@ -124,7 +132,7 @@ Die **Client-Hälfte** schreibt einen Typert-Remote-Beitrag von Hand, bindet ihn
 ## Berechtigungen und Grenzen
 
 - Das plugin liest das Dateisystem des Hosts mit den **Rechten des Harness-Prozesses selbst**: Es kann alles lesen, was das Konto, das ihn ausführt, lesen kann. Das liegt im Wesen eines Host-Dateiexplorers, aktivieren Sie ihn daher nur auf Rechnern und Konten, denen Sie vertrauen.
-- Das Plugin ist **nur lesend, dazu das Anlegen von Ordnern und das Hochladen von Dateien**. Es ändert, löscht oder benennt keine vorhandene Datei um, und ein Upload ersetzt niemals eine Datei.
+- Das Plugin ist **nur lesend, dazu das Anlegen von Ordnern und das Hochladen von Dateien**. Es kann eine vorhandene Datei weder ändern noch löschen oder umbenennen: ein Upload ersetzt nie eine gleichnamige Datei, sondern wird daneben unter einem freien Namen geschrieben.
 - Eine Liste liefert höchstens 2000 Einträge, und eine Vorschau liest höchstens 256 KiB.
 - Ein Download trägt höchstens das Anhangs-Byte-Limit des Harness (standardmäßig 20 MiB); bei Überschreitung erklärt die Leiste zuerst den Grund.
 

@@ -14,7 +14,7 @@
 
 ---
 
-Sfoglia il file system della macchina host dall'interno dell'Harness: elenchi di directory con tipo, dimensione e data di modifica, anteprime dei file di testo e creazione di cartelle. Ogni lettura passa dal canale Remote Host/Client, lo stesso confine che usano gli strumenti del file system dell'agente stesso. I file si possono scaricare nel browser e le immagini si visualizzano direttamente nel riquadro. I file possono anche essere caricati nella cartella aperta.
+Sfoglia il file system della macchina host dall'interno dell'Harness: elenchi di directory con tipo, dimensione e data di modifica, anteprime dei file di testo e creazione di cartelle. Ogni lettura passa dal canale Remote Host/Client, lo stesso confine che usano gli strumenti del file system dell'agente stesso. I file si possono scaricare nel browser e le immagini si visualizzano direttamente nel riquadro. I file possono anche essere caricati nella cartella aperta. I file si possono trascinare direttamente sul pannello, il pannello legge i primi byte di un file per capire che cosa contiene davvero, e la cartella aperta si può contare ed esportare.
 
 ![Pannello dei file dell’host](assets/screenshot-1.png)
 
@@ -30,6 +30,12 @@ Sfoglia il file system della macchina host dall'interno dell'Harness: elenchi di
 | Creazione di cartelle | Crea una sottodirectory a un solo segmento dentro la directory corrente |
 | Interfaccia multilingue | Ogni testo visibile passa per `ctx.locale`; il pannello porta con sé dodici lingue e segue la lingua dell’interfaccia |
 | Caricamento file | Invia un file dal browser alla cartella aperta, in una chiamata Remote che porta con sé i byte |
+| Caricamento trascinando | Prende i file e le cartelle rilasciati sul pannello e li scrive nella cartella aperta |
+| Riconoscimento del contenuto | Legge i primi byte di un file: un'immagine rinominata resta un'immagine e un testo senza estensione resta testo |
+| Caricamenti sicuri | Gli stessi byte non vengono mai scritti due volte: un caricamento che ripete ciò che c'è già resta dov'è, e byte diversi vengono scritti accanto con il primo nome libero |
+| Riepilogo della cartella | Conta file, cartelle e byte della cartella aperta e mostra quali tipi di file occupano spazio |
+| Esportazione dell'elenco | Scrive l'elenco aperto in un file CSV o JSON che il browser scarica |
+| Manda a capo le righe lunghe | Un interruttore nell'anteprima manda a capo le righe lunghe; il browser ricorda la scelta |
 
 ## Installazione
 
@@ -93,7 +99,9 @@ La **metà Host** fornisce il servizio `ctx.hostFiles` e contrassegna i suoi ver
 | `stat(path, signal)` | `path` | `{ path, kind, size, modified, mime }` |
 | `read(path, signal)` | `path` | `{ path, size, modified, binary, truncated, text }` |
 | `mkdir(path, name, signal)` | `path`, `name` | `{ path }` |
-| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, size }` |
+| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, name, size, deduplicated }` |
+| `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
+| `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | Il file più grande che un download può trasportare |
 
 `signal` deve essere l'ultimo parametro: il gateway analizza la firma del metodo con `Function.prototype.toString()` per ricavare i parametri sul filo e una firma malformata fa fallire la chiamata.
@@ -124,7 +132,7 @@ La **metà Client** scrive a mano un contributo Typert Remote, lo monta con `ctx
 ## Permessi e confini
 
 - Il plugin legge il file system dell'host con i **privilegi del processo Harness stesso**: può leggere tutto ciò che l'account che lo esegue è in grado di leggere. Questo è intrinseco a ciò che un esploratore di file dell'host è, quindi abilitalo solo su macchine e account di cui ti fidi.
-- Il plugin è **in sola lettura, più la creazione di cartelle e il caricamento di file**. Non modifica, non elimina e non rinomina un file già presente, e un caricamento non sostituisce mai un file.
+- Il plugin è **in sola lettura, e in più crea cartelle e accetta file**. Non modifica, non elimina e non rinomina un file che esiste già: un caricamento non sostituisce mai un file omonimo, ma viene scritto accanto con un nome libero.
 - Un elenco restituisce al massimo 2000 voci e un'anteprima legge al massimo 256 KiB.
 - Un download trasporta al massimo il limite di byte degli allegati di Harness (20 MiB per impostazione predefinita); se lo supera, il riquadro spiega prima il motivo.
 

@@ -14,7 +14,7 @@
 
 ---
 
-Parcourez le système de fichiers de la machine Host depuis le Harness : listes de répertoires avec types, tailles et dates de modification, aperçus de fichiers texte et création de dossiers. Chaque lecture passe par le canal Remote Host/Client, la même frontière que celle qu'utilisent les outils de système de fichiers de l'agent lui-même. Les fichiers peuvent être téléchargés dans le navigateur, et les images sont prévisualisées directement. Les fichiers peuvent aussi être téléversés dans le dossier ouvert.
+Parcourez le système de fichiers de la machine Host depuis le Harness : listes de répertoires avec types, tailles et dates de modification, aperçus de fichiers texte et création de dossiers. Chaque lecture passe par le canal Remote Host/Client, la même frontière que celle qu'utilisent les outils de système de fichiers de l'agent lui-même. Les fichiers peuvent être téléchargés dans le navigateur, et les images sont prévisualisées directement. Les fichiers peuvent aussi être téléversés dans le dossier ouvert. Les fichiers peuvent être déposés directement sur le panneau, le panneau lit les premiers octets d’un fichier pour savoir ce qu’il contient vraiment, et le dossier ouvert peut être compté et exporté.
 
 ![Panneau des fichiers de l’hôte](assets/screenshot-1.png)
 
@@ -30,6 +30,12 @@ Parcourez le système de fichiers de la machine Host depuis le Harness : listes 
 | Création de dossier | Crée un sous-répertoire à un seul niveau dans le répertoire courant |
 | Interface multilingue | Chaque texte visible passe par `ctx.locale` ; le panneau embarque douze langues et suit la langue de l’interface |
 | Téléversement de fichier | Envoie un fichier du navigateur vers le dossier ouvert, en un appel Remote qui porte les octets |
+| Téléversement par dépôt | Prend les fichiers et dossiers déposés sur le panneau et les écrit dans le dossier ouvert |
+| Détection du contenu | Lit les premiers octets d’un fichier : une image renommée reste une image, un texte sans extension reste du texte |
+| Téléversements sûrs | Les mêmes octets ne sont jamais écrits deux fois : un téléversement qui répète ce qui est déjà là est laissé en place, et des octets différents sont écrits à côté sous le premier nom libre |
+| Aperçu du dossier | Compte les fichiers, les dossiers et les octets du dossier ouvert et montre quels types de fichiers occupent l’espace |
+| Export de la liste | Écrit la liste ouverte dans un fichier CSV ou JSON que le navigateur télécharge |
+| Retour à la ligne | Un bouton dans l’aperçu replie les lignes longues ; le navigateur retient le choix |
 
 ## Installation
 
@@ -93,7 +99,9 @@ La **moitié Host** fournit un service `ctx.hostFiles` et marque ses verbes pour
 | `stat(path, signal)` | `path` | `{ path, kind, size, modified, mime }` |
 | `read(path, signal)` | `path` | `{ path, size, modified, binary, truncated, text }` |
 | `mkdir(path, name, signal)` | `path`, `name` | `{ path }` |
-| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, size }` |
+| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, name, size, deduplicated }` |
+| `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
+| `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | Le plus grand fichier qu'un téléchargement peut transporter |
 
 `signal` doit être le dernier paramètre : la passerelle analyse la signature de la méthode avec `Function.prototype.toString()` pour en déduire les paramètres transmis, et une signature incorrecte fait échouer l'appel.
@@ -124,7 +132,7 @@ La **moitié Client** écrit à la main une contribution Remote Typert, la monte
 ## Permissions et limites
 
 - Le plugin lit le système de fichiers de la machine Host avec les **privilèges du processus Harness lui-même** : il peut lire tout ce que le compte qui l'exécute peut lire. C'est inhérent à ce qu'est un explorateur de fichiers Host, donc ne l'activez que sur les machines et les comptes de confiance.
-- Le plugin est **en lecture seule, plus la création de dossiers et le téléversement de fichiers**. Il ne modifie, ne supprime et ne renomme aucun fichier existant, et un téléversement ne remplace jamais un fichier.
+- Le plugin est **en lecture seule, et crée des dossiers et accepte des fichiers**. Il ne modifie, ne supprime et ne renomme aucun fichier existant : un téléversement ne remplace jamais un fichier du même nom, il est écrit à côté sous un nom libre.
 - Un listage renvoie au plus 2000 entrées, et un aperçu lit au plus 256 KiB.
 - Un téléchargement transporte au plus la limite d'octets des pièces jointes du Harness (20 Mio par défaut) ; au-delà, le panneau explique d'abord pourquoi.
 

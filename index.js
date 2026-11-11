@@ -15,6 +15,7 @@
  * with no dependency of its own and the marker shape stays pinned to the
  * protocol version this Harness runs.
  */
+import { createHash } from 'node:crypto';
 import { mkdir as makeDirectory, open, readdir, stat as statPath, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join, parse, resolve } from 'node:path';
@@ -34,6 +35,34 @@ const MAX_ENTRIES = 2000;
 
 /** The largest file prefix one preview reads. */
 const MAX_PREVIEW_BYTES = 256 * 1024;
+
+/**
+ * The bytes one content probe reads.
+ *
+ * Every container this sniffer knows is recognised by its first bytes, so a
+ * short head is enough; a kilobyte would only slow the probe down.
+ */
+const SNIFF_BYTES = 512;
+
+/**
+ * The kinds a content probe reports.
+ *
+ * The page needs three answers, not one: a picture is shown as a picture, a
+ * text file is shown as text, and everything else says so instead of
+ * printing noise.
+ */
+const KIND_IMAGE = 'image';
+const KIND_TEXT = 'text';
+const KIND_BINARY = 'binary';
+
+/**
+ * How many free names one upload may try before it gives up.
+ *
+ * A name is only taken when another file already holds it, so the walk ends
+ * at the first free name; the bound only keeps a pathological directory from
+ * turning one upload into an endless search.
+ */
+const MAX_NAME_ATTEMPTS = 1000;
 
 /**
  * The byte limit the browser's file route enforces, when no attachment
@@ -106,6 +135,122 @@ const KIND_OTHER = 'other';
 function mimeFor(name) {
   const extension = parse(String(name)).ext.toLowerCase();
   return MIME_TYPES[extension];
+}
+
+/**
+ * The container signatures the sniffer knows.
+ *
+ * Each entry lists the bytes that start the file and the content type they
+ * imply. The order is the order of the checks: the more specific containers
+ * come first, so a ZIP that is really an Office document is still a ZIP.
+ */
+const SIGNATURES = [
+  { bytes: [0x89, 0x50, 0x4e, 0x47], kind: KIND_IMAGE, mime: 'image/png' },
+  { bytes: [0xff, 0xd8, 0xff], kind: KIND_IMAGE, mime: 'image/jpeg' },
+  { bytes: [0x47, 0x49, 0x46, 0x38], kind: KIND_IMAGE, mime: 'image/gif' },
+  { bytes: [0x42, 0x4d], kind: KIND_IMAGE, mime: 'image/bmp' },
+  { bytes: [0x00, 0x00, 0x01, 0x00], kind: KIND_IMAGE, mime: 'image/x-icon' },
+  { bytes: [0x49, 0x49, 0x2a, 0x00], kind: KIND_IMAGE, mime: 'image/tiff' },
+  { bytes: [0x4d, 0x4d, 0x00, 0x2a], kind: KIND_IMAGE, mime: 'image/tiff' },
+  { bytes: [0x25, 0x50, 0x44, 0x46], kind: KIND_BINARY, mime: 'application/pdf' },
+  { bytes: [0x50, 0x4b, 0x03, 0x04], kind: KIND_BINARY, mime: 'application/zip' },
+  { bytes: [0x1f, 0x8b], kind: KIND_BINARY, mime: 'application/gzip' },
+  { bytes: [0x49, 0x44, 0x33], kind: KIND_BINARY, mime: 'audio/mpeg' },
+  { bytes: [0x4f, 0x67, 0x67, 0x53], kind: KIND_BINARY, mime: 'audio/ogg' },
+];
+
+/**
+ * Whether one head starts with the given bytes.
+ *
+ * @param head - the file's leading bytes.
+ * @param bytes - the signature to look for.
+ * @param offset - where the signature starts in the head.
+ * @returns true when the head carries the signature.
+ */
+function startsWith(head, bytes, offset = 0) {
+  if (head.length < offset + bytes.length) return false;
+  for (let index = 0; index < bytes.length; index += 1) {
+    if (head[offset + index] !== bytes[index]) return false;
+  }
+  return true;
+}
+
+/**
+ * The content type one file's leading bytes imply.
+ *
+ * The bytes decide, never the name: a picture that was renamed to `.txt` is
+ * still a picture, and a text file with no extension at all is still text.
+ * Content that matches no signature is text when it decodes as UTF-8 without
+ * a NUL byte, and binary otherwise.
+ *
+ * @param head - the file's leading bytes.
+ * @returns the content type and the kind of content the file holds.
+ */
+function sniff(head) {
+  for (const signature of SIGNATURES) {
+    if (startsWith(head, signature.bytes)) return { kind: signature.kind, mime: signature.mime };
+  }
+  if (startsWith(head, [0x52, 0x49, 0x46, 0x46])) {
+    if (startsWith(head, [0x57, 0x45, 0x42, 0x50], 8)) return { kind: KIND_IMAGE, mime: 'image/webp' };
+    if (startsWith(head, [0x57, 0x41, 0x56, 0x45], 8)) return { kind: KIND_BINARY, mime: 'audio/wav' };
+  }
+  if (startsWith(head, [0x66, 0x74, 0x79, 0x70], 4)) {
+    const brand = head.subarray(8, 12).toString('latin1');
+    if (brand === 'avif' || brand === 'avis') return { kind: KIND_IMAGE, mime: 'image/avif' };
+    if (brand === 'heic' || brand === 'heix' || brand === 'mif1') return { kind: KIND_IMAGE, mime: 'image/heic' };
+    return { kind: KIND_BINARY, mime: 'video/mp4' };
+  }
+  const text = head.toString('utf8');
+  if (text.startsWith('<svg') || (text.startsWith('<?xml') && text.includes('<svg'))) {
+    return { kind: KIND_IMAGE, mime: 'image/svg+xml' };
+  }
+  if (head.includes(0)) return { kind: KIND_BINARY, mime: undefined };
+  try {
+    new TextDecoder('utf-8', { fatal: true }).decode(head);
+    return { kind: KIND_TEXT, mime: 'text/plain' };
+  } catch {
+    // The head may have been cut in the middle of a character; a shorter head
+    // that decodes is still text.
+  }
+  try {
+    new TextDecoder('utf-8', { fatal: true }).decode(head.subarray(0, Math.max(0, head.length - 3)));
+    return { kind: KIND_TEXT, mime: 'text/plain' };
+  } catch {
+    return { kind: KIND_BINARY, mime: undefined };
+  }
+}
+
+/**
+ * The fingerprint of one file's bytes.
+ *
+ * Two files with the same fingerprint hold the same content, which is what
+ * lets an upload recognise the file that is already there.
+ *
+ * @param bytes - the file's bytes.
+ * @returns the fingerprint, as hexadecimal.
+ */
+function fingerprint(bytes) {
+  return createHash('sha256').update(bytes).digest('hex');
+}
+
+/**
+ * One file name, free of path syntax.
+ *
+ * The name has to stay a single path segment, which keeps the target inside
+ * the directory the page is showing. Control characters are stripped, so a
+ * name that a file system would refuse never reaches the write.
+ *
+ * @param name - the name the caller gave.
+ * @returns the name to write under.
+ */
+function safeSegment(name) {
+  if (typeof name !== 'string') throw new Error('the upload carries no name');
+  const cleaned = name.replace(/[\u0000-\u001f\u007f]/g, '').trim();
+  if (cleaned === '' || cleaned === '.' || cleaned === '..' || /[/\\]/.test(cleaned)) {
+    throw new Error(`"${String(name)}" is not a single path segment`);
+  }
+  if (cleaned.length > 200) throw new Error(`"${String(name)}" is too long a file name`);
+  return cleaned;
 }
 
 /**
@@ -264,6 +409,34 @@ class HostFiles {
   }
 
   /**
+   * What one file holds, judged by its bytes.
+   *
+   * The name of a file says what its owner meant it to be; the bytes say
+   * what it is. The page asks this before it previews a file, so a picture
+   * that was renamed is still shown as a picture, and a text file without an
+   * extension is still shown as text.
+   *
+   * @param path - the file to probe.
+   * @param signal - caller lifetime.
+   * @returns the file's kind, content type, size, and modification time.
+   */
+  async inspect(path, signal) {
+    const target = this.resolve(path);
+    const info = await statPath(target);
+    if (!info.isFile()) throw new Error(`"${target}" is not a regular file`);
+    if (signal?.aborted === true) throw new Error('the probe was cancelled');
+    const handle = await open(target, 'r');
+    try {
+      const buffer = Buffer.alloc(SNIFF_BYTES);
+      const { bytesRead } = await handle.read(buffer, 0, SNIFF_BYTES, 0);
+      const { kind, mime } = sniff(buffer.subarray(0, bytesRead));
+      return { path: target, kind, mime, size: info.size, modified: info.mtimeMs };
+    } finally {
+      await handle.close();
+    }
+  }
+
+  /**
    * Create one directory inside another.
    *
    * @param path - the parent directory.
@@ -283,34 +456,143 @@ class HostFiles {
   }
 
   /**
+   * Create one directory inside another, with the directories above it.
+   *
+   * A dropped folder arrives as a path of segments, and the tree it holds has
+   * to exist before its files can be written into it. The segments are read
+   * as names, never as a path: a segment that tries to climb out of the
+   * directory is dropped.
+   *
+   * @param path - the parent directory.
+   * @param relative - the segments of the directory to create.
+   * @param signal - caller lifetime.
+   * @returns the created directory's absolute path.
+   */
+  async mkdirp(path, relative, signal) {
+    const parent = await this.resolveDirectory(path);
+    const segments = String(relative ?? '')
+      .split('/')
+      .filter((segment) => segment !== '' && segment !== '.' && segment !== '..');
+    if (segments.length === 0) return { path: parent };
+    if (signal?.aborted === true) throw new Error('the creation was cancelled');
+    const target = join(parent, ...segments);
+    await makeDirectory(target, { recursive: true });
+    return { path: target };
+  }
+
+  /**
    * Write one file the browser handed over into a directory.
    *
    * The bytes travel as canonical base64 — the wire form the Harness's own
    * attachment endpoints admit — so one upload is one Remote call. The name
    * has to be a single path segment, which keeps the target inside the
-   * directory the page is showing, and a file that already exists is never
-   * replaced: the upload fails instead of overwriting what is there.
+   * directory the page is showing, and a file that is already there is never
+   * replaced:
+   *
+   * - the very same bytes under that name are left alone, and the upload
+   *   answers that the file was already there;
+   * - other bytes under that name are written beside it, under the first
+   *   free name, so an upload never fails over a name another file holds.
    *
    * @param path - the parent directory.
    * @param name - the new file's single path segment.
    * @param data - the file's bytes, canonical base64.
    * @param signal - caller lifetime.
-   * @returns the written file's absolute path and its size in bytes.
+   * @returns the written file's absolute path, its name, and its size.
    */
   async upload(path, name, data, signal) {
     const parent = await this.resolveDirectory(path);
-    if (typeof name !== 'string' || name.trim() === '' || name === '.' || name === '..' || /[/\\]/.test(name)) {
-      throw new Error(`"${String(name)}" is not a single path segment`);
-    }
+    const segment = safeSegment(name);
     if (typeof data !== 'string') throw new Error('the upload carries no data');
     const bytes = Buffer.from(data, 'base64');
     if (bytes.toString('base64') !== data) throw new Error('the upload is not canonical base64');
     const { maxBytes } = await this.limits();
     if (bytes.length > maxBytes) throw new Error(`the upload is larger than ${maxBytes} bytes`);
     if (signal?.aborted === true) throw new Error('the upload was cancelled');
-    const target = join(parent, name);
-    await writeFile(target, bytes, { flag: 'wx' });
-    return { path: target, size: bytes.length };
+    const written = await this.writeUnique(join(parent, segment), bytes);
+    return {
+      path: written.path,
+      name: parse(written.path).base,
+      size: bytes.length,
+      deduplicated: written.deduplicated,
+    };
+  }
+
+  /**
+   * Write one file under a name that is free, or recognise the file that is
+   * already there.
+   *
+   * The bytes are compared with what is on disk, so an upload that repeats
+   * what is already there never writes a second copy: the file that holds the
+   * same bytes is named back, whether it answers to the requested name or to
+   * one of the free names beside it. Bytes that are not on disk are written
+   * under the first free name, so an upload never fails over a name another
+   * file happens to hold.
+   *
+   * @param target - the absolute path the caller named.
+   * @param bytes - the file's bytes.
+   * @returns the path the bytes were written to, and whether they were
+   *          already there under that name.
+   */
+  async writeUnique(target, bytes) {
+    const digest = fingerprint(bytes);
+    const state = await this.fileState(target, bytes, digest);
+    if (state === 'same') return { path: target, deduplicated: true };
+    if (state === 'missing') {
+      try {
+        await writeFile(target, bytes, { flag: 'wx' });
+        return { path: target, deduplicated: false };
+      } catch (cause) {
+        if (cause?.code !== 'EEXIST') throw cause;
+      }
+    }
+    const parsed = parse(target);
+    for (let index = 1; index <= MAX_NAME_ATTEMPTS; index += 1) {
+      const candidate = join(parsed.dir, `${parsed.name} (${index})${parsed.ext}`);
+      const candidateState = await this.fileState(candidate, bytes, digest);
+      if (candidateState === 'same') {
+        return { path: candidate, deduplicated: true };
+      }
+      if (candidateState === 'missing') {
+        try {
+          await writeFile(candidate, bytes, { flag: 'wx' });
+          return { path: candidate, deduplicated: false };
+        } catch (cause) {
+          if (cause?.code !== 'EEXIST') throw cause;
+          continue;
+        }
+      }
+    }
+    throw new Error(`the directory holds too many files named "${parsed.base}"`);
+  }
+
+  /**
+   * How one file on disk stands against the bytes an upload carries.
+   *
+   * The size is compared first, so the bytes are only read when the two
+   * could be the same at all.
+   *
+   * @param target - the absolute path to look at.
+   * @param bytes - the bytes to look for.
+   * @param digest - the fingerprint of those bytes.
+   * @returns `missing` when there is no file, `same` when the file holds
+   *          exactly those bytes, `different` when it holds something else.
+   */
+  async fileState(target, bytes, digest) {
+    const info = await statPath(target).catch((cause) => {
+      if (cause?.code === 'ENOENT' || cause?.code === 'EISDIR') return undefined;
+      throw cause;
+    });
+    if (info === undefined) return 'missing';
+    if (!info.isFile() || info.size !== bytes.length) return 'different';
+    const handle = await open(target, 'r');
+    try {
+      const current = Buffer.alloc(bytes.length);
+      await handle.read(current, 0, bytes.length, 0);
+      return fingerprint(current) === digest ? 'same' : 'different';
+    } finally {
+      await handle.close();
+    }
   }
 
   /**
@@ -349,7 +631,7 @@ Object.defineProperty(HostFiles.prototype, REMOTE_METHODS, {
   value: Object.freeze({
     version: 1,
     methods: Object.freeze(
-      ['roots', 'list', 'stat', 'read', 'mkdir', 'upload', 'limits'].map((method) =>
+      ['roots', 'list', 'stat', 'read', 'inspect', 'mkdir', 'mkdirp', 'upload', 'limits'].map((method) =>
         Object.freeze({ method, invocation: Object.freeze({ kind: 'direct' }) }),
       ),
     ),
