@@ -14,7 +14,7 @@
 
 ---
 
-Harness'in içinden host makinesinin dosya sisteminde gezin: türleri, boyutları ve değiştirilme zamanlarıyla birlikte dizin listeleri, metin dosyası önizlemeleri ve klasör oluşturma. Her okuma, agent'ın kendi dosya sistemi araçlarının kullandığı sınır olan Host/Client Remote kanalından geçer.Dosyalar tarayıcıya indirilebilir, görseller satır içinde önizlenebilir. Dosyalar açık dizine de yüklenebilir.
+Harness'in içinden host makinesinin dosya sisteminde gezin: türleri, boyutları ve değiştirilme zamanlarıyla birlikte dizin listeleri, metin dosyası önizlemeleri ve klasör oluşturma. Her okuma, agent'ın kendi dosya sistemi araçlarının kullandığı sınır olan Host/Client Remote kanalından geçer.Dosyalar tarayıcıya indirilebilir, görseller satır içinde önizlenebilir. Dosyalar açık dizine de yüklenebilir. Dosyalar doğrudan panele bırakılabilir, panel bir dosyanın ilk baytlarını okuyarak gerçekte ne olduğunu anlar ve açık dizin sayılıp dışa aktarılabilir.
 
 ![Host dosyaları paneli](assets/screenshot-1.png)
 
@@ -30,6 +30,12 @@ Harness'in içinden host makinesinin dosya sisteminde gezin: türleri, boyutlar�
 | Klasör oluşturma | Geçerli dizin içinde tek parçalı bir alt dizin oluşturur |
 | Çok dilli arayüz | Görünen her metin `ctx.locale` üzerinden geçer; panel on iki dil içerir ve arayüz dilini izler |
 | Dosya yükleme | Tarayıcıdaki bir dosyayı, baytları taşıyan tek bir Remote çağrısıyla açık dizine gönderir |
+| Bırakarak yükleme | Panele bırakılan dosyaları ve klasörleri açık dizine yazar |
+| İçerik denetimi | Dosyanın ilk baytlarını okur; adı değişen bir görsel hâlâ görsel, uzantısız bir metin hâlâ metindir |
+| Güvenli yükleme | Aynı baytlar asla iki kez yazılmaz: var olanı yineleyen bir yükleme yerinde bırakılır, farklı baytlar ise boş bir adın yanına yazılır |
+| Dizin özeti | Açık dizindeki dosya, klasör ve bayt sayılarını özetler, yer kaplayan dosya türlerini gösterir |
+| Listeyi dışa aktarma | Açık listeyi tarayıcının indirdiği bir CSV veya JSON dosyasına yazar |
+| Uzun satırları kaydırma | Önizleme bölmesindeki bir düğme uzun satırları kaydırır; tarayıcı seçimi hatırlar |
 
 ## Kurulum
 
@@ -93,7 +99,9 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 | `stat(path, signal)` | `path` | `{ path, kind, size, modified, mime }` |
 | `read(path, signal)` | `path` | `{ path, size, modified, binary, truncated, text }` |
 | `mkdir(path, name, signal)` | `path`, `name` | `{ path }` |
-| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, size }` |
+| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, name, size, deduplicated }` |
+| `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
+| `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | Tek bir indirmenin taşıyabileceği en büyük dosya |
 
 `signal` son parametre olmak zorunda: gateway, wire parametrelerini türetmek için metot imzasını `Function.prototype.toString()` ile ayrıştırır ve bozuk bir imza, çağrının başarısız olmasına neden olur.
@@ -124,7 +132,7 @@ Tek bir yanıt, Harness'ın ek bayt sınırıyla sınırlıdır (varsayılan 20 
 ## İzinler ve sınırlar
 
 - Plugin, host dosya sistemini **Harness sürecinin kendi ayrıcalıklarıyla** okur: onu çalıştıran hesabın okuyabildiği her şeyi okuyabilir. Bu, bir host dosya gezgininin doğasında yer alan bir durumdur; bu yüzden yalnızca güvendiğiniz makinelerde ve hesaplarda etkinleştirin.
-- Eklenti **yalnızca okur; ayrıca klasör oluşturur ve dosya yüklemesini kabul eder**. Var olan bir dosyayı değiştirmez, silmez veya yeniden adlandırmaz; yükleme hiçbir zaman mevcut bir dosyanın üzerine yazmaz.
+- Plugin **yalnızca okur, ayrıca klasör oluşturur ve dosya yükler**. Var olan bir dosyayı değiştiremez, silemez veya yeniden adlandıramaz: yükleme aynı adlı bir dosyanın üzerine yazmaz, onun yanına boş bir adla yazılır.
 - Tek bir liste en fazla 2000 girdi döndürür ve tek bir önizleme en fazla 256 KiB okur.
 - Tek bir indirme en fazla Harness'ın ek bayt sınırını (varsayılan 20 MiB) taşır; sınır aşılırsa panel önce nedenini söyler.
 

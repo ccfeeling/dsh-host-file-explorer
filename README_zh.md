@@ -14,7 +14,7 @@
 
 ---
 
-在 Harness 内浏览宿主机器的文件系统：查看带类型、大小和修改时间的目录列表、预览文本文件，以及新建文件夹。每次读取都经过 Host/Client Remote 通道，与 agent 自带的文件系统工具使用的是同一条边界。文件可以直接下载到浏览器，图片则能内联预览。 文件也可以上传到当前打开的目录。
+在 Harness 内浏览宿主机器的文件系统：查看带类型、大小和修改时间的目录列表、预览文本文件，以及新建文件夹。每次读取都经过 Host/Client Remote 通道，与 agent 自带的文件系统工具使用的是同一条边界。文件可以直接下载到浏览器，图片则能内联预览。 文件也可以上传到当前打开的目录。 现在还可以把文件直接拖到面板上，面板会读取文件开头的字节来判断它真正是什么，并统计、导出当前目录。
 
 ![宿主机文件面板](assets/screenshot-1.png)
 
@@ -30,6 +30,12 @@
 | 新建文件夹 | 在当前目录下创建一个单层子目录 |
 | 多语言界面 | 所有可见文本都经过 `ctx.locale` 处理，面板自带十二种语言，并跟随界面语言 |
 | 文件上传 | 把浏览器里的文件发到当前打开的目录，作为一次携带字节的 Remote 调用 |
+| 拖拽上传 | 接收拖到面板上的文件与文件夹，并写入当前打开的目录 |
+| 内容嗅探 | 读取文件开头的字节，因此被改名的图片仍是图片，没有扩展名的文本文件仍是文本 |
+| 安全上传 | 相同的字节不会被写两次：内容相同就保持原样，内容不同则写在旁边，采用第一个空闲的名称 |
+| 目录概览 | 统计当前目录的文件数、目录数与字节数，并显示占空间最多的文件类型 |
+| 列表导出 | 把当前列表导出为 CSV 或 JSON 文件，由浏览器下载 |
+| 长行折行 | 预览区的折行开关，浏览器会记住这个选择 |
 
 ## 安装
 
@@ -93,7 +99,9 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 | `stat(path, signal)` | `path` | `{ path, kind, size, modified, mime }` |
 | `read(path, signal)` | `path` | `{ path, size, modified, binary, truncated, text }` |
 | `mkdir(path, name, signal)` | `path`、`name` | `{ path }` |
-| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, size }` |
+| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, name, size, deduplicated }` |
+| `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
+| `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | 单次下载可携带的最大文件大小 |
 
 `signal` 必须是最后一个参数：网关使用 `Function.prototype.toString()` 解析方法签名以推导出线上参数，一旦签名出错，调用就会失败。
@@ -124,7 +132,7 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 ## 权限与边界
 
 - 本 plugin 读取宿主文件系统时使用的是 **Harness 进程自身的权限**：它能读到运行它的账号所能读取的一切。这是 host 文件浏览器固有的特性，因此请只在你信任的机器和账号上启用它。
-- 插件**只读，另外可以新建文件夹与上传文件**。它不会修改、删除或重命名已存在的文件，上传也绝不会覆盖同名文件。
+- 插件**只读，另外可以新建文件夹与上传文件**。它不会修改、删除或重命名已存在的文件：上传不会覆盖同名文件，而是写在旁边，采用一个空闲的名称。
 - 单次列表最多返回 2000 个条目，单次预览最多读取 256 KiB。
 - 单次下载最多携带 Harness 附件字节上限（默认 20 MiB）的内容；超限时面板会先说明原因。
 

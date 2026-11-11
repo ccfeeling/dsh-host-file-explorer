@@ -14,7 +14,7 @@
 
 ---
 
-Duyệt hệ thống tệp của máy host từ bên trong Harness: danh sách thư mục kèm loại, kích thước và thời gian sửa đổi, xem trước tệp văn bản và tạo thư mục. Mọi lượt đọc đều đi qua kênh Host/Client Remote, cùng ranh giới mà các công cụ hệ thống tệp của chính agent sử dụng. Tệp có thể tải xuống trình duyệt, và hình ảnh được xem trước ngay tại chỗ. Tệp cũng có thể được tải lên thư mục đang mở.
+Duyệt hệ thống tệp của máy host từ bên trong Harness: danh sách thư mục kèm loại, kích thước và thời gian sửa đổi, xem trước tệp văn bản và tạo thư mục. Mọi lượt đọc đều đi qua kênh Host/Client Remote, cùng ranh giới mà các công cụ hệ thống tệp của chính agent sử dụng. Tệp có thể tải xuống trình duyệt, và hình ảnh được xem trước ngay tại chỗ. Tệp cũng có thể được tải lên thư mục đang mở. Có thể thả tệp thẳng lên bảng, bảng đọc vài byte đầu của tệp để biết nó thực sự chứa gì, và thư mục đang mở có thể được thống kê và xuất ra.
 
 ![Bảng tệp máy chủ](assets/screenshot-1.png)
 
@@ -30,6 +30,12 @@ Duyệt hệ thống tệp của máy host từ bên trong Harness: danh sách t
 | Tạo thư mục | Tạo một thư mục con chỉ gồm một phần tên bên trong thư mục hiện tại |
 | Giao diện đa ngôn ngữ | Mọi chuỗi hiển thị đều đi qua `ctx.locale`; bảng điều khiển có mười hai ngôn ngữ và theo ngôn ngữ của giao diện |
 | Tải tệp lên | Gửi một tệp từ trình duyệt tới thư mục đang mở, trong một lệnh Remote mang theo byte |
+| Thả tệp để tải lên | Nhận các tệp và thư mục thả lên bảng và ghi chúng vào thư mục đang mở |
+| Dò nội dung tệp | Đọc vài byte đầu của tệp, nên một tấm ảnh bị đổi tên vẫn là ảnh, một tệp văn bản không có phần mở rộng vẫn là văn bản |
+| Tải lên an toàn | Cùng một nội dung không bao giờ được ghi hai lần: bản tải lên lặp lại nội dung đã có được giữ nguyên, còn nội dung khác được ghi bên cạnh dưới tên còn trống đầu tiên |
+| Tóm tắt thư mục | Đếm số tệp, số thư mục và số byte của thư mục đang mở, và cho biết loại tệp nào chiếm nhiều chỗ |
+| Xuất danh sách | Ghi danh sách đang mở ra tệp CSV hoặc JSON để trình duyệt tải về |
+| Ngắt dòng dài | Nút trong khung xem trước ngắt các dòng dài; trình duyệt ghi nhớ lựa chọn |
 
 ## Cài đặt
 
@@ -93,7 +99,9 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 | `stat(path, signal)` | `path` | `{ path, kind, size, modified, mime }` |
 | `read(path, signal)` | `path` | `{ path, size, modified, binary, truncated, text }` |
 | `mkdir(path, name, signal)` | `path`, `name` | `{ path }` |
-| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, size }` |
+| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, name, size, deduplicated }` |
+| `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
+| `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | Kích thước tệp lớn nhất mà một lần tải xuống có thể mang |
 
 `signal` phải là tham số cuối cùng: gateway phân tích chữ ký của phương thức bằng `Function.prototype.toString()` để suy ra các tham số trên wire, và một chữ ký sai lệch sẽ khiến lời gọi thất bại.
@@ -124,7 +132,7 @@ Một câu trả lời bị giới hạn bởi giới hạn byte đính kèm c�
 ## Quyền hạn và ranh giới
 
 - Plugin đọc hệ thống tệp của host với **quyền của chính tiến trình Harness**: nó có thể đọc mọi thứ mà tài khoản đang chạy nó có quyền đọc. Điều này là đặc tính cố hữu của một trình duyệt tệp trên host, vì vậy chỉ hãy bật nó trên những máy và tài khoản mà bạn tin tưởng.
-- Plugin này **chỉ đọc, kèm tạo thư mục và tải tệp lên**. Nó không sửa, xóa hay đổi tên một tệp đã có, và một lần tải lên không bao giờ ghi đè tệp cũ.
+- Plugin **chỉ đọc, thêm vào đó là tạo thư mục và tải tệp lên**. Nó không sửa, không xóa và không đổi tên một tệp đã có: tải lên không bao giờ ghi đè tệp cùng tên, mà được ghi bên cạnh dưới một tên còn trống.
 - Một lần liệt kê trả về nhiều nhất 2000 mục, và một lần xem trước đọc nhiều nhất 256 KiB.
 - Một lần tải xuống chỉ mang tối đa giới hạn byte đính kèm của Harness (mặc định 20 MiB); nếu vượt quá, bảng điều khiển sẽ nói rõ lý do trước.
 

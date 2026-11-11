@@ -14,7 +14,7 @@
 
 ---
 
-Browse the filesystem of the host machine from inside the Harness: directory listings with kinds, sizes, and modification times, text file previews, and folder creation. Every read goes through the Host/Client Remote channel, the same boundary the agent's own filesystem tools use. Files can be downloaded into the browser, and images are previewed inline. Files can be uploaded into the directory that is open.
+Browse the filesystem of the host machine from inside the Harness: directory listings with kinds, sizes, and modification times, text file previews, and folder creation. Every read goes through the Host/Client Remote channel, the same boundary the agent's own filesystem tools use. Files can be downloaded into the browser, and images are previewed inline. Files can be uploaded into the directory that is open. Files can be dropped straight onto the panel, the panel reads a file's first bytes to tell what it really holds, and the open directory can be counted and exported.
 
 ![Host files panel](assets/screenshot-1.png)
 
@@ -30,6 +30,12 @@ Browse the filesystem of the host machine from inside the Harness: directory lis
 | Folder creation | Creates a single-segment subdirectory inside the current directory |
 | Multilingual UI | Every visible string goes through `ctx.locale`; the panel ships twelve languages and follows the interface language |
 | File upload | Sends a file from the browser to the directory that is open, as one Remote call carrying the bytes |
+| Drop to upload | Takes the files and folders dropped on the panel and writes them into the directory that is open |
+| Content sniffing | Reads the first bytes of a file, so a picture that was renamed is still a picture and a text file without an extension is still text |
+| Safe uploads | The same bytes are never written twice: an upload that repeats what is there is left alone, and bytes that differ are written beside it under the first free name |
+| Directory insights | Counts the files, folders, and bytes of the open directory and shows which file types take up the space |
+| Listing export | Writes the open listing to a CSV or a JSON file the browser downloads |
+| Wrap long lines | A toggle in the preview pane that wraps long lines; the browser remembers the choice |
 
 ## Install
 
@@ -93,7 +99,9 @@ The **Host half** provides a `ctx.hostFiles` service and marks its verbs for the
 | `stat(path, signal)` | `path` | `{ path, kind, size, modified, mime }` |
 | `read(path, signal)` | `path` | `{ path, size, modified, binary, truncated, text }` |
 | `mkdir(path, name, signal)` | `path`, `name` | `{ path }` |
-| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, size }` |
+| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, name, size, deduplicated }` |
+| `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
+| `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | The largest file one download may carry |
 
 `signal` has to be the last parameter: the gateway parses the method signature with `Function.prototype.toString()` to derive the wire parameters, and a broken signature makes the call fail.
@@ -124,7 +132,7 @@ The **Client half** hand-writes a Typert Remote contribution, mounts it with `ct
 ## Permissions and boundaries
 
 - The plugin reads the host filesystem with the **privileges of the Harness process itself**: it can read everything the account running it can read. That is inherent to what a host file explorer is, so only enable it on machines and accounts you trust.
-- The plugin is **read-only plus folder creation and file uploads**. It cannot modify, delete, or rename a file that is already there, and an upload never replaces one.
+- The plugin is **read-only plus folder creation and file uploads**. It cannot modify, delete, or rename a file that is already there: an upload never replaces one, it is written beside it under a free name.
 - One listing returns at most 2000 entries, and one preview reads at most 256 KiB.
 - One download carries at most the Harness's attachment byte limit (20 MiB by default); the panel says so before it starts an oversized transfer.
 

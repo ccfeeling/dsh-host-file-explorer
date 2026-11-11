@@ -48,6 +48,20 @@ window.__ModuleLoader__.load({
      */
     const DICTIONARIES = {
       en: {
+        'action.wrap': 'Wrap lines',
+        'action.exportCsv': 'CSV',
+        'action.exportJson': 'JSON',
+        'label.dropTitle': 'Drop to upload',
+        'label.dropHint': 'The files land in the directory shown below.',
+        'label.uploadingProgress': 'Uploading {done}/{total}…',
+        'label.uploadSkipped': '{count} file(s) were already there.',
+        'label.uploadRenamed': '{count} file(s) were saved under another name.',
+        'label.detectedType': 'Type',
+        'summary.files': 'Files',
+        'summary.folders': 'Folders',
+        'summary.totalSize': 'Total size',
+        'summary.types': 'Largest file types',
+        'summary.noExtension': 'no extension',
         'panel': 'Files',
         'page.title': 'Host files',
         'page.intro': 'Browse the filesystem of the machine running this Harness.',
@@ -71,6 +85,7 @@ window.__ModuleLoader__.load({
         'label.binary': 'This file is not text; no preview is available.',
         'label.truncated': 'Only the first part of this file is shown.',
         'label.imageFailed': 'This image could not be displayed.',
+        'label.imageUnserved': 'This file holds an image, but the browser serves it by its name, so it cannot be shown here.',
         'label.tooLarge': 'This file is larger than one download may carry.',
         'label.uploadHint': 'Uploaded files are written into the directory shown below.',
         'label.uploadTooLarge': 'This file is larger than one upload may carry.',
@@ -84,6 +99,20 @@ window.__ModuleLoader__.load({
         'error.upload': 'The file could not be uploaded.',
       },
       zh: {
+        'action.wrap': '自动换行',
+        'action.exportCsv': '导出 CSV',
+        'action.exportJson': '导出 JSON',
+        'label.dropTitle': '松开即可上传',
+        'label.dropHint': '文件会写入下方显示的目录。',
+        'label.uploadingProgress': '正在上传 {done}/{total}…',
+        'label.uploadSkipped': '{count} 个文件已存在。',
+        'label.uploadRenamed': '{count} 个文件以其他名称保存。',
+        'label.detectedType': '类型',
+        'summary.files': '文件',
+        'summary.folders': '文件夹',
+        'summary.totalSize': '总大小',
+        'summary.types': '占用最多的文件类型',
+        'summary.noExtension': '无扩展名',
         'panel': '文件',
         'page.title': '宿主机文件',
         'page.intro': '浏览运行本 Harness 的机器上的文件系统。',
@@ -107,6 +136,7 @@ window.__ModuleLoader__.load({
         'label.binary': '该文件不是文本，无法预览。',
         'label.truncated': '仅显示了该文件的前一部分内容。',
         'label.imageFailed': '无法显示该图片。',
+        'label.imageUnserved': '该文件是一张图片，但浏览器按文件名提供它，因此无法在此显示。',
         'label.tooLarge': '该文件超过单次下载的大小上限。',
         'label.uploadHint': '上传的文件会写入下方显示的目录。',
         'label.uploadTooLarge': '该文件超过单次上传的大小上限。',
@@ -120,6 +150,20 @@ window.__ModuleLoader__.load({
         'error.upload': '无法上传该文件。',
       },
       'zh-TW': {
+        'action.wrap': '自動換行',
+        'action.exportCsv': '匯出 CSV',
+        'action.exportJson': '匯出 JSON',
+        'label.dropTitle': '放開即可上傳',
+        'label.dropHint': '檔案會寫入下方顯示的目錄。',
+        'label.uploadingProgress': '正在上傳 {done}/{total}…',
+        'label.uploadSkipped': '{count} 個檔案已存在。',
+        'label.uploadRenamed': '{count} 個檔案以其他名稱儲存。',
+        'label.detectedType': '類型',
+        'summary.files': '檔案',
+        'summary.folders': '資料夾',
+        'summary.totalSize': '總大小',
+        'summary.types': '占用最多的檔案類型',
+        'summary.noExtension': '無副檔名',
         'panel': '檔案',
         'page.title': '主機檔案',
         'page.intro': '瀏覽執行本 Harness 的機器上的檔案系統。',
@@ -143,6 +187,7 @@ window.__ModuleLoader__.load({
         'label.binary': '該檔案不是文字，無法預覽。',
         'label.truncated': '僅顯示了該檔案的前一部分內容。',
         'label.imageFailed': '無法顯示該圖片。',
+        'label.imageUnserved': '該檔案是一張圖片，但瀏覽器按檔名提供它，因此無法在此顯示。',
         'label.tooLarge': '該檔案超過單次下載的大小上限。',
         'label.uploadHint': '上傳的檔案會寫入下方顯示的目錄。',
         'label.uploadTooLarge': '該檔案超過單次上傳的大小上限。',
@@ -156,6 +201,20 @@ window.__ModuleLoader__.load({
         'error.upload': '無法上傳該檔案。',
       },
       ja: {
+        'action.wrap': '折り返し',
+        'action.exportCsv': 'CSV',
+        'action.exportJson': 'JSON',
+        'label.dropTitle': '離してアップロード',
+        'label.dropHint': 'ファイルは下に表示されているディレクトリに配置されます。',
+        'label.uploadingProgress': 'アップロード中 {done}/{total}…',
+        'label.uploadSkipped': '{count} 件のファイルはすでに存在しています。',
+        'label.uploadRenamed': '{count} 件のファイルは別の名前で保存されました。',
+        'label.detectedType': '種類',
+        'summary.files': 'ファイル',
+        'summary.folders': 'フォルダ',
+        'summary.totalSize': '合計サイズ',
+        'summary.types': 'サイズの大きいファイル種別',
+        'summary.noExtension': '拡張子なし',
         'panel': 'ファイル',
         'page.title': 'ホストファイル',
         'page.intro': 'この Harness が動作しているマシンのファイルシステムを閲覧します。',
@@ -179,6 +238,7 @@ window.__ModuleLoader__.load({
         'label.binary': 'このファイルはテキストではないためプレビューできません。',
         'label.truncated': 'ファイルの先頭部分のみ表示しています。',
         'label.imageFailed': 'この画像は表示できませんでした。',
+        'label.imageUnserved': 'このファイルは画像ですが、ブラウザは名前で配信するため、ここでは表示できません。',
         'label.tooLarge': 'このファイルは 1 回のダウンロードの上限を超えています。',
         'label.uploadHint': 'アップロードしたファイルは下に表示されているディレクトリに書き込まれます。',
         'label.uploadTooLarge': 'このファイルは 1 回のアップロードの上限を超えています。',
@@ -192,6 +252,20 @@ window.__ModuleLoader__.load({
         'error.upload': 'ファイルをアップロードできませんでした。',
       },
       ko: {
+        'action.wrap': '줄 바꿈',
+        'action.exportCsv': 'CSV',
+        'action.exportJson': 'JSON',
+        'label.dropTitle': '놓으면 업로드됩니다',
+        'label.dropHint': '파일은 아래에 표시된 디렉터리에 놓입니다.',
+        'label.uploadingProgress': '업로드 중 {done}/{total}…',
+        'label.uploadSkipped': '{count}개의 파일이 이미 있습니다.',
+        'label.uploadRenamed': '{count}개의 파일이 다른 이름으로 저장되었습니다.',
+        'label.detectedType': '유형',
+        'summary.files': '파일',
+        'summary.folders': '폴더',
+        'summary.totalSize': '전체 크기',
+        'summary.types': '가장 큰 파일 형식',
+        'summary.noExtension': '확장자 없음',
         'panel': '파일',
         'page.title': '호스트 파일',
         'page.intro': '이 Harness가 실행 중인 컴퓨터의 파일 시스템을 살펴봅니다.',
@@ -215,6 +289,7 @@ window.__ModuleLoader__.load({
         'label.binary': '텍스트가 아닌 파일이라 미리 볼 수 없습니다.',
         'label.truncated': '파일의 앞부분만 표시합니다.',
         'label.imageFailed': '이 이미지를 표시할 수 없습니다.',
+        'label.imageUnserved': '이 파일은 이미지이지만 브라우저가 이름으로 제공하므로 여기에서 표시할 수 없습니다.',
         'label.tooLarge': '이 파일은 한 번의 다운로드 한도를 넘습니다.',
         'label.uploadHint': '업로드한 파일은 아래에 표시된 디렉터리에 기록됩니다.',
         'label.uploadTooLarge': '이 파일은 한 번의 업로드 한도를 넘습니다.',
@@ -228,6 +303,20 @@ window.__ModuleLoader__.load({
         'error.upload': '파일을 업로드할 수 없습니다.',
       },
       fr: {
+        'action.wrap': 'Retour à la ligne',
+        'action.exportCsv': 'CSV',
+        'action.exportJson': 'JSON',
+        'label.dropTitle': 'Déposez pour téléverser',
+        'label.dropHint': 'Les fichiers arrivent dans le dossier affiché ci-dessous.',
+        'label.uploadingProgress': 'Téléversement {done}/{total}…',
+        'label.uploadSkipped': '{count} fichier(s) étaient déjà là.',
+        'label.uploadRenamed': '{count} fichier(s) ont été enregistrés sous un autre nom.',
+        'label.detectedType': 'Type',
+        'summary.files': 'Fichiers',
+        'summary.folders': 'Dossiers',
+        'summary.totalSize': 'Taille totale',
+        'summary.types': 'Principaux types de fichiers',
+        'summary.noExtension': 'sans extension',
         'panel': 'Fichiers',
         'page.title': 'Fichiers de l’hôte',
         'page.intro': 'Parcourir le système de fichiers de la machine qui exécute ce Harness.',
@@ -251,6 +340,7 @@ window.__ModuleLoader__.load({
         'label.binary': 'Ce fichier n’est pas du texte ; aucun aperçu n’est possible.',
         'label.truncated': 'Seule la première partie de ce fichier est affichée.',
         'label.imageFailed': 'Cette image n’a pas pu être affichée.',
+        'label.imageUnserved': 'Ce fichier est une image, mais le navigateur la sert selon son nom ; elle ne peut pas être affichée ici.',
         'label.tooLarge': 'Ce fichier dépasse la limite d’un téléchargement.',
         'label.uploadHint': 'Les fichiers téléversés sont écrits dans le dossier affiché ci-dessous.',
         'label.uploadTooLarge': 'Ce fichier dépasse la limite d’un téléversement.',
@@ -264,6 +354,20 @@ window.__ModuleLoader__.load({
         'error.upload': 'Le fichier n’a pas pu être téléversé.',
       },
       de: {
+        'action.wrap': 'Zeilenumbruch',
+        'action.exportCsv': 'CSV',
+        'action.exportJson': 'JSON',
+        'label.dropTitle': 'Zum Hochladen loslassen',
+        'label.dropHint': 'Die Dateien landen im unten angezeigten Ordner.',
+        'label.uploadingProgress': 'Wird hochgeladen {done}/{total}…',
+        'label.uploadSkipped': '{count} Datei(en) waren bereits vorhanden.',
+        'label.uploadRenamed': '{count} Datei(en) wurden unter anderem Namen gespeichert.',
+        'label.detectedType': 'Art',
+        'summary.files': 'Dateien',
+        'summary.folders': 'Ordner',
+        'summary.totalSize': 'Gesamtgröße',
+        'summary.types': 'Größte Dateitypen',
+        'summary.noExtension': 'ohne Endung',
         'panel': 'Dateien',
         'page.title': 'Host-Dateien',
         'page.intro': 'Das Dateisystem des Rechners durchsuchen, auf dem dieses Harness läuft.',
@@ -287,6 +391,7 @@ window.__ModuleLoader__.load({
         'label.binary': 'Diese Datei ist kein Text; eine Vorschau ist nicht möglich.',
         'label.truncated': 'Nur der erste Teil dieser Datei wird angezeigt.',
         'label.imageFailed': 'Dieses Bild konnte nicht angezeigt werden.',
+        'label.imageUnserved': 'Diese Datei ist ein Bild, aber der Browser liefert sie nach ihrem Namen; hier kann sie nicht angezeigt werden.',
         'label.tooLarge': 'Diese Datei ist größer als ein Download tragen darf.',
         'label.uploadHint': 'Hochgeladene Dateien werden in den unten angezeigten Ordner geschrieben.',
         'label.uploadTooLarge': 'Diese Datei ist größer als ein Upload tragen darf.',
@@ -300,6 +405,20 @@ window.__ModuleLoader__.load({
         'error.upload': 'Die Datei konnte nicht hochgeladen werden.',
       },
       es: {
+        'action.wrap': 'Ajuste de línea',
+        'action.exportCsv': 'CSV',
+        'action.exportJson': 'JSON',
+        'label.dropTitle': 'Suelta para subir',
+        'label.dropHint': 'Los archivos llegan a la carpeta que se muestra abajo.',
+        'label.uploadingProgress': 'Subiendo {done}/{total}…',
+        'label.uploadSkipped': '{count} archivo(s) ya estaban ahí.',
+        'label.uploadRenamed': '{count} archivo(s) se guardaron con otro nombre.',
+        'label.detectedType': 'Tipo',
+        'summary.files': 'Archivos',
+        'summary.folders': 'Carpetas',
+        'summary.totalSize': 'Tamaño total',
+        'summary.types': 'Tipos de archivo más grandes',
+        'summary.noExtension': 'sin extensión',
         'panel': 'Archivos',
         'page.title': 'Archivos del host',
         'page.intro': 'Explora el sistema de archivos de la máquina que ejecuta este Harness.',
@@ -323,6 +442,7 @@ window.__ModuleLoader__.load({
         'label.binary': 'Este archivo no es texto; no hay vista previa.',
         'label.truncated': 'Solo se muestra la primera parte de este archivo.',
         'label.imageFailed': 'No se pudo mostrar esta imagen.',
+        'label.imageUnserved': 'Este archivo es una imagen, pero el navegador lo sirve por su nombre, así que no puede mostrarse aquí.',
         'label.tooLarge': 'Este archivo supera el límite de una descarga.',
         'label.uploadHint': 'Los archivos subidos se escriben en el directorio que se muestra abajo.',
         'label.uploadTooLarge': 'Este archivo supera el límite de una subida.',
@@ -336,6 +456,20 @@ window.__ModuleLoader__.load({
         'error.upload': 'No se pudo subir el archivo.',
       },
       ru: {
+        'action.wrap': 'Перенос строк',
+        'action.exportCsv': 'CSV',
+        'action.exportJson': 'JSON',
+        'label.dropTitle': 'Отпустите, чтобы загрузить',
+        'label.dropHint': 'Файлы попадут в папку, показанную ниже.',
+        'label.uploadingProgress': 'Загрузка {done}/{total}…',
+        'label.uploadSkipped': '{count} файл(ов) уже были здесь.',
+        'label.uploadRenamed': '{count} файл(ов) сохранены под другим именем.',
+        'label.detectedType': 'Тип',
+        'summary.files': 'Файлы',
+        'summary.folders': 'Папки',
+        'summary.totalSize': 'Общий размер',
+        'summary.types': 'Крупнейшие типы файлов',
+        'summary.noExtension': 'без расширения',
         'panel': 'Файлы',
         'page.title': 'Файлы хоста',
         'page.intro': 'Просмотр файловой системы машины, на которой работает этот Harness.',
@@ -359,6 +493,7 @@ window.__ModuleLoader__.load({
         'label.binary': 'Это не текстовый файл, просмотр недоступен.',
         'label.truncated': 'Показана только первая часть файла.',
         'label.imageFailed': 'Не удалось показать это изображение.',
+        'label.imageUnserved': 'Это изображение, но браузер отдаёт его по имени, поэтому здесь его показать нельзя.',
         'label.tooLarge': 'Этот файл больше, чем может нести одна загрузка.',
         'label.uploadHint': 'Загруженные файлы записываются в каталог, показанный ниже.',
         'label.uploadTooLarge': 'Этот файл больше, чем может нести одна отправка.',
@@ -372,6 +507,20 @@ window.__ModuleLoader__.load({
         'error.upload': 'Не удалось загрузить файл.',
       },
       'pt-BR': {
+        'action.wrap': 'Quebra de linha',
+        'action.exportCsv': 'CSV',
+        'action.exportJson': 'JSON',
+        'label.dropTitle': 'Solte para enviar',
+        'label.dropHint': 'Os arquivos chegam na pasta mostrada abaixo.',
+        'label.uploadingProgress': 'Enviando {done}/{total}…',
+        'label.uploadSkipped': '{count} arquivo(s) já estavam lá.',
+        'label.uploadRenamed': '{count} arquivo(s) foram salvos com outro nome.',
+        'label.detectedType': 'Tipo',
+        'summary.files': 'Arquivos',
+        'summary.folders': 'Pastas',
+        'summary.totalSize': 'Tamanho total',
+        'summary.types': 'Maiores tipos de arquivo',
+        'summary.noExtension': 'sem extensão',
         'panel': 'Arquivos',
         'page.title': 'Arquivos do host',
         'page.intro': 'Explore o sistema de arquivos da máquina que executa este Harness.',
@@ -395,6 +544,7 @@ window.__ModuleLoader__.load({
         'label.binary': 'Este arquivo não é texto; não há pré-visualização.',
         'label.truncated': 'Apenas a primeira parte deste arquivo é exibida.',
         'label.imageFailed': 'Não foi possível exibir esta imagem.',
+        'label.imageUnserved': 'Este arquivo é uma imagem, mas o navegador o serve pelo nome, então não pode ser mostrado aqui.',
         'label.tooLarge': 'Este arquivo é maior do que um download pode carregar.',
         'label.uploadHint': 'Os arquivos enviados são gravados no diretório mostrado abaixo.',
         'label.uploadTooLarge': 'Este arquivo é maior do que um envio pode carregar.',
@@ -408,6 +558,20 @@ window.__ModuleLoader__.load({
         'error.upload': 'Não foi possível enviar o arquivo.',
       },
       it: {
+        'action.wrap': 'Manda a capo',
+        'action.exportCsv': 'CSV',
+        'action.exportJson': 'JSON',
+        'label.dropTitle': 'Rilascia per caricare',
+        'label.dropHint': 'I file arrivano nella cartella mostrata sotto.',
+        'label.uploadingProgress': 'Caricamento {done}/{total}…',
+        'label.uploadSkipped': '{count} file erano già presenti.',
+        'label.uploadRenamed': '{count} file sono stati salvati con un altro nome.',
+        'label.detectedType': 'Tipo',
+        'summary.files': 'File',
+        'summary.folders': 'Cartelle',
+        'summary.totalSize': 'Dimensione totale',
+        'summary.types': 'Tipi di file più grandi',
+        'summary.noExtension': 'senza estensione',
         'panel': 'File',
         'page.title': 'File dell’host',
         'page.intro': 'Sfoglia il file system della macchina che esegue questo Harness.',
@@ -431,6 +595,7 @@ window.__ModuleLoader__.load({
         'label.binary': 'Questo file non è di testo; non c’è anteprima.',
         'label.truncated': 'È mostrata solo la prima parte di questo file.',
         'label.imageFailed': 'Non è stato possibile mostrare questa immagine.',
+        'label.imageUnserved': 'Questo file è un’immagine, ma il browser lo serve in base al nome, quindi non può essere mostrato qui.',
         'label.tooLarge': 'Questo file supera il limite di un download.',
         'label.uploadHint': 'I file caricati vengono scritti nella cartella mostrata sotto.',
         'label.uploadTooLarge': 'Questo file supera il limite di un caricamento.',
@@ -444,6 +609,20 @@ window.__ModuleLoader__.load({
         'error.upload': 'Impossibile caricare il file.',
       },
       tr: {
+        'action.wrap': 'Satır kaydırma',
+        'action.exportCsv': 'CSV',
+        'action.exportJson': 'JSON',
+        'label.dropTitle': 'Yüklemek için bırakın',
+        'label.dropHint': 'Dosyalar aşağıda gösterilen dizine gelir.',
+        'label.uploadingProgress': 'Yükleniyor {done}/{total}…',
+        'label.uploadSkipped': '{count} dosya zaten oradaydı.',
+        'label.uploadRenamed': '{count} dosya başka bir adla kaydedildi.',
+        'label.detectedType': 'Tür',
+        'summary.files': 'Dosyalar',
+        'summary.folders': 'Klasörler',
+        'summary.totalSize': 'Toplam boyut',
+        'summary.types': 'En büyük dosya türleri',
+        'summary.noExtension': 'uzantısız',
         'panel': 'Dosyalar',
         'page.title': 'Host dosyaları',
         'page.intro': 'Bu Harness’in çalıştığı makinenin dosya sistemine göz atın.',
@@ -467,6 +646,7 @@ window.__ModuleLoader__.load({
         'label.binary': 'Bu dosya metin değil; önizleme yok.',
         'label.truncated': 'Yalnızca bu dosyanın ilk bölümü gösteriliyor.',
         'label.imageFailed': 'Bu görsel gösterilemedi.',
+        'label.imageUnserved': 'Bu dosya bir görsel, ancak tarayıcı onu adına göre sunduğu için burada gösterilemez.',
         'label.tooLarge': 'Bu dosya tek bir indirmenin taşıyabileceğinden büyük.',
         'label.uploadHint': 'Yüklenen dosyalar aşağıda gösterilen dizine yazılır.',
         'label.uploadTooLarge': 'Bu dosya tek bir yüklemenin taşıyabileceğinden büyük.',
@@ -632,6 +812,37 @@ window.__ModuleLoader__.load({
           },
         },
         {
+          id: '@local/dsh-host-file-explorer#hostFiles/inspect',
+          service: NAMESPACE,
+          namespace: NAMESPACE,
+          method: 'inspect',
+          invocation: { kind: 'direct' },
+          parameters: [
+            {
+              name: 'path',
+              wire: 'path',
+              source: 'json',
+              codec: {
+                mode: 'strict',
+                typeSymbol: '@local/dsh-host-file-explorer#hostFiles/inspect:path',
+                create: () => z.string(),
+              },
+            },
+          ],
+          cancellation: { parameter: 'signal' },
+          result: {
+            mode: 'strict',
+            typeSymbol: '@local/dsh-host-file-explorer#hostFiles/inspect:result',
+            create: () => z.object({
+              path: z.string(),
+              kind: z.enum(['image', 'text', 'binary']),
+              mime: z.string().optional(),
+              size: z.number(),
+              modified: z.number().optional(),
+            }),
+          },
+        },
+        {
           id: '@local/dsh-host-file-explorer#hostFiles/mkdir',
           service: NAMESPACE,
           namespace: NAMESPACE,
@@ -663,6 +874,41 @@ window.__ModuleLoader__.load({
           result: {
             mode: 'strict',
             typeSymbol: '@local/dsh-host-file-explorer#hostFiles/mkdir:result',
+            create: () => z.object({ path: z.string() }),
+          },
+        },
+        {
+          id: '@local/dsh-host-file-explorer#hostFiles/mkdirp',
+          service: NAMESPACE,
+          namespace: NAMESPACE,
+          method: 'mkdirp',
+          invocation: { kind: 'direct' },
+          parameters: [
+            {
+              name: 'path',
+              wire: 'path',
+              source: 'json',
+              codec: {
+                mode: 'strict',
+                typeSymbol: '@local/dsh-host-file-explorer#hostFiles/mkdirp:path',
+                create: () => z.string(),
+              },
+            },
+            {
+              name: 'relative',
+              wire: 'relative',
+              source: 'json',
+              codec: {
+                mode: 'strict',
+                typeSymbol: '@local/dsh-host-file-explorer#hostFiles/mkdirp:relative',
+                create: () => z.string(),
+              },
+            },
+          ],
+          cancellation: { parameter: 'signal' },
+          result: {
+            mode: 'strict',
+            typeSymbol: '@local/dsh-host-file-explorer#hostFiles/mkdirp:result',
             create: () => z.object({ path: z.string() }),
           },
         },
@@ -813,6 +1059,242 @@ window.__ModuleLoader__.load({
       return IMAGE_EXTENSIONS.has(extension);
     }
 
+    /**
+     * The key the preview's wrap preference is stored under.
+     *
+     * The preference belongs to the browser, not to the host: it says how this
+     * reader wants long lines shown, and it has to survive a reload.
+     */
+    const WRAP_STORAGE_KEY = 'dsh-host-file-explorer:wrap';
+
+    /** How many uploads travel at the same time. */
+    const MAX_CONCURRENT_UPLOADS = 4;
+
+    /** The most files one drop may carry. */
+    const MAX_DROPPED_FILES = 200;
+
+    /** The width under which the panel shows one column instead of two. */
+    const NARROW_WIDTH = 720;
+
+    /**
+     * The panel's own stylesheet.
+     *
+     * The panel draws itself with inline styles, which cannot say what a
+     * pointer needs: the hover of a row, the focus ring of a button, the
+     * overlay that appears while files hover over the panel. One style
+     * element carries those rules, and it is added once per document.
+     */
+    const STYLE_ID = 'dsh-host-file-explorer-style';
+    const CSS = `
+.hfe-btn { transition: background-color .12s ease, border-color .12s ease; }
+.hfe-btn:hover:not(:disabled) { background: var(--dsw-alias-bg-layer-3); }
+.hfe-btn:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 1px; }
+.hfe-row:hover { background: var(--dsw-alias-bg-layer-2); }
+.hfe-row:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: -2px; }
+.hfe-bar-track { height: 6px; border-radius: 999px; background: var(--dsw-alias-bg-layer-3); overflow: hidden; }
+.hfe-bar-fill { height: 100%; border-radius: 999px; background: var(--dsw-alias-brand-primary); }
+.hfe-drop { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 16px; border: 2px dashed var(--dsw-alias-brand-primary); border-radius: 10px; background: color-mix(in srgb, var(--dsw-alias-bg-base) 84%, transparent); pointer-events: none; }
+.hfe-drop-box { padding: 12px 18px; border-radius: 10px; background: var(--dsw-alias-bg-layer-2); border: 1px solid var(--dsw-alias-border-l1); font-size: 13px; color: var(--dsw-alias-label-primary); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .hfe-btn { transition: none; } }
+`;
+
+    if (typeof document !== 'undefined' && document.getElementById(STYLE_ID) === null) {
+      const style = document.createElement('style');
+      style.id = STYLE_ID;
+      style.textContent = CSS;
+      document.head.appendChild(style);
+    }
+
+    /**
+     * One file's extension, lowercased, without the dot.
+     *
+     * @param name - the file name.
+     * @returns the extension, or an empty string when the name carries none.
+     */
+    function extensionOf(name) {
+      const text = String(name ?? '');
+      const dot = text.lastIndexOf('.');
+      if (dot <= 0 || dot === text.length - 1) return '';
+      return text.slice(dot + 1).toLowerCase();
+    }
+
+    /**
+     * What one directory holds, in numbers a reader can compare.
+     *
+     * The counts and the type breakdown come from the listing the Host
+     * already sent, so the panel can show them without asking again.
+     *
+     * @param entries - the listing's entries.
+     * @returns the counts, the total size, and the largest file types.
+     */
+    function summarize(entries) {
+      const summary = { files: 0, folders: 0, others: 0, bytes: 0, types: [] };
+      const types = new Map();
+      for (const entry of entries) {
+        if (entry.kind === 'directory') {
+          summary.folders += 1;
+          continue;
+        }
+        if (entry.kind !== 'file') {
+          summary.others += 1;
+          continue;
+        }
+        summary.files += 1;
+        const size = typeof entry.size === 'number' ? entry.size : 0;
+        summary.bytes += size;
+        const label = extensionOf(entry.name);
+        const current = types.get(label) ?? { label, count: 0, bytes: 0 };
+        current.count += 1;
+        current.bytes += size;
+        types.set(label, current);
+      }
+      summary.types = [...types.values()]
+        .sort((left, right) => right.bytes - left.bytes || right.count - left.count || left.label.localeCompare(right.label))
+        .slice(0, 6);
+      return summary;
+    }
+
+    /**
+     * One CSV cell, quoted the way RFC 4180 asks for.
+     *
+     * @param value - the cell's value.
+     * @returns the cell as it is written.
+     */
+    function csvCell(value) {
+      const text = String(value ?? '');
+      return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+    }
+
+    /**
+     * One directory listing, as CSV.
+     *
+     * The file starts with a byte order mark, so a spreadsheet opens it as
+     * UTF-8 instead of guessing the encoding.
+     *
+     * @param entries - the listing's entries.
+     * @returns the listing as text.
+     */
+    function buildCsv(entries) {
+      const rows = [['name', 'path', 'kind', 'size', 'modified', 'mime'].map(csvCell).join(',')];
+      for (const entry of entries) {
+        rows.push([
+          entry.name,
+          entry.path,
+          entry.kind,
+          entry.size ?? '',
+          typeof entry.modified === 'number' ? new Date(entry.modified).toISOString() : '',
+          entry.mime ?? '',
+        ].map(csvCell).join(','));
+      }
+      return `\ufeff${rows.join('\r\n')}\r\n`;
+    }
+
+    /**
+     * One directory listing, as JSON.
+     *
+     * The payload says which directory it describes and what it holds, so the
+     * file is readable without the page that wrote it.
+     *
+     * @param entries - the listing's entries.
+     * @param path - the directory the listing describes.
+     * @returns the listing as text.
+     */
+    function buildJson(entries, path) {
+      const summary = summarize(entries);
+      return JSON.stringify({
+        exportedAt: new Date().toISOString(),
+        path,
+        totals: {
+          files: summary.files,
+          folders: summary.folders,
+          bytes: summary.bytes,
+        },
+        entries,
+      }, null, 2);
+    }
+
+    /**
+     * Hand one generated file to the browser as a download.
+     *
+     * The bytes never travel over the Remote channel: the page assembles the
+     * listing itself and gives the browser a local address for it.
+     *
+     * @param name - the name the file is saved under.
+     * @param text - the file's content.
+     * @param mime - the file's content type.
+     */
+    function downloadText(name, text, mime) {
+      if (typeof document === 'undefined' || typeof Blob === 'undefined') return;
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = name;
+      anchor.rel = 'noopener';
+      anchor.style.display = 'none';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /**
+     * The files one drop carries, folders included.
+     *
+     * A dropped folder is walked, so the tree it holds arrives as the tree it
+     * was; every file carries the path it had inside that tree.
+     *
+     * @param items - the drop's items.
+     * @returns the files, each with the path it had inside the drop.
+     */
+    async function collectDroppedFiles(items) {
+      if (items === null || items === undefined) return [];
+      const collected = [];
+      const walk = async (entry, prefix) => {
+        if (entry === null || entry === undefined) return;
+        if (entry.isFile) {
+          const file = await new Promise((resolve) => entry.file(resolve));
+          if (file !== null) collected.push({ file, path: prefix === '' ? '' : `${prefix}/${file.name}` });
+          return;
+        }
+        if (!entry.isDirectory) return;
+        const reader = entry.createReader();
+        for (;;) {
+          const children = await new Promise((resolve) => reader.readEntries(resolve));
+          if (children.length === 0) break;
+          for (const child of children) {
+            await walk(child, prefix === '' ? entry.name : `${prefix}/${entry.name}`);
+          }
+        }
+      };
+      const jobs = [];
+      for (let index = 0; index < items.length; index += 1) {
+        const item = items[index];
+        const entry = item.webkitGetAsEntry ? item.webkitGetAsEntry() : null;
+        if (entry !== null && entry !== undefined) {
+          jobs.push(walk(entry, ''));
+          continue;
+        }
+        const file = item.getAsFile ? item.getAsFile() : null;
+        if (file !== null) collected.push({ file, path: '' });
+      }
+      await Promise.all(jobs);
+      return collected.slice(0, MAX_DROPPED_FILES);
+    }
+
+    /**
+     * Whether the reader wants long lines wrapped.
+     *
+     * @returns true when the preview wraps long lines.
+     */
+    function readWrapPreference() {
+      try {
+        return window.localStorage.getItem(WRAP_STORAGE_KEY) === 'on';
+      } catch {
+        return false;
+      }
+    }
+
     /** The sidebar's button glyph: a folder, filled while its panel is open. */
     function FileExplorerIcon(props) {
       const size = typeof props.size === 'number' ? props.size : 18;
@@ -853,9 +1335,33 @@ window.__ModuleLoader__.load({
       const [uploading, setUploading] = useState(false);
       const [uploadNote, setUploadNote] = useState('');
       const [uploadFailed, setUploadFailed] = useState(false);
+      const [uploadProgress, setUploadProgress] = useState(null);
+      const [inspected, setInspected] = useState(null);
+      const [wrap, setWrap] = useState(readWrapPreference);
+      const [dragging, setDragging] = useState(false);
+      const [narrow, setNarrow] = useState(false);
       const listingRequest = useRef(0);
       const previewRequest = useRef(0);
       const fileInput = useRef(null);
+      const rootRef = useRef(null);
+      const dragDepth = useRef(0);
+
+      /**
+       * The panel's own width decides whether it shows one column or two.
+       *
+       * A hidden panel reports no width at all, so the last real measurement
+       * is kept rather than replaced by a guess.
+       */
+      useEffect(() => {
+        const element = rootRef.current;
+        if (element === null || typeof ResizeObserver === 'undefined') return undefined;
+        const observer = new ResizeObserver((entries) => {
+          const width = entries[0]?.contentRect.width ?? 0;
+          if (width > 0) setNarrow(width < NARROW_WIDTH);
+        });
+        observer.observe(element);
+        return () => observer.disconnect();
+      }, []);
 
       useEffect(() => {
         let cancelled = false;
@@ -898,6 +1404,7 @@ window.__ModuleLoader__.load({
         setDirectory(path);
         setSelected(null);
         setPreview(null);
+        setInspected(null);
         setPreviewStatus('idle');
       }, []);
 
@@ -905,29 +1412,62 @@ window.__ModuleLoader__.load({
         setRevision((value) => value + 1);
       }, []);
 
+      /**
+       * Show one file: what it holds, and then what is inside it.
+       *
+       * The Host reads the file's first bytes and says whether it holds a
+       * picture, text, or something else; the page then knows how to show it.
+       * A file that cannot be probed falls back to what its name suggests.
+       */
       const select = useCallback((entry) => {
         setSelected(entry);
         setPreview(null);
+        setInspected(null);
         setImageFailed(false);
         if (entry.kind !== 'file') {
           setPreviewStatus('idle');
           return;
         }
         const request = ++previewRequest.current;
-        if (isImage(entry.mime, entry.name)) {
-          setPreviewStatus('image');
-          return;
-        }
         setPreviewStatus('loading');
-        api.read(entry.path).then((result) => {
+        api.inspect(entry.path).then((result) => {
           if (request !== previewRequest.current) return;
-          setPreview(result);
-          setPreviewStatus('ready');
-        }).catch((cause) => {
+          setInspected(result);
+          const served = isImage(entry.mime, entry.name);
+          if (result.kind === 'image') {
+            setPreviewStatus(served ? 'image' : 'image-unserved');
+            return;
+          }
+          if (result.kind === 'binary') {
+            setPreviewStatus('binary');
+            return;
+          }
+          api.read(entry.path).then((read) => {
+            if (request !== previewRequest.current) return;
+            setPreview(read);
+            setPreviewStatus(read.binary ? 'binary' : 'ready');
+          }).catch((cause) => {
+            if (request !== previewRequest.current) return;
+            setPreview(null);
+            setPreviewStatus('error');
+            setError(cause?.message ?? String(cause));
+          });
+        }).catch(() => {
           if (request !== previewRequest.current) return;
-          setPreview(null);
-          setPreviewStatus('error');
-          setError(cause?.message ?? String(cause));
+          if (isImage(entry.mime, entry.name)) {
+            setPreviewStatus('image');
+            return;
+          }
+          api.read(entry.path).then((read) => {
+            if (request !== previewRequest.current) return;
+            setPreview(read);
+            setPreviewStatus(read.binary ? 'binary' : 'ready');
+          }).catch((cause) => {
+            if (request !== previewRequest.current) return;
+            setPreview(null);
+            setPreviewStatus('error');
+            setError(cause?.message ?? String(cause));
+          });
         });
       }, [api]);
 
@@ -947,37 +1487,189 @@ window.__ModuleLoader__.load({
       }, [api, directory, folderName, refresh]);
 
       /**
-       * Hand the files the browser picked to the host.
+       * Hand files to the host, a few at a time.
        *
        * Each file becomes one Remote call carrying its bytes as base64, which
        * is the same wire form the Harness's own attachment endpoints use. A
        * file that is larger than one upload may carry is refused before its
        * bytes are read, and the listing is refreshed once the last file has
        * landed.
+       *
+       * The uploads travel in parallel, a few at a time: a drop of many files
+       * should not open one connection per file, and the panel says how far
+       * the drop has come.
+       *
+       * @param entries - the files to send, each with the path it had.
        */
-      const upload = useCallback(async (fileList) => {
-        const files = Array.from(fileList ?? []);
+      const uploadEntries = useCallback(async (entries) => {
+        const files = entries ?? [];
         if (files.length === 0) return;
+        const base = listing?.path ?? directory;
         setUploading(true);
         setUploadNote('');
         setUploadFailed(false);
-        try {
-          for (const file of files) {
-            if (maxBytes !== null && file.size > maxBytes) {
-              throw new Error(`${file.name}: ${t('label.uploadTooLarge')}`);
+        setUploadProgress({ done: 0, total: files.length });
+        let done = 0;
+        let skipped = 0;
+        let renamed = 0;
+        const failures = [];
+        const queue = files.slice();
+        const worker = async () => {
+          for (;;) {
+            const entry = queue.shift();
+            if (entry === undefined) return;
+            const segments = entry.path === '' ? [] : entry.path.split('/');
+            const name = segments.pop() ?? entry.file.name;
+            try {
+              if (maxBytes !== null && entry.file.size > maxBytes) {
+                throw new Error(`${entry.file.name}: ${t('label.uploadTooLarge')}`);
+              }
+              let target = base;
+              if (segments.length > 0) {
+                const created = await api.mkdirp(base, segments.join('/'));
+                target = created.path;
+              }
+              const data = await readAsBase64(entry.file);
+              const result = await api.upload(target, name, data);
+              if (result?.deduplicated === true) skipped += 1;
+              else if (result?.name !== undefined && result.name !== name) renamed += 1;
+            } catch (cause) {
+              failures.push(`${entry.file.name}: ${cause?.message ?? String(cause)}`);
             }
-            const data = await readAsBase64(file);
-            await api.upload(listing?.path ?? directory, file.name, data);
+            done += 1;
+            setUploadProgress({ done, total: files.length });
           }
-          setUploadNote(t('label.uploaded', { count: files.length }));
+        };
+        try {
+          const workers = [];
+          for (let index = 0; index < Math.min(MAX_CONCURRENT_UPLOADS, files.length); index += 1) {
+            workers.push(worker());
+          }
+          await Promise.all(workers);
+          const parts = [t('label.uploaded', { count: files.length - skipped - renamed })];
+          if (skipped > 0) parts.push(t('label.uploadSkipped', { count: skipped }));
+          if (renamed > 0) parts.push(t('label.uploadRenamed', { count: renamed }));
+          if (failures.length > 0) {
+            setUploadFailed(true);
+            parts.push(`${t('error.upload')} ${failures.join('; ')}`);
+          }
+          setUploadNote(parts.join(' '));
           refresh();
-        } catch (cause) {
-          setUploadFailed(true);
-          setUploadNote(`${t('error.upload')} ${cause?.message ?? String(cause)}`);
         } finally {
           setUploading(false);
+          setUploadProgress(null);
         }
       }, [api, directory, listing, maxBytes, refresh, t]);
+
+      /**
+       * Hand the files the browser picked to the host.
+       *
+       * @param fileList - the files the file picker returned.
+       */
+      const upload = useCallback((fileList) => {
+        const files = Array.from(fileList ?? []).map((file) => ({ file, path: '' }));
+        return uploadEntries(files);
+      }, [uploadEntries]);
+
+      /**
+       * Take the files a drop carries and send them to the host.
+       *
+       * @param event - the drop event.
+       */
+      const onDrop = useCallback((event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        dragDepth.current = 0;
+        setDragging(false);
+        const items = event.dataTransfer?.items ?? null;
+        collectDroppedFiles(items).then((files) => {
+          if (files.length > 0) uploadEntries(files);
+        });
+      }, [uploadEntries]);
+
+      /**
+       * Take the files a paste carries and send them to the host.
+       *
+       * @param event - the paste event.
+       */
+      const onPaste = useCallback((event) => {
+        const files = [];
+        const items = event.clipboardData?.items;
+        if (items !== undefined) {
+          for (let index = 0; index < items.length; index += 1) {
+            const file = items[index].getAsFile?.();
+            if (file !== null && file !== undefined) files.push({ file, path: '' });
+          }
+        }
+        if (files.length === 0) return;
+        event.preventDefault();
+        uploadEntries(files);
+      }, [uploadEntries]);
+
+      /**
+       * Show that files hover over the panel.
+       *
+       * @param event - the drag event.
+       */
+      const onDragOver = useCallback((event) => {
+        if (event.dataTransfer?.types?.includes?.('Files') !== true) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = 'copy';
+      }, []);
+
+      /**
+       * Note that files entered the panel.
+       *
+       * @param event - the drag event.
+       */
+      const onDragEnter = useCallback((event) => {
+        if (event.dataTransfer?.types?.includes?.('Files') !== true) return;
+        event.preventDefault();
+        dragDepth.current += 1;
+        setDragging(true);
+      }, []);
+
+      /**
+       * Note that files left the panel.
+       *
+       * @param event - the drag event.
+       */
+      const onDragLeave = useCallback((event) => {
+        event.preventDefault();
+        dragDepth.current = Math.max(0, dragDepth.current - 1);
+        if (dragDepth.current === 0) setDragging(false);
+      }, []);
+
+      /**
+       * Whether the reader wants long lines wrapped.
+       */
+      const toggleWrap = useCallback(() => {
+        setWrap((value) => {
+          const next = !value;
+          try {
+            window.localStorage.setItem(WRAP_STORAGE_KEY, next ? 'on' : 'off');
+          } catch {
+            // the browser keeps no preference; the choice lasts this session
+          }
+          return next;
+        });
+      }, []);
+
+      /**
+       * Hand one listing to the browser as a file.
+       *
+       * @param format - 'csv' or 'json'.
+       */
+      const exportListing = useCallback((format) => {
+        const entries = listing?.entries ?? [];
+        if (entries.length === 0) return;
+        const stem = (listing?.path ?? 'files').replace(/[\\/]+$/, '').split(/[\\/]/).pop() || 'files';
+        if (format === 'json') {
+          downloadText(`${stem}.json`, buildJson(entries, listing?.path ?? ''), 'application/json');
+          return;
+        }
+        downloadText(`${stem}.csv`, buildCsv(entries), 'text/csv');
+      }, [listing]);
 
       /**
        * Hand one file to the browser as a download.
@@ -1060,6 +1752,22 @@ window.__ModuleLoader__.load({
           disabled: uploading,
           style: buttonStyle,
         }, uploading ? t('state.uploading') : t('action.upload')),
+        h('button', {
+          type: 'button',
+          onClick: () => exportListing('csv'),
+          disabled: rows.length === 0,
+          title: t('action.exportCsv'),
+          style: buttonStyle,
+          className: 'hfe-btn',
+        }, t('action.exportCsv')),
+        h('button', {
+          type: 'button',
+          onClick: () => exportListing('json'),
+          disabled: rows.length === 0,
+          title: t('action.exportJson'),
+          style: buttonStyle,
+          className: 'hfe-btn',
+        }, t('action.exportJson')),
       );
 
       const quickPaths = useMemo(() => roots.map((path) => h('button', {
@@ -1083,6 +1791,89 @@ window.__ModuleLoader__.load({
         },
       }, path)), [roots, open]);
 
+      /**
+       * What the open directory holds, in numbers and in file types.
+       *
+       * The numbers come from the listing the Host already sent, so the panel
+       * can show them without asking again; the bars show which file types
+       * take up the space.
+       */
+      const insights = useMemo(() => {
+        if (status !== 'ready' || rows.length === 0) return null;
+        const summary = summarize(rows);
+        const largest = summary.types[0]?.bytes ?? 0;
+        const figures = [
+          { label: t('summary.files'), value: String(summary.files) },
+          { label: t('summary.folders'), value: String(summary.folders) },
+          { label: t('summary.totalSize'), value: formatBytes(summary.bytes) },
+        ];
+        return h('div', {
+          'data-testid': 'host-file-explorer-insights',
+          style: {
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: 16,
+            alignItems: 'center',
+            padding: '10px 12px',
+            border: '1px solid var(--dsw-alias-border-l1)',
+            borderRadius: 10,
+            background: 'var(--dsw-alias-bg-layer-1)',
+          },
+        },
+          h('div', {
+            style: { display: 'flex', flexWrap: 'wrap', gap: 18 },
+          }, figures.map((figure) => h('div', {
+            key: figure.label,
+            style: { display: 'flex', flexDirection: 'column', gap: 2 },
+          },
+            h('span', {
+              style: { fontSize: 11, color: 'var(--dsw-alias-label-secondary)' },
+            }, figure.label),
+            h('span', {
+              style: { fontSize: 16, fontWeight: 600, color: 'var(--dsw-alias-label-primary)' },
+            }, figure.value)))),
+          summary.types.length > 0
+            ? h('div', {
+              style: { display: 'flex', flexDirection: 'column', gap: 4, flex: '1 1 260px', minWidth: 0 },
+            },
+              h('span', {
+                style: { fontSize: 11, color: 'var(--dsw-alias-label-secondary)' },
+              }, t('summary.types')),
+              summary.types.map((type) => h('div', {
+                key: type.label,
+                style: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 84px', gap: 8, alignItems: 'center' },
+              },
+                h('span', {
+                  title: `${type.label} · ${type.count}`,
+                  style: {
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    minWidth: 0,
+                    fontSize: 12,
+                    color: 'var(--dsw-alias-label-secondary)',
+                  },
+                },
+                  h('span', {
+                    style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+                  }, type.label === '' ? t('summary.noExtension') : type.label),
+                  h('span', {
+                    className: 'hfe-bar-track',
+                    style: { flex: '1 1 auto', minWidth: 24 },
+                  }, h('span', {
+                    className: 'hfe-bar-fill',
+                    style: {
+                      display: 'block',
+                      width: `${largest > 0 ? Math.round((type.bytes / largest) * 100) : 0}%`,
+                    },
+                  }))),
+                h('span', {
+                  style: { fontSize: 12, textAlign: 'right', color: 'var(--dsw-alias-label-secondary)' },
+                }, formatBytes(type.bytes)))))
+            : null,
+        );
+      }, [rows, status, t]);
+
       const header = h('header', {
         style: { display: 'flex', flexDirection: 'column', gap: 10, padding: '16px 20px 12px' },
       },
@@ -1096,6 +1887,7 @@ window.__ModuleLoader__.load({
         quickPaths.length > 0 ? h('div', {
           style: { display: 'flex', flexWrap: 'wrap', gap: 6 },
         }, quickPaths) : null,
+        insights,
       );
 
       const listBody = h('div', {
@@ -1114,6 +1906,7 @@ window.__ModuleLoader__.load({
         rows.map((entry) => h('button', {
           key: entry.path,
           type: 'button',
+          className: 'hfe-row',
           onClick: () => (entry.kind === 'directory' ? open(entry.path) : select(entry)),
           style: {
             display: 'grid',
@@ -1174,19 +1967,40 @@ window.__ModuleLoader__.load({
           flexDirection: 'column',
           gap: 8,
           padding: 16,
-          borderLeft: '1px solid var(--dsw-alias-border-l1)',
+          borderLeft: narrow ? 'none' : '1px solid var(--dsw-alias-border-l1)',
+          borderTop: narrow ? '1px solid var(--dsw-alias-border-l1)' : 'none',
           background: 'var(--dsw-alias-bg-layer-1)',
           overflow: 'auto',
         },
       },
-        h('h2', {
-          style: { margin: 0, fontSize: 13, fontWeight: 600, color: 'var(--dsw-alias-label-primary)' },
-        }, t('label.preview')),
+        h('div', {
+          style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+        },
+          h('h2', {
+            style: { margin: 0, fontSize: 13, fontWeight: 600, color: 'var(--dsw-alias-label-primary)' },
+          }, t('label.preview')),
+          h('button', {
+            type: 'button',
+            onClick: toggleWrap,
+            'aria-pressed': wrap,
+            className: 'hfe-btn',
+            style: {
+              ...buttonStyle,
+              padding: '3px 10px',
+              fontSize: 12,
+              color: wrap ? 'var(--dsw-alias-brand-primary)' : 'var(--dsw-alias-label-secondary)',
+            },
+          }, t('action.wrap'))),
         selected === null
           ? h('div', { style: noteStyle }, t('label.noPreview'))
           : h('div', {
             style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)', wordBreak: 'break-all' },
           }, selected.path),
+        inspected !== null
+          ? h('div', {
+            style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)' },
+          }, `${t('label.detectedType')}: ${inspected.mime ?? inspected.kind}`)
+          : null,
         selected !== null && selected.kind === 'file'
           ? h('div', {
             style: { display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
@@ -1196,6 +2010,7 @@ window.__ModuleLoader__.load({
               onClick: () => download(selected),
               disabled: tooLarge(selected),
               style: buttonStyle,
+              className: 'hfe-btn',
             }, t('action.download')),
             tooLarge(selected)
               ? h('span', { style: { ...noteStyle, padding: 0 } }, `${t('label.tooLarge')} (${formatBytes(maxBytes)})`)
@@ -1233,7 +2048,10 @@ window.__ModuleLoader__.load({
               ? h('div', { style: { ...noteStyle, color: 'var(--dsw-alias-state-error-primary)' } }, t('label.imageFailed'))
               : null)
           : null,
-        preview?.binary
+        previewStatus === 'image-unserved'
+          ? h('div', { style: noteStyle }, t('label.imageUnserved'))
+          : null,
+        previewStatus === 'binary' || preview?.binary
           ? h('div', { style: noteStyle }, t('label.binary'))
           : null,
         preview?.truncated
@@ -1241,13 +2059,16 @@ window.__ModuleLoader__.load({
           : null,
         preview && !preview.binary
           ? h('pre', {
+            'data-testid': 'host-file-explorer-preview',
+            'data-wrap': wrap ? 'on' : 'off',
             style: {
               margin: 0,
               padding: 12,
               fontSize: 12,
               lineHeight: 1.5,
-              whiteSpace: 'pre-wrap',
-              wordBreak: 'break-word',
+              whiteSpace: wrap ? 'pre-wrap' : 'pre',
+              overflowX: wrap ? 'hidden' : 'auto',
+              wordBreak: wrap ? 'break-word' : 'normal',
               color: 'var(--dsw-alias-label-primary)',
               background: 'var(--dsw-alias-bg-layer-2)',
               border: '1px solid var(--dsw-alias-border-l1)',
@@ -1300,7 +2121,15 @@ window.__ModuleLoader__.load({
       return h('section', {
         'aria-label': t('page.title'),
         'data-testid': 'host-file-explorer-page',
+        'data-narrow': narrow ? 'true' : 'false',
+        ref: rootRef,
+        onDragEnter,
+        onDragOver,
+        onDragLeave,
+        onDrop,
+        onPaste,
         style: {
+          position: 'relative',
           display: 'flex',
           flexDirection: 'column',
           height: '100%',
@@ -1328,6 +2157,12 @@ window.__ModuleLoader__.load({
               color: uploadFailed ? 'var(--dsw-alias-state-error-primary)' : 'var(--dsw-alias-label-secondary)',
             },
           }, uploadNote)
+          : null,
+        uploadProgress !== null
+          ? h('span', {
+            'data-testid': 'host-file-explorer-upload-progress',
+            style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)' },
+          }, t('label.uploadingProgress', { done: uploadProgress.done, total: uploadProgress.total }))
           : null),
         h('div', {
           style: {
@@ -1352,6 +2187,15 @@ window.__ModuleLoader__.load({
             wordBreak: 'break-all',
           },
         }, current),
+        dragging
+          ? h('div', {
+            className: 'hfe-drop',
+            'data-testid': 'host-file-explorer-drop',
+          },
+            h('div', { className: 'hfe-drop-box' },
+              h('div', { style: { fontWeight: 600 } }, t('label.dropTitle')),
+              h('div', { style: { color: 'var(--dsw-alias-label-secondary)', marginTop: 4 } }, t('label.dropHint'))))
+          : null,
       );
     }
 
@@ -1432,7 +2276,9 @@ window.__ModuleLoader__.load({
         list: (path) => call('list', [path]),
         stat: (path) => call('stat', [path]),
         read: (path) => call('read', [path]),
+        inspect: (path) => call('inspect', [path]),
         mkdir: (path, name) => call('mkdir', [path, name]),
+        mkdirp: (path, relative) => call('mkdirp', [path, relative]),
         upload: (path, name, data) => call('upload', [path, name, data]),
         limits: () => call('limits', []),
       };

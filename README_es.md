@@ -14,7 +14,7 @@
 
 ---
 
-Explora el sistema de archivos de la máquina del host desde dentro del Harness: listados de directorios con tipos, tamaños y horas de modificación, vistas previas de archivos de texto y creación de carpetas. Cada lectura pasa por el canal Remote Host/Client, el mismo límite que usan las propias herramientas de sistema de archivos del agente. Los archivos se pueden descargar al navegador y las imágenes se previsualizan en línea. Los archivos también se pueden subir al directorio abierto.
+Explora el sistema de archivos de la máquina del host desde dentro del Harness: listados de directorios con tipos, tamaños y horas de modificación, vistas previas de archivos de texto y creación de carpetas. Cada lectura pasa por el canal Remote Host/Client, el mismo límite que usan las propias herramientas de sistema de archivos del agente. Los archivos se pueden descargar al navegador y las imágenes se previsualizan en línea. Los archivos también se pueden subir al directorio abierto. Los archivos se pueden arrastrar directamente sobre el panel, el panel lee los primeros bytes de un archivo para saber qué contiene de verdad, y el directorio abierto se puede contar y exportar.
 
 ![Panel de archivos del host](assets/screenshot-1.png)
 
@@ -30,6 +30,12 @@ Explora el sistema de archivos de la máquina del host desde dentro del Harness:
 | Creación de carpetas | Crea un subdirectorio de un solo segmento dentro del directorio actual |
 | Interfaz multilingüe | Todo el texto visible pasa por `ctx.locale`; el panel incluye doce idiomas y sigue el idioma de la interfaz |
 | Subir archivo | Envía un archivo del navegador al directorio abierto, en una llamada Remote que lleva los bytes |
+| Subir arrastrando | Acepta los archivos y carpetas que se sueltan sobre el panel y los escribe en el directorio abierto |
+| Detección de contenido | Lee los primeros bytes de un archivo: una imagen renombrada sigue siendo una imagen y un texto sin extensión sigue siendo texto |
+| Subidas seguras | Los mismos bytes nunca se escriben dos veces: una subida que repite lo que ya está se deja como está, y los bytes que difieren se escriben al lado con el primer nombre libre |
+| Resumen del directorio | Cuenta los archivos, las carpetas y los bytes del directorio abierto y muestra qué tipos de archivo ocupan el espacio |
+| Exportar la lista | Escribe la lista abierta en un archivo CSV o JSON que el navegador descarga |
+| Ajustar líneas largas | Un botón en la vista previa ajusta las líneas largas; el navegador recuerda la elección |
 
 ## Instalación
 
@@ -93,7 +99,9 @@ La **mitad Host** proporciona un servicio `ctx.hostFiles` y marca sus verbos par
 | `stat(path, signal)` | `path` | `{ path, kind, size, modified, mime }` |
 | `read(path, signal)` | `path` | `{ path, size, modified, binary, truncated, text }` |
 | `mkdir(path, name, signal)` | `path`, `name` | `{ path }` |
-| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, size }` |
+| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, name, size, deduplicated }` |
+| `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
+| `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | El archivo más grande que puede transportar una descarga |
 
 `signal` tiene que ser el último parámetro: el gateway analiza la firma del método con `Function.prototype.toString()` para derivar los parámetros del cable, y una firma rota hace fallar la llamada.
@@ -124,7 +132,7 @@ La **mitad Client** escribe a mano una contribución Typert Remote, la monta con
 ## Permisos y límites
 
 - El plugin lee el sistema de archivos del host con los **privilegios del propio proceso del Harness**: puede leer todo lo que la cuenta que lo ejecuta puede leer. Eso es inherente a lo que es un explorador de archivos del host, así que actívalo solo en máquinas y cuentas de confianza.
-- El plugin es **de solo lectura, además de crear carpetas y subir archivos**. No modifica, borra ni renombra un archivo que ya existe, y una subida nunca reemplaza uno.
+- El plugin es **solo de lectura, además crea carpetas y sube archivos**. No modifica, borra ni renombra un archivo que ya existe: una subida nunca reemplaza a otra del mismo nombre, se escribe al lado con un nombre libre.
 - Un listado devuelve como máximo 2000 entradas y una vista previa lee como máximo 256 KiB.
 - Una descarga transporta como máximo el límite de bytes de adjuntos del Harness (20 MiB por defecto); si se supera, el panel lo explica antes de empezar.
 

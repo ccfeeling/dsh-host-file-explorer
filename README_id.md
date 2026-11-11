@@ -14,7 +14,7 @@
 
 ---
 
-Jelajahi sistem berkas mesin host dari dalam Harness: daftar direktori beserta jenis, ukuran, dan waktu modifikasinya, pratinjau berkas teks, serta pembuatan folder. Setiap pembacaan melewati kanal Remote Host/Client, batas yang sama dengan yang dipakai oleh alat sistem berkas milik agent itu sendiri. File dapat diunduh ke peramban, dan gambar dapat dipratinjau langsung di panel. Berkas juga dapat diunggah ke direktori yang terbuka.
+Jelajahi sistem berkas mesin host dari dalam Harness: daftar direktori beserta jenis, ukuran, dan waktu modifikasinya, pratinjau berkas teks, serta pembuatan folder. Setiap pembacaan melewati kanal Remote Host/Client, batas yang sama dengan yang dipakai oleh alat sistem berkas milik agent itu sendiri. File dapat diunduh ke peramban, dan gambar dapat dipratinjau langsung di panel. Berkas juga dapat diunggah ke direktori yang terbuka. Berkas bisa langsung dijatuhkan ke panel, panel membaca byte pertama berkas untuk tahu isinya sebenarnya, dan direktori yang terbuka bisa dihitung lalu diekspor.
 
 ![Panel file host](assets/screenshot-1.png)
 
@@ -30,6 +30,12 @@ Jelajahi sistem berkas mesin host dari dalam Harness: daftar direktori beserta j
 | Pembuatan folder | Membuat subdirektori satu segmen di dalam direktori saat ini |
 | Antarmuka multibahasa | Semua teks yang terlihat melewati `ctx.locale`; panel ini memiliki dua belas bahasa dan mengikuti bahasa antarmuka |
 | Unggah berkas | Mengirim berkas dari peramban ke direktori yang terbuka dalam satu pemanggilan Remote yang membawa byte-nya |
+| Unggah dengan menjatuhkan | Menerima berkas dan folder yang dijatuhkan ke panel lalu menuliskannya ke direktori yang terbuka |
+| Deteksi isi | Membaca byte pertama berkas: gambar yang diganti namanya tetap gambar, dan teks tanpa ekstensi tetap teks |
+| Unggahan aman | Byte yang sama tidak pernah ditulis dua kali: unggahan yang mengulangi isi yang sudah ada dibiarkan di tempatnya, dan byte yang berbeda ditulis di sebelahnya dengan nama kosong pertama |
+| Ringkasan direktori | Menghitung berkas, folder, dan byte pada direktori yang terbuka serta menunjukkan tipe berkas yang memakan ruang |
+| Ekspor daftar | Menulis daftar yang terbuka ke berkas CSV atau JSON yang diunduh peramban |
+| Bungkus baris panjang | Tombol di panel pratinjau membungkus baris panjang; peramban mengingat pilihan itu |
 
 ## Instalasi
 
@@ -93,7 +99,9 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 | `stat(path, signal)` | `path` | `{ path, kind, size, modified, mime }` |
 | `read(path, signal)` | `path` | `{ path, size, modified, binary, truncated, text }` |
 | `mkdir(path, name, signal)` | `path`, `name` | `{ path }` |
-| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, size }` |
+| `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, name, size, deduplicated }` |
+| `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
+| `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | Berkas terbesar yang boleh diangkut satu unduhan |
 
 `signal` harus menjadi parameter terakhir: gateway mengurai tanda tangan method dengan `Function.prototype.toString()` untuk menurunkan parameter wire, dan tanda tangan yang rusak membuat pemanggilan gagal.
@@ -124,7 +132,7 @@ Satu jawaban dibatasi oleh batas byte lampiran Harness (20 MiB secara bawaan). H
 ## Izin dan batasan
 
 - Plugin membaca sistem berkas host dengan **hak akses proses Harness itu sendiri**: ia dapat membaca semua yang dapat dibaca oleh akun yang menjalankannya. Hal ini melekat pada apa itu penjelajah file host, jadi hanya aktifkan di mesin dan akun yang Anda percaya.
-- Plugin ini **hanya membaca, membuat folder, dan menerima unggahan**. Ia tidak mengubah, menghapus, atau mengganti nama berkas yang sudah ada, dan unggahan tidak pernah menimpa berkas lama.
+- Plugin ini **hanya membaca, selain itu membuat folder dan mengunggah berkas**. Ia tidak mengubah, menghapus, atau mengganti nama berkas yang sudah ada: unggahan tidak pernah menimpa berkas bernama sama, melainkan ditulis di sebelahnya dengan nama yang kosong.
 - Satu daftar mengembalikan paling banyak 2000 entri, dan satu pratinjau membaca paling banyak 256 KiB.
 - Satu unduhan mengangkut paling banyak batas byte lampiran Harness (20 MiB secara bawaan); bila terlampaui, panel menjelaskan alasannya lebih dulu.
 
