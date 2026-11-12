@@ -11,9 +11,7 @@
  *
  * The module contributes two slot entries: the sidebar button that opens the
  * panel, and the panel itself. Both are named by one panel id, which is how
- * the sidebar knows which main panel a button opens. While it is loaded the
- * shell's right panel is removed as well, because the page carries what that
- * panel used to carry.
+ * the sidebar knows which main panel a button opens.
  */
 window.__ModuleLoader__.load({
   id: '@local/dsh-host-file-explorer',
@@ -1711,156 +1709,6 @@ window.__ModuleLoader__.load({
       for (let step = index; step < from.length; step += 1) parts.push('..');
       parts.push(...to.slice(index));
       return parts.length === 0 ? '.' : parts.join(separator);
-    }
-
-    /**
-     * The number of columns the shell lays out on its own.
-     *
-     * The shell owns the left sidebar, the centre and the right bar. A column
-     * beside them belongs to a plugin that asked for one of its own.
-     */
-    const SHELL_COLUMNS = 3;
-
-    /**
-     * Split a list of grid tracks into the tracks themselves.
-     *
-     * A track may hold a function such as `minmax(0px, 1fr)`, whose arguments
-     * are separated by a space of their own, so the split follows the
-     * parentheses rather than the spaces.
-     *
-     * @param value - the value of a `grid-template-columns` property.
-     * @returns the tracks of that value.
-     */
-    function splitTracks(value) {
-      const tracks = [];
-      let depth = 0;
-      let current = '';
-      for (const character of String(value ?? '')) {
-        if (character === '(') depth += 1;
-        if (character === ')') depth = Math.max(0, depth - 1);
-        if (character === ' ' && depth === 0) {
-          if (current !== '') {
-            tracks.push(current);
-            current = '';
-          }
-          continue;
-        }
-        current += character;
-      }
-      if (current !== '') tracks.push(current);
-      return tracks;
-    }
-
-    /**
-     * Keep the column beside the shell's own out of the layout, for good.
-     *
-     * The shell lays out three columns of its own — the left sidebar, the
-     * centre and the right bar — and a plugin that wants a column of its own
-     * adds a fourth one and writes the track it sits in. This browser carries
-     * what that column used to carry, so the column is not wanted at all: it
-     * stays hidden for as long as the plugin is loaded, not only while the
-     * file page is open.
-     *
-     * The track list is set through a stylesheet of this plugin's own: the
-     * plugin that wrote the track watches the list and writes it again, so a
-     * list written from here would be fought over. A mutation observer picks
-     * up a column mounted after this one, and follows the shell when it
-     * resizes its own tracks.
-     *
-     * @returns a function that puts the column and the shell back.
-     */
-    function removeTheRightPanel() {
-      if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return () => {};
-      const style = document.createElement('style');
-      style.textContent = '[data-hfe-shell-grid]{grid-template-columns:var(--hfe-shell-columns)!important;grid-auto-columns:0!important}';
-      document.head.appendChild(style);
-      const hidden = new Map();
-      const columns = new Map();
-      const hide = (element) => {
-        if (!hidden.has(element)) hidden.set(element, element.style.display);
-        element.style.display = 'none';
-      };
-      let grid = null;
-      let gridObserver = null;
-      let scheduled = false;
-
-      function schedule() {
-        if (scheduled) return;
-        scheduled = true;
-        if (typeof requestAnimationFrame === 'function') requestAnimationFrame(sync);
-        else setTimeout(sync, 0);
-      }
-
-      function attach(found) {
-        if (found === grid) return;
-        if (grid !== null) {
-          grid.removeAttribute('data-hfe-shell-grid');
-          grid.style.removeProperty('--hfe-shell-columns');
-          gridObserver?.disconnect();
-        }
-        grid = found;
-        if (grid !== null) {
-          gridObserver = new MutationObserver(schedule);
-          gridObserver.observe(grid, {
-            attributes: true,
-            attributeFilter: ['style'],
-            childList: true,
-          });
-        }
-      }
-
-      function sync() {
-        scheduled = false;
-        attach(document.querySelector('[data-rightbar-col]')?.parentElement ?? null);
-        if (grid === null) return;
-        const tracks = splitTracks(grid.style.gridTemplateColumns);
-        if (tracks.length > SHELL_COLUMNS) {
-          const width = tracks.slice(0, SHELL_COLUMNS).join(' ');
-          if (grid.style.getPropertyValue('--hfe-shell-columns') !== width) {
-            grid.style.setProperty('--hfe-shell-columns', width);
-          }
-          if (!grid.hasAttribute('data-hfe-shell-grid')) grid.setAttribute('data-hfe-shell-grid', '');
-        } else if (grid.hasAttribute('data-hfe-shell-grid')) {
-          grid.removeAttribute('data-hfe-shell-grid');
-        }
-        for (const child of grid.children) {
-          const start = Number.parseInt(getComputedStyle(child).gridColumnStart, 10);
-          if (!Number.isFinite(start) || start <= SHELL_COLUMNS) continue;
-          if (!columns.has(child)) columns.set(child, child.getBoundingClientRect().left);
-          hide(child);
-        }
-        for (const element of columns.keys()) {
-          if (!element.isConnected) columns.delete(element);
-        }
-        const widths = [...columns.values()];
-        for (const child of grid.children) {
-          if (getComputedStyle(child).position !== 'absolute') continue;
-          const left = child.getBoundingClientRect().left;
-          const beside = widths.some((width) => Math.abs(width - left) <= 12);
-          if (!beside && !child.classList.contains('sol-exp-resize-handle')) continue;
-          hide(child);
-        }
-      }
-
-      // The shell renders its grid after this half is loaded, and a plugin
-      // may replace it later. The document observer therefore only looks for
-      // the grid until it is there; the grid's own observer follows the
-      // tracks and the columns inside it.
-      const observer = new MutationObserver(() => {
-        if (grid === null || !grid.isConnected) sync();
-      });
-      observer.observe(document.documentElement, { childList: true, subtree: true });
-      sync();
-      return () => {
-        observer.disconnect();
-        gridObserver?.disconnect();
-        if (grid !== null) {
-          grid.removeAttribute('data-hfe-shell-grid');
-          grid.style.removeProperty('--hfe-shell-columns');
-        }
-        style.remove();
-        for (const [element, display] of hidden) element.style.display = display;
-      };
     }
 
     /**
@@ -4278,23 +4126,6 @@ window.__ModuleLoader__.load({
         release?.();
         release = null;
       }, 'host-file-explorer: remote namespace');
-
-      /**
-       * Take the right panel away for the whole app, for as long as the
-       * plugin is loaded.
-       *
-       * The file browser carries what the panel used to carry, so the shell's
-       * right bar stays closed and a column a plugin put beside the shell's
-       * own stays hidden whether the file page is open or not.
-       */
-      ctx.effect(() => {
-        const restore = removeTheRightPanel();
-        ctx.layout?.closeRightbar();
-        return () => {
-          restore();
-          ctx.layout?.openRightbar(true, false);
-        };
-      }, 'host-file-explorer: right panel');
 
       ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
         name: 'sidebar.panellist',
