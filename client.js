@@ -2918,6 +2918,7 @@ window.__ModuleLoader__.load({
             : api.createFile(dialog.targetDir, name);
           call.then(() => {
             setDialog(null);
+            setSearchResults(null);
             refresh();
           }).catch(fail);
           return;
@@ -2932,6 +2933,7 @@ window.__ModuleLoader__.load({
             setPreview(null);
             setPreviewStatus('idle');
             setInspected(null);
+            setSearchResults(null);
             if (directory === dialog.target.path) setDirectory(result.path);
             else refresh();
           }).catch(fail);
@@ -2945,6 +2947,7 @@ window.__ModuleLoader__.load({
             setPreview(null);
             setPreviewStatus('idle');
             setInspected(null);
+            setSearchResults(null);
             if (directory === dialog.target.path) {
               setDirectory(listing?.parent ?? listing?.home ?? '');
             } else {
@@ -4033,7 +4036,7 @@ window.__ModuleLoader__.load({
                     || ((dialog.kind === 'create' || dialog.kind === 'rename') && String(dialog.value).trim() === ''),
                   'data-testid': 'host-file-explorer-dialog-confirm',
                   style: confirmStyle,
-                }, dialog.busy === true ? t('state.loading') : confirmLabel))));
+                }, confirmLabel))));
       })();
 
       return h('section', {
