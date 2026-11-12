@@ -105,6 +105,23 @@ window.__ModuleLoader__.load({
         'action.search': 'Search',
         'action.sourceControl': 'Source control',
         'action.terminal': 'Terminal',
+        'tab.list': 'Directory list',
+        'action.rename': 'Rename',
+        'action.properties': 'Properties',
+        'action.delete': 'Delete',
+        'action.openTerminalHere': 'Open terminal here',
+        'action.copyRelative': 'Copy relative path',
+        'action.copyAbsolute': 'Copy absolute path',
+        'label.propertiesTitle': 'Properties',
+        'label.relativePath': 'Relative path',
+        'label.absolutePath': 'Absolute path',
+        'label.copied': 'Copied to the clipboard.',
+        'label.copyFailed': 'The text could not be copied.',
+        'label.renameHint': 'Enter the new name for “{name}”.',
+        'label.deleteTitle': 'Delete “{name}”?',
+        'label.deleteHint': 'This cannot be undone.',
+        'label.kindFile': 'File',
+        'label.kindFolder': 'Folder',
         'action.close': 'Close',
         'label.newName': 'Name',
         'label.searchQuery': 'File name',
@@ -178,6 +195,23 @@ window.__ModuleLoader__.load({
         'action.search': '搜索',
         'action.sourceControl': '源代码管理',
         'action.terminal': '终端',
+        'tab.list': '目录列表',
+        'action.rename': '重命名',
+        'action.properties': '属性',
+        'action.delete': '删除',
+        'action.openTerminalHere': '终端打开本目录',
+        'action.copyRelative': '复制相对路径',
+        'action.copyAbsolute': '复制绝对路径',
+        'label.propertiesTitle': '属性',
+        'label.relativePath': '相对路径',
+        'label.absolutePath': '绝对路径',
+        'label.copied': '已复制到剪贴板。',
+        'label.copyFailed': '无法复制文本。',
+        'label.renameHint': '输入“{name}”的新名称。',
+        'label.deleteTitle': '删除“{name}”？',
+        'label.deleteHint': '此操作无法撤销。',
+        'label.kindFile': '文件',
+        'label.kindFolder': '文件夹',
         'action.close': '关闭',
         'label.newName': '名称',
         'label.searchQuery': '文件名',
@@ -251,6 +285,23 @@ window.__ModuleLoader__.load({
         'action.search': '搜尋',
         'action.sourceControl': '原始碼管理',
         'action.terminal': '終端機',
+        'tab.list': '目錄列表',
+        'action.rename': '重新命名',
+        'action.properties': '屬性',
+        'action.delete': '刪除',
+        'action.openTerminalHere': '終端機開啟本目錄',
+        'action.copyRelative': '複製相對路徑',
+        'action.copyAbsolute': '複製絕對路徑',
+        'label.propertiesTitle': '屬性',
+        'label.relativePath': '相對路徑',
+        'label.absolutePath': '絕對路徑',
+        'label.copied': '已複製到剪貼簿。',
+        'label.copyFailed': '無法複製文字。',
+        'label.renameHint': '輸入「{name}」的新名稱。',
+        'label.deleteTitle': '刪除「{name}」？',
+        'label.deleteHint': '此操作無法復原。',
+        'label.kindFile': '檔案',
+        'label.kindFolder': '資料夾',
         'action.close': '關閉',
         'label.newName': '名稱',
         'label.searchQuery': '檔案名稱',
@@ -324,6 +375,23 @@ window.__ModuleLoader__.load({
         'action.search': '検索',
         'action.sourceControl': 'ソース管理',
         'action.terminal': 'ターミナル',
+        'tab.list': 'ディレクトリ一覧',
+        'action.rename': '名前を変更',
+        'action.properties': 'プロパティ',
+        'action.delete': '削除',
+        'action.openTerminalHere': 'このフォルダでターミナルを開く',
+        'action.copyRelative': '相対パスをコピー',
+        'action.copyAbsolute': '絶対パスをコピー',
+        'label.propertiesTitle': 'プロパティ',
+        'label.relativePath': '相対パス',
+        'label.absolutePath': '絶対パス',
+        'label.copied': 'クリップボードにコピーしました。',
+        'label.copyFailed': 'テキストをコピーできませんでした。',
+        'label.renameHint': '「{name}」の新しい名前を入力してください。',
+        'label.deleteTitle': '「{name}」を削除しますか？',
+        'label.deleteHint': 'この操作は取り消せません。',
+        'label.kindFile': 'ファイル',
+        'label.kindFolder': 'フォルダ',
         'action.close': '閉じる',
         'label.newName': '名前',
         'label.searchQuery': 'ファイル名',
@@ -397,6 +465,23 @@ window.__ModuleLoader__.load({
         'action.search': '검색',
         'action.sourceControl': '소스 관리',
         'action.terminal': '터미널',
+        'tab.list': '디렉터리 목록',
+        'action.rename': '이름 바꾸기',
+        'action.properties': '속성',
+        'action.delete': '삭제',
+        'action.openTerminalHere': '이 디렉터리에서 터미널 열기',
+        'action.copyRelative': '상대 경로 복사',
+        'action.copyAbsolute': '절대 경로 복사',
+        'label.propertiesTitle': '속성',
+        'label.relativePath': '상대 경로',
+        'label.absolutePath': '절대 경로',
+        'label.copied': '클립보드에 복사했습니다.',
+        'label.copyFailed': '텍스트를 복사할 수 없습니다.',
+        'label.renameHint': '“{name}”의 새 이름을 입력하세요.',
+        'label.deleteTitle': '“{name}”을(를) 삭제할까요?',
+        'label.deleteHint': '이 작업은 되돌릴 수 없습니다.',
+        'label.kindFile': '파일',
+        'label.kindFolder': '폴더',
         'action.close': '닫기',
         'label.newName': '이름',
         'label.searchQuery': '파일 이름',
@@ -470,6 +555,23 @@ window.__ModuleLoader__.load({
         'action.search': 'Rechercher',
         'action.sourceControl': 'Contrôle de version',
         'action.terminal': 'Terminal',
+        'tab.list': 'Liste des fichiers',
+        'action.rename': 'Renommer',
+        'action.properties': 'Propriétés',
+        'action.delete': 'Supprimer',
+        'action.openTerminalHere': 'Ouvrir un terminal ici',
+        'action.copyRelative': 'Copier le chemin relatif',
+        'action.copyAbsolute': 'Copier le chemin absolu',
+        'label.propertiesTitle': 'Propriétés',
+        'label.relativePath': 'Chemin relatif',
+        'label.absolutePath': 'Chemin absolu',
+        'label.copied': 'Copié dans le presse-papiers.',
+        'label.copyFailed': 'Le texte n’a pas pu être copié.',
+        'label.renameHint': 'Saisissez le nouveau nom de « {name} ».',
+        'label.deleteTitle': 'Supprimer « {name} » ?',
+        'label.deleteHint': 'Cette action est irréversible.',
+        'label.kindFile': 'Fichier',
+        'label.kindFolder': 'Dossier',
         'action.close': 'Fermer',
         'label.newName': 'Nom',
         'label.searchQuery': 'Nom du fichier',
@@ -543,6 +645,23 @@ window.__ModuleLoader__.load({
         'action.search': 'Suchen',
         'action.sourceControl': 'Versionsverwaltung',
         'action.terminal': 'Terminal',
+        'tab.list': 'Dateiliste',
+        'action.rename': 'Umbenennen',
+        'action.properties': 'Eigenschaften',
+        'action.delete': 'Löschen',
+        'action.openTerminalHere': 'Terminal hier öffnen',
+        'action.copyRelative': 'Relativen Pfad kopieren',
+        'action.copyAbsolute': 'Absoluten Pfad kopieren',
+        'label.propertiesTitle': 'Eigenschaften',
+        'label.relativePath': 'Relativer Pfad',
+        'label.absolutePath': 'Absoluter Pfad',
+        'label.copied': 'In die Zwischenablage kopiert.',
+        'label.copyFailed': 'Der Text konnte nicht kopiert werden.',
+        'label.renameHint': 'Geben Sie den neuen Namen für „{name}“ ein.',
+        'label.deleteTitle': '„{name}“ löschen?',
+        'label.deleteHint': 'Dies kann nicht rückgängig gemacht werden.',
+        'label.kindFile': 'Datei',
+        'label.kindFolder': 'Ordner',
         'action.close': 'Schließen',
         'label.newName': 'Name',
         'label.searchQuery': 'Dateiname',
@@ -616,6 +735,23 @@ window.__ModuleLoader__.load({
         'action.search': 'Buscar',
         'action.sourceControl': 'Control de versiones',
         'action.terminal': 'Terminal',
+        'tab.list': 'Lista de archivos',
+        'action.rename': 'Renombrar',
+        'action.properties': 'Propiedades',
+        'action.delete': 'Eliminar',
+        'action.openTerminalHere': 'Abrir terminal aquí',
+        'action.copyRelative': 'Copiar ruta relativa',
+        'action.copyAbsolute': 'Copiar ruta absoluta',
+        'label.propertiesTitle': 'Propiedades',
+        'label.relativePath': 'Ruta relativa',
+        'label.absolutePath': 'Ruta absoluta',
+        'label.copied': 'Copiado al portapapeles.',
+        'label.copyFailed': 'No se pudo copiar el texto.',
+        'label.renameHint': 'Introduce el nuevo nombre de «{name}».',
+        'label.deleteTitle': '¿Eliminar «{name}»?',
+        'label.deleteHint': 'Esta acción no se puede deshacer.',
+        'label.kindFile': 'Archivo',
+        'label.kindFolder': 'Carpeta',
         'action.close': 'Cerrar',
         'label.newName': 'Nombre',
         'label.searchQuery': 'Nombre de archivo',
@@ -689,6 +825,23 @@ window.__ModuleLoader__.load({
         'action.search': 'Поиск',
         'action.sourceControl': 'Контроль версий',
         'action.terminal': 'Терминал',
+        'tab.list': 'Список файлов',
+        'action.rename': 'Переименовать',
+        'action.properties': 'Свойства',
+        'action.delete': 'Удалить',
+        'action.openTerminalHere': 'Открыть терминал здесь',
+        'action.copyRelative': 'Копировать относительный путь',
+        'action.copyAbsolute': 'Копировать абсолютный путь',
+        'label.propertiesTitle': 'Свойства',
+        'label.relativePath': 'Относительный путь',
+        'label.absolutePath': 'Абсолютный путь',
+        'label.copied': 'Скопировано в буфер обмена.',
+        'label.copyFailed': 'Не удалось скопировать текст.',
+        'label.renameHint': 'Введите новое имя для «{name}».',
+        'label.deleteTitle': 'Удалить «{name}»?',
+        'label.deleteHint': 'Это действие нельзя отменить.',
+        'label.kindFile': 'Файл',
+        'label.kindFolder': 'Папка',
         'action.close': 'Закрыть',
         'label.newName': 'Имя',
         'label.searchQuery': 'Имя файла',
@@ -762,6 +915,23 @@ window.__ModuleLoader__.load({
         'action.search': 'Pesquisar',
         'action.sourceControl': 'Controle de versão',
         'action.terminal': 'Terminal',
+        'tab.list': 'Lista de arquivos',
+        'action.rename': 'Renomear',
+        'action.properties': 'Propriedades',
+        'action.delete': 'Excluir',
+        'action.openTerminalHere': 'Abrir terminal aqui',
+        'action.copyRelative': 'Copiar caminho relativo',
+        'action.copyAbsolute': 'Copiar caminho absoluto',
+        'label.propertiesTitle': 'Propriedades',
+        'label.relativePath': 'Caminho relativo',
+        'label.absolutePath': 'Caminho absoluto',
+        'label.copied': 'Copiado para a área de transferência.',
+        'label.copyFailed': 'Não foi possível copiar o texto.',
+        'label.renameHint': 'Digite o novo nome de “{name}”.',
+        'label.deleteTitle': 'Excluir “{name}”?',
+        'label.deleteHint': 'Isto não pode ser desfeito.',
+        'label.kindFile': 'Arquivo',
+        'label.kindFolder': 'Pasta',
         'action.close': 'Fechar',
         'label.newName': 'Nome',
         'label.searchQuery': 'Nome do arquivo',
@@ -835,6 +1005,23 @@ window.__ModuleLoader__.load({
         'action.search': 'Cerca',
         'action.sourceControl': 'Controllo versione',
         'action.terminal': 'Terminal',
+        'tab.list': 'Elenco file',
+        'action.rename': 'Rinomina',
+        'action.properties': 'Proprietà',
+        'action.delete': 'Elimina',
+        'action.openTerminalHere': 'Apri terminale qui',
+        'action.copyRelative': 'Copia percorso relativo',
+        'action.copyAbsolute': 'Copia percorso assoluto',
+        'label.propertiesTitle': 'Proprietà',
+        'label.relativePath': 'Percorso relativo',
+        'label.absolutePath': 'Percorso assoluto',
+        'label.copied': 'Copiato negli appunti.',
+        'label.copyFailed': 'Impossibile copiare il testo.',
+        'label.renameHint': 'Inserisci il nuovo nome per «{name}».',
+        'label.deleteTitle': 'Eliminare «{name}»?',
+        'label.deleteHint': 'Questa operazione non può essere annullata.',
+        'label.kindFile': 'File',
+        'label.kindFolder': 'Cartella',
         'action.close': 'Chiudi',
         'label.newName': 'Nome',
         'label.searchQuery': 'Nome file',
@@ -908,6 +1095,23 @@ window.__ModuleLoader__.load({
         'action.search': 'Ara',
         'action.sourceControl': 'Kaynak denetimi',
         'action.terminal': 'Terminal',
+        'tab.list': 'Dizin listesi',
+        'action.rename': 'Yeniden adlandır',
+        'action.properties': 'Özellikler',
+        'action.delete': 'Sil',
+        'action.openTerminalHere': 'Terminali burada aç',
+        'action.copyRelative': 'Göreli yolu kopyala',
+        'action.copyAbsolute': 'Mutlak yolu kopyala',
+        'label.propertiesTitle': 'Özellikler',
+        'label.relativePath': 'Göreli yol',
+        'label.absolutePath': 'Mutlak yol',
+        'label.copied': 'Panoya kopyalandı.',
+        'label.copyFailed': 'Metin kopyalanamadı.',
+        'label.renameHint': '“{name}” için yeni adı girin.',
+        'label.deleteTitle': '“{name}” silinsin mi?',
+        'label.deleteHint': 'Bu işlem geri alınamaz.',
+        'label.kindFile': 'Dosya',
+        'label.kindFolder': 'Klasör',
         'action.close': 'Kapat',
         'label.newName': 'Ad',
         'label.searchQuery': 'Dosya adı',
@@ -1265,6 +1469,66 @@ window.__ModuleLoader__.load({
           },
         },
         {
+          id: '@local/dsh-host-file-explorer#hostFiles/rename',
+          service: NAMESPACE,
+          namespace: NAMESPACE,
+          method: 'rename',
+          invocation: { kind: 'direct' },
+          parameters: [
+            {
+              name: 'path',
+              wire: 'path',
+              source: 'json',
+              codec: {
+                mode: 'strict',
+                typeSymbol: '@local/dsh-host-file-explorer#hostFiles/rename:path',
+                create: () => z.string(),
+              },
+            },
+            {
+              name: 'name',
+              wire: 'name',
+              source: 'json',
+              codec: {
+                mode: 'strict',
+                typeSymbol: '@local/dsh-host-file-explorer#hostFiles/rename:name',
+                create: () => z.string(),
+              },
+            },
+          ],
+          cancellation: { parameter: 'signal' },
+          result: {
+            mode: 'strict',
+            typeSymbol: '@local/dsh-host-file-explorer#hostFiles/rename:result',
+            create: () => z.object({ path: z.string(), name: z.string() }),
+          },
+        },
+        {
+          id: '@local/dsh-host-file-explorer#hostFiles/deleteEntry',
+          service: NAMESPACE,
+          namespace: NAMESPACE,
+          method: 'deleteEntry',
+          invocation: { kind: 'direct' },
+          parameters: [
+            {
+              name: 'path',
+              wire: 'path',
+              source: 'json',
+              codec: {
+                mode: 'strict',
+                typeSymbol: '@local/dsh-host-file-explorer#hostFiles/deleteEntry:path',
+                create: () => z.string(),
+              },
+            },
+          ],
+          cancellation: { parameter: 'signal' },
+          result: {
+            mode: 'strict',
+            typeSymbol: '@local/dsh-host-file-explorer#hostFiles/deleteEntry:result',
+            create: () => z.object({ path: z.string() }),
+          },
+        },
+        {
           id: '@local/dsh-host-file-explorer#hostFiles/search',
           service: NAMESPACE,
           namespace: NAMESPACE,
@@ -1410,6 +1674,43 @@ window.__ModuleLoader__.load({
     function formatTime(modified) {
       if (typeof modified !== 'number' || !Number.isFinite(modified)) return '';
       return new Date(modified).toLocaleString();
+    }
+
+    /**
+     * The directory that holds one path.
+     *
+     * @param path - a file or directory path.
+     * @returns the path without its last segment.
+     */
+    function parentDirectory(path) {
+      const value = String(path ?? '').replace(/[\\/]+$/, '');
+      const at = Math.max(value.lastIndexOf('/'), value.lastIndexOf('\\'));
+      return at > 0 ? value.slice(0, at) : value;
+    }
+
+    /**
+     * One path expressed relative to a directory.
+     *
+     * @param base - the directory the reader is in.
+     * @param target - the path to describe.
+     * @returns the relative path, or the target itself across volumes.
+     */
+    function relativePath(base, target) {
+      const root = String(base ?? '').replace(/[\\/]+$/, '');
+      const text = String(target ?? '');
+      if (root === '' || text === '') return text;
+      const separator = root.includes('\\') && !root.includes('/') ? '\\' : '/';
+      const from = root.split(/[\\/]+/).filter((part) => part !== '');
+      const to = text.split(/[\\/]+/).filter((part) => part !== '');
+      if (from.length > 0 && to.length > 0
+        && from[0].endsWith(':') && to[0].endsWith(':')
+        && from[0].toLowerCase() !== to[0].toLowerCase()) return text;
+      let index = 0;
+      while (index < from.length && index < to.length && from[index] === to[index]) index += 1;
+      const parts = [];
+      for (let step = index; step < from.length; step += 1) parts.push('..');
+      parts.push(...to.slice(index));
+      return parts.length === 0 ? '.' : parts.join(separator);
     }
 
     /**
@@ -1659,6 +1960,11 @@ window.__ModuleLoader__.load({
 .hfe-btn:hover:not(:disabled) { background: var(--dsw-alias-bg-layer-3); }
 .hfe-btn:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 1px; }
 .hfe-row:hover { background: var(--dsw-alias-bg-layer-2); }
+.hfe-tab { transition: background-color .12s ease, color .12s ease; }
+.hfe-tab:hover { background: var(--dsw-alias-bg-layer-2); }
+.hfe-menu-item { transition: background-color .12s ease; }
+.hfe-menu-item:hover:not(:disabled) { background: var(--dsw-alias-bg-layer-3); }
+.hfe-menu-item:disabled { opacity: .45; }
 .hfe-row:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: -2px; }
 .hfe-bar-track { height: 6px; border-radius: 999px; background: var(--dsw-alias-bg-layer-3); overflow: hidden; }
 .hfe-bar-fill { height: 100%; border-radius: 999px; background: var(--dsw-alias-brand-primary); }
@@ -1923,9 +2229,15 @@ window.__ModuleLoader__.load({
       const [command, setCommand] = useState('');
       const [commandOutput, setCommandOutput] = useState([]);
       const [commandRunning, setCommandRunning] = useState(false);
+      const [terminalDir, setTerminalDir] = useState('');
+      const [activeTab, setActiveTab] = useState('list');
+      const [menu, setMenu] = useState(null);
+      const [dialog, setDialog] = useState(null);
+      const [toast, setToast] = useState('');
       const listingRequest = useRef(0);
       const previewRequest = useRef(0);
       const fileInput = useRef(null);
+      const terminalInput = useRef(null);
       const rootRef = useRef(null);
       const dragDepth = useRef(0);
       const started = useRef(false);
@@ -2043,6 +2355,8 @@ window.__ModuleLoader__.load({
         setPreviewStatus('idle');
         setSearchResults(null);
         setSearchError('');
+        setMenu(null);
+        setDialog(null);
       }, []);
 
       const refresh = useCallback(() => {
@@ -2107,6 +2421,33 @@ window.__ModuleLoader__.load({
           });
         });
       }, [api]);
+
+      /**
+       * Stop previewing the file that is shown.
+       */
+      const closePreview = useCallback(() => {
+        setSelected(null);
+        setPreview(null);
+        setInspected(null);
+        setPreviewStatus('idle');
+        setImageFailed(false);
+      }, []);
+
+      /**
+       * Preview one file, or stop previewing it when it is already shown.
+       *
+       * The preview belongs to the selection: a second click on the same file
+       * puts the pane away, so the listing can have the whole width again.
+       *
+       * @param entry - the file the reader clicked.
+       */
+      const toggleSelect = useCallback((entry) => {
+        if (selected !== null && selected.path === entry.path) {
+          closePreview();
+          return;
+        }
+        select(entry);
+      }, [closePreview, select, selected]);
 
       /**
        * Create one file or one folder in the directory that is open.
@@ -2179,8 +2520,9 @@ window.__ModuleLoader__.load({
       const runCommand = useCallback(() => {
         const line = command.trim();
         if (line === '') return;
+        const cwd = terminalDir !== '' ? terminalDir : (listing?.path ?? directory);
         setCommandRunning(true);
-        api.exec(directory, line).then((result) => {
+        api.exec(cwd, line).then((result) => {
           setCommandRunning(false);
           setCommandOutput((items) => [...items, result].slice(-50));
           setCommand('');
@@ -2193,7 +2535,7 @@ window.__ModuleLoader__.load({
             stderr: cause?.message ?? String(cause),
           }].slice(-50));
         });
-      }, [api, command, directory]);
+      }, [api, command, directory, listing, terminalDir]);
 
       /**
        * Hand files to the host, a few at a time.
@@ -2406,6 +2748,264 @@ window.__ModuleLoader__.load({
 
       const current = listing?.path ?? directory;
       const rows = listing?.entries ?? [];
+      const shownTab = terminalOpen ? activeTab : 'list';
+
+      /**
+       * Close the context menu on a click elsewhere, Escape, or a resize.
+       */
+      useEffect(() => {
+        if (menu === null) return undefined;
+        const onPointer = () => setMenu(null);
+        const onKey = (event) => {
+          if (event.key === 'Escape') setMenu(null);
+        };
+        document.addEventListener('mousedown', onPointer);
+        document.addEventListener('keydown', onKey, true);
+        window.addEventListener('keydown', onKey, true);
+        window.addEventListener('resize', onPointer);
+        window.addEventListener('scroll', onPointer, true);
+        return () => {
+          document.removeEventListener('mousedown', onPointer);
+          document.removeEventListener('keydown', onKey, true);
+          window.removeEventListener('keydown', onKey, true);
+          window.removeEventListener('resize', onPointer);
+          window.removeEventListener('scroll', onPointer, true);
+        };
+      }, [menu]);
+
+      /**
+       * Let Escape put a dialog away while it is not working.
+       */
+      useEffect(() => {
+        if (dialog === null) return undefined;
+        const onKey = (event) => {
+          if (event.key === 'Escape' && dialog.busy !== true) setDialog(null);
+        };
+        document.addEventListener('keydown', onKey, true);
+        window.addEventListener('keydown', onKey, true);
+        return () => {
+          document.removeEventListener('keydown', onKey, true);
+          window.removeEventListener('keydown', onKey, true);
+        };
+      }, [dialog]);
+
+      /** Show a short confirmation, then let it fade away. */
+      useEffect(() => {
+        if (toast === '') return undefined;
+        const timer = setTimeout(() => setToast(''), 2200);
+        return () => clearTimeout(timer);
+      }, [toast]);
+
+      /** Put the cursor in the command line when its tab comes forward. */
+      useEffect(() => {
+        if (terminalOpen !== true || activeTab !== 'terminal') return undefined;
+        const timer = setTimeout(() => terminalInput.current?.focus(), 0);
+        return () => clearTimeout(timer);
+      }, [activeTab, terminalOpen]);
+
+      /**
+       * Copy one string, falling back to a selection when the Clipboard API
+       * is unavailable on a plain-HTTP page.
+       *
+       * @param text - the text to put on the clipboard.
+       */
+      const copyText = useCallback(async (text) => {
+        let copied = false;
+        try {
+          if (navigator.clipboard?.writeText !== undefined) {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          }
+        } catch {
+          copied = false;
+        }
+        if (!copied) {
+          try {
+            const area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            copied = document.execCommand('copy');
+            area.remove();
+          } catch {
+            copied = false;
+          }
+        }
+        setToast(copied ? t('label.copied') : t('label.copyFailed'));
+      }, [t]);
+
+      /**
+       * Show the menu at the pointer, for one entry or for the open folder.
+       *
+       * @param event - the contextmenu event.
+       * @param entry - the row that was right-clicked, or null for the folder.
+       */
+      const openMenu = useCallback((event, entry) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const base = listing?.path ?? directory;
+        const targetDir = entry === null
+          ? base
+          : entry.kind === 'directory' ? entry.path : parentDirectory(entry.path);
+        const width = 224;
+        const height = 336;
+        setMenu({
+          x: Math.max(8, Math.min(event.clientX, window.innerWidth - width - 8)),
+          y: Math.max(8, Math.min(event.clientY, window.innerHeight - height - 8)),
+          entry,
+          targetDir,
+        });
+      }, [directory, listing]);
+
+      /** Bring the terminal tab forward, running in one directory. */
+      const openTerminal = useCallback((path) => {
+        setTerminalDir(path !== undefined && path !== '' ? path : (listing?.path ?? directory));
+        setTerminalOpen(true);
+        setActiveTab('terminal');
+      }, [directory, listing]);
+
+      /** Add the terminal tab, or remove it when it is already there. */
+      const toggleTerminal = useCallback(() => {
+        if (terminalOpen) {
+          setTerminalOpen(false);
+          setActiveTab('list');
+          return;
+        }
+        setTerminalDir(listing?.path ?? directory);
+        setTerminalOpen(true);
+        setActiveTab('terminal');
+      }, [directory, listing, terminalOpen]);
+
+      /** Remove the terminal tab and fall back to the listing. */
+      const closeTerminal = useCallback(() => {
+        setTerminalOpen(false);
+        setActiveTab('list');
+      }, []);
+
+      /** Open the dialog that asks for a name under one directory. */
+      const openCreate = (targetDir, itemKind) => {
+        setDialog({ kind: 'create', targetDir, itemKind, value: '', busy: false, error: '' });
+      };
+
+      /** Open the dialog that asks for a new name for one entry. */
+      const openRename = (entry) => {
+        setDialog({ kind: 'rename', target: entry, value: entry.name, busy: false, error: '' });
+      };
+
+      /** Open the confirmation that deletes one entry. */
+      const openDelete = (entry) => {
+        setDialog({ kind: 'delete', target: entry, busy: false, error: '' });
+      };
+
+      /** Read one entry's metadata and show it. */
+      const openProperties = (entry) => {
+        setDialog({ kind: 'properties', target: entry, status: 'loading', info: null, error: '' });
+        api.stat(entry.path).then((info) => {
+          setDialog((state) => state !== null && state.kind === 'properties' && state.target.path === entry.path
+            ? { ...state, status: 'ready', info }
+            : state);
+        }).catch((cause) => {
+          setDialog((state) => state !== null && state.kind === 'properties' && state.target.path === entry.path
+            ? { ...state, status: 'error', error: cause?.message ?? String(cause) }
+            : state);
+        });
+      };
+
+      /**
+       * Carry out the dialog's write: create, rename, or delete.
+       *
+       * A successful rename or delete drops the preview, and a rename or
+       * delete that touches the open directory moves the page to where the
+       * entry now lives.
+       */
+      const submitDialog = useCallback(() => {
+        if (dialog === null || dialog.busy === true) return;
+        const fail = (cause) => {
+          setDialog((state) => state === null ? null : {
+            ...state,
+            busy: false,
+            error: cause?.message ?? String(cause),
+          });
+        };
+        if (dialog.kind === 'create') {
+          const name = String(dialog.value).trim();
+          if (name === '') return;
+          setDialog((state) => state === null ? null : { ...state, busy: true, error: '' });
+          const call = dialog.itemKind === 'directory'
+            ? api.mkdir(dialog.targetDir, name)
+            : api.createFile(dialog.targetDir, name);
+          call.then(() => {
+            setDialog(null);
+            setSearchResults(null);
+            refresh();
+          }).catch(fail);
+          return;
+        }
+        if (dialog.kind === 'rename') {
+          const name = String(dialog.value).trim();
+          if (name === '') return;
+          setDialog((state) => state === null ? null : { ...state, busy: true, error: '' });
+          api.rename(dialog.target.path, name).then((result) => {
+            setDialog(null);
+            setSelected(null);
+            setPreview(null);
+            setPreviewStatus('idle');
+            setInspected(null);
+            setSearchResults(null);
+            if (directory === dialog.target.path) setDirectory(result.path);
+            else refresh();
+          }).catch(fail);
+          return;
+        }
+        if (dialog.kind === 'delete') {
+          setDialog((state) => state === null ? null : { ...state, busy: true, error: '' });
+          api.deleteEntry(dialog.target.path).then(() => {
+            setDialog(null);
+            setSelected(null);
+            setPreview(null);
+            setPreviewStatus('idle');
+            setInspected(null);
+            setSearchResults(null);
+            if (directory === dialog.target.path) {
+              setDirectory(listing?.parent ?? listing?.home ?? '');
+            } else {
+              refresh();
+            }
+          }).catch(fail);
+        }
+      }, [api, dialog, directory, listing, refresh]);
+
+      /**
+       * The eight actions the listing offers on a right-click.
+       *
+       * Without an entry the menu speaks for the open directory, so creating,
+       * opening a terminal, and copying the absolute path still make sense;
+       * actions that need one target are disabled.
+       */
+      const menuEntry = menu?.entry ?? null;
+      const menuTargetDir = menu?.targetDir ?? current;
+      const menuItems = [
+        { id: 'newFile', label: t('action.newFile'), run: () => openCreate(menuTargetDir, 'file') },
+        { id: 'newFolder', label: t('action.newFolder'), run: () => openCreate(menuTargetDir, 'directory') },
+        { id: 'openTerminal', label: t('action.openTerminalHere'), run: () => openTerminal(menuTargetDir) },
+        { id: 'rename', label: t('action.rename'), disabled: menuEntry === null, run: () => openRename(menuEntry) },
+        { id: 'properties', label: t('action.properties'), disabled: menuEntry === null, run: () => openProperties(menuEntry) },
+        { id: 'delete', label: t('action.delete'), disabled: menuEntry === null, run: () => openDelete(menuEntry) },
+        {
+          id: 'copyRelative',
+          label: t('action.copyRelative'),
+          disabled: menuEntry === null,
+          run: () => copyText(relativePath(current, menuEntry.path)),
+        },
+        {
+          id: 'copyAbsolute',
+          label: t('action.copyAbsolute'),
+          run: () => copyText(menuEntry === null ? current : menuEntry.path),
+        },
+      ];
       const shownRows = searchResults !== null ? searchResults.entries : rows;
 
       const toolbar = h('div', {
@@ -2415,6 +3015,7 @@ window.__ModuleLoader__.load({
           type: 'text',
           value: input,
           'aria-label': t('label.path'),
+          'data-testid': 'host-file-explorer-path',
           placeholder: t('label.path'),
           onChange: (event) => setInput(event.target.value),
           onKeyDown: (event) => {
@@ -2531,7 +3132,9 @@ window.__ModuleLoader__.load({
         }, t('action.sourceControl')),
         h('button', {
           type: 'button',
-          onClick: () => setTerminalOpen((value) => !value),
+          onClick: toggleTerminal,
+          'aria-pressed': terminalOpen,
+          'data-testid': 'host-file-explorer-toggle-terminal',
           style: buttonStyle,
           className: 'hfe-btn',
         }, t('action.terminal')),
@@ -2777,19 +3380,17 @@ window.__ModuleLoader__.load({
       );
 
       /**
-       * The console: what the commands asked for, and what they answered.
+       * The terminal tab: one command line, and what the commands answered.
        */
-      const terminal = h('div', {
+      const terminalPanel = h('div', {
         'data-testid': 'host-file-explorer-terminal',
         style: {
           display: 'flex',
           flexDirection: 'column',
           gap: 8,
-          marginTop: 12,
-          padding: '10px 12px',
-          border: '1px solid var(--dsw-alias-border-l1)',
-          borderRadius: 10,
-          background: 'var(--dsw-alias-bg-layer-1)',
+          flex: '1 1 auto',
+          minHeight: 0,
+          padding: 12,
         },
       },
         h('div', {
@@ -2801,17 +3402,95 @@ window.__ModuleLoader__.load({
           h('span', {
             style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)' },
           }, t('label.commandHint')),
-          h('button', {
-            type: 'button',
-            onClick: () => setTerminalOpen(false),
-            style: { ...buttonStyle, padding: '3px 10px', fontSize: 12 },
-          }, t('action.close'))),
+          h('code', {
+            title: terminalDir,
+            style: {
+              minWidth: 0,
+              maxWidth: '100%',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              whiteSpace: 'nowrap',
+              padding: '2px 8px',
+              fontSize: 12,
+              color: 'var(--dsw-alias-label-secondary)',
+              background: 'var(--dsw-alias-bg-layer-2)',
+              borderRadius: 6,
+            },
+          }, terminalDir)),
+        h('div', {
+          'data-testid': 'host-file-explorer-terminal-output',
+          style: {
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 6,
+            flex: '1 1 auto',
+            minHeight: 120,
+            padding: '10px 12px',
+            overflow: 'auto',
+            border: '1px solid var(--dsw-alias-border-l1)',
+            borderRadius: 10,
+            background: 'var(--dsw-alias-bg-layer-1)',
+          },
+        },
+          commandOutput.length === 0
+            ? h('div', { style: noteStyle }, t('label.commandHint'))
+            : null,
+          commandOutput.map((item, index) => h('div', {
+            key: `${index}:${item.command}`,
+            style: {
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 2,
+              padding: '6px 8px',
+              borderRadius: 6,
+              background: 'var(--dsw-alias-bg-layer-2)',
+            },
+          },
+            h('span', {
+              style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)' },
+            }, `$ ${item.command}`),
+            item.stdout !== ''
+              ? h('pre', {
+                style: {
+                  margin: 0,
+                  fontSize: 12,
+                  lineHeight: 1.5,
+                  whiteSpace: 'pre-wrap',
+                  wordBreak: 'break-word',
+                  color: 'var(--dsw-alias-label-primary)',
+                },
+              }, item.stdout)
+              : null,
+            item.stderr !== ''
+              ? h('pre', {
+                style: {
+                  margin: 0,
+                  fontSize: 12,
+                  lineHeight: 1.5,
+                  whiteSpace: 'pre-wrap',
+                  wordBreak: 'break-word',
+                  color: 'var(--dsw-alias-state-error-primary)',
+                },
+              }, item.stderr)
+              : null,
+            h('span', {
+              style: { fontSize: 11, color: 'var(--dsw-alias-label-secondary)' },
+            }, `exit ${item.code}`)))),
         h('div', {
           style: { display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
         },
+          h('span', {
+            'aria-hidden': true,
+            style: {
+              fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+              fontSize: 13,
+              color: 'var(--dsw-alias-brand-primary)',
+            },
+          }, '>'),
           h('input', {
             type: 'text',
             value: command,
+            ref: terminalInput,
             'aria-label': t('label.command'),
             placeholder: t('label.command'),
             onChange: (event) => setCommand(event.target.value),
@@ -2825,6 +3504,7 @@ window.__ModuleLoader__.load({
               minWidth: 0,
               padding: '6px 10px',
               font: 'inherit',
+              fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
               fontSize: 13,
               color: 'var(--dsw-alias-label-primary)',
               background: 'var(--dsw-alias-bg-layer-2)',
@@ -2839,55 +3519,9 @@ window.__ModuleLoader__.load({
             style: buttonStyle,
             className: 'hfe-btn',
           }, commandRunning ? t('state.commandRunning') : t('action.terminal'))),
-        h('div', {
-          style: {
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 6,
-            maxHeight: 220,
-            overflow: 'auto',
-          },
-        }, commandOutput.map((item, index) => h('div', {
-          key: `${index}:${item.command}`,
-          style: {
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 2,
-            padding: '6px 8px',
-            borderRadius: 6,
-            background: 'var(--dsw-alias-bg-layer-2)',
-          },
-        },
-          h('span', {
-            style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)' },
-          }, `$ ${item.command}`),
-          item.stdout !== ''
-            ? h('pre', {
-              style: {
-                margin: 0,
-                fontSize: 12,
-                lineHeight: 1.5,
-                whiteSpace: 'pre-wrap',
-                wordBreak: 'break-word',
-                color: 'var(--dsw-alias-label-primary)',
-              },
-            }, item.stdout)
-            : null,
-          item.stderr !== ''
-            ? h('pre', {
-              style: {
-                margin: 0,
-                fontSize: 12,
-                lineHeight: 1.5,
-                whiteSpace: 'pre-wrap',
-                wordBreak: 'break-word',
-                color: 'var(--dsw-alias-state-error-primary)',
-              },
-            }, item.stderr)
-            : null,
-          h('span', {
-            style: { fontSize: 11, color: 'var(--dsw-alias-label-secondary)' },
-          }, `exit ${item.code}`)))),
+        commandRunning
+          ? h('div', { style: noteStyle }, t('state.commandRunning'))
+          : null,
       );
 
       const header = h('header', {
@@ -2947,6 +3581,10 @@ window.__ModuleLoader__.load({
         shownRows.map((entry) => h('div', {
           key: entry.path,
           className: 'hfe-row',
+          'data-testid': 'host-file-explorer-row',
+          'data-entry-path': entry.path,
+          'data-entry-kind': entry.kind,
+          onContextMenu: (event) => openMenu(event, entry),
           style: {
             display: 'grid',
             gridTemplateColumns: 'minmax(0, 1fr) 90px 160px 84px',
@@ -2966,7 +3604,8 @@ window.__ModuleLoader__.load({
         },
           h('button', {
             type: 'button',
-            onClick: () => (entry.kind === 'directory' ? open(entry.path) : select(entry)),
+            onClick: () => (entry.kind === 'directory' ? open(entry.path) : toggleSelect(entry)),
+            'data-testid': 'host-file-explorer-row-name',
             style: {
               display: 'flex',
               alignItems: 'center',
@@ -3047,18 +3686,28 @@ window.__ModuleLoader__.load({
           h('h2', {
             style: { margin: 0, fontSize: 13, fontWeight: 600, color: 'var(--dsw-alias-label-primary)' },
           }, t('label.preview')),
-          h('button', {
-            type: 'button',
-            onClick: toggleWrap,
-            'aria-pressed': wrap,
-            className: 'hfe-btn',
-            style: {
-              ...buttonStyle,
-              padding: '3px 10px',
-              fontSize: 12,
-              color: wrap ? 'var(--dsw-alias-brand-primary)' : 'var(--dsw-alias-label-secondary)',
-            },
-          }, t('action.wrap'))),
+          h('div', {
+            style: { display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' },
+          },
+            h('button', {
+              type: 'button',
+              onClick: toggleWrap,
+              'aria-pressed': wrap,
+              className: 'hfe-btn',
+              style: {
+                ...buttonStyle,
+                padding: '3px 10px',
+                fontSize: 12,
+                color: wrap ? 'var(--dsw-alias-brand-primary)' : 'var(--dsw-alias-label-secondary)',
+              },
+            }, t('action.wrap')),
+            h('button', {
+              type: 'button',
+              onClick: closePreview,
+              'data-testid': 'host-file-explorer-close-preview',
+              className: 'hfe-btn',
+              style: { ...buttonStyle, padding: '3px 10px', fontSize: 12 },
+            }, t('action.close')))),
         selected === null
           ? h('div', { style: noteStyle }, t('label.noPreview'))
           : h('div', {
@@ -3137,6 +3786,280 @@ window.__ModuleLoader__.load({
           : null,
       );
 
+      /**
+       * The tab bar under the header: the listing, and the terminal once it
+       * has been asked for. The toolbar's terminal button adds and removes
+       * the terminal tab, and the tab's own close mark does the same.
+       */
+      const tabStyle = (active) => ({
+        display: 'flex',
+        alignItems: 'center',
+        gap: 6,
+        padding: '8px 14px',
+        font: 'inherit',
+        fontSize: 13,
+        fontWeight: active ? 600 : 400,
+        color: active ? 'var(--dsw-alias-label-primary)' : 'var(--dsw-alias-label-secondary)',
+        background: 'transparent',
+        border: 'none',
+        borderBottom: active ? '2px solid var(--dsw-alias-brand-primary)' : '2px solid transparent',
+        cursor: 'pointer',
+      });
+      const tabButton = (id, label, close) => h('button', {
+        type: 'button',
+        role: 'tab',
+        'aria-selected': shownTab === id,
+        'data-testid': `host-file-explorer-tab-${id}`,
+        className: 'hfe-tab',
+        onClick: () => {
+          setActiveTab(id);
+          setMenu(null);
+        },
+        style: tabStyle(shownTab === id),
+      },
+        label,
+        close !== undefined
+          ? h('span', {
+            role: 'button',
+            tabIndex: 0,
+            'aria-label': t('action.close'),
+            'data-testid': 'host-file-explorer-close-terminal',
+            onClick: (event) => {
+              event.stopPropagation();
+              close();
+            },
+            onKeyDown: (event) => {
+              if (event.key !== 'Enter' && event.key !== ' ') return;
+              event.preventDefault();
+              event.stopPropagation();
+              close();
+            },
+            style: {
+              padding: '0 2px',
+              font: 'inherit',
+              fontSize: 14,
+              lineHeight: 1,
+              color: 'var(--dsw-alias-label-secondary)',
+              background: 'transparent',
+              border: 'none',
+              cursor: 'pointer',
+            },
+          }, '×')
+          : null);
+      const tabBar = h('div', {
+        role: 'tablist',
+        'data-testid': 'host-file-explorer-tabs',
+        style: {
+          display: 'flex',
+          alignItems: 'center',
+          gap: 2,
+          padding: '0 12px',
+          borderBottom: '1px solid var(--dsw-alias-border-l1)',
+          flex: '0 0 auto',
+        },
+      },
+        tabButton('list', t('tab.list')),
+        terminalOpen ? tabButton('terminal', t('action.terminal'), closeTerminal) : null);
+
+      /**
+       * The right-click menu: creating beside a target, running a terminal
+       * there, and the actions that need one entry to act on.
+       */
+      const contextMenu = menu === null ? null : h('div', {
+        role: 'menu',
+        'data-testid': 'host-file-explorer-context-menu',
+        onMouseDown: (event) => event.stopPropagation(),
+        onContextMenu: (event) => event.preventDefault(),
+        style: {
+          position: 'fixed',
+          left: menu.x,
+          top: menu.y,
+          zIndex: 40,
+          minWidth: 208,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 1,
+          padding: 4,
+          border: '1px solid var(--dsw-alias-border-l1)',
+          borderRadius: 10,
+          background: 'var(--dsw-alias-bg-layer-2)',
+          boxShadow: '0 12px 32px rgba(0, 0, 0, .28)',
+        },
+      }, menuItems.map((item) => h('button', {
+        key: item.id,
+        type: 'button',
+        role: 'menuitem',
+        disabled: item.disabled === true,
+        'data-testid': `host-file-explorer-menu-${item.id}`,
+        className: 'hfe-menu-item',
+        onClick: () => {
+          setMenu(null);
+          item.run();
+        },
+        style: {
+          padding: '7px 10px',
+          font: 'inherit',
+          fontSize: 13,
+          textAlign: 'left',
+          color: 'var(--dsw-alias-label-primary)',
+          background: 'transparent',
+          border: 'none',
+          borderRadius: 6,
+          cursor: item.disabled === true ? 'default' : 'pointer',
+          whiteSpace: 'nowrap',
+        },
+      }, item.label)));
+
+      /**
+       * The small dialog behind create, rename, delete, and properties.
+       */
+      const dialogNode = dialog === null ? null : (() => {
+        const title = dialog.kind === 'create'
+          ? (dialog.itemKind === 'directory' ? t('action.newFolder') : t('action.newFile'))
+          : dialog.kind === 'rename'
+            ? t('action.rename')
+            : dialog.kind === 'delete'
+              ? t('label.deleteTitle', { name: dialog.target.name })
+              : t('label.propertiesTitle');
+        const confirmLabel = dialog.kind === 'create'
+          ? t('action.create')
+          : dialog.kind === 'rename' ? t('action.rename') : t('action.delete');
+        const confirmStyle = dialog.kind === 'delete'
+          ? {
+            ...buttonStyle,
+            color: '#fff',
+            background: 'var(--dsw-alias-state-error-primary)',
+            borderColor: 'var(--dsw-alias-state-error-primary)',
+          }
+          : {
+            ...buttonStyle,
+            color: '#fff',
+            background: 'var(--dsw-alias-brand-primary)',
+            borderColor: 'var(--dsw-alias-brand-primary)',
+          };
+        const form = dialog.kind === 'properties'
+          ? (dialog.status === 'loading'
+            ? h('div', { style: noteStyle }, t('state.loading'))
+            : dialog.status === 'error'
+              ? h('div', { style: { ...noteStyle, color: 'var(--dsw-alias-state-error-primary)' } }, dialog.error)
+              : h('div', {
+                style: {
+                  display: 'grid',
+                  gridTemplateColumns: 'auto minmax(0, 1fr)',
+                  gap: '6px 14px',
+                  fontSize: 13,
+                  alignItems: 'baseline',
+                },
+              }, [
+                [t('label.name'), dialog.target.name],
+                [t('label.path'), dialog.info?.path ?? dialog.target.path],
+                [t('label.kind'), dialog.info?.kind === 'directory' ? t('label.kindFolder') : t('label.kindFile')],
+                [t('label.size'), formatBytes(dialog.info?.size)],
+                [t('label.modified'), formatTime(dialog.info?.modified)],
+                [t('label.relativePath'), relativePath(current, dialog.target.path)],
+                ...(dialog.info?.mime !== undefined ? [[t('label.detectedType'), dialog.info.mime]] : []),
+              ].map(([label, value]) => h(React.Fragment, { key: label },
+                h('span', { style: { color: 'var(--dsw-alias-label-secondary)' } }, label),
+                h('span', { style: { wordBreak: 'break-all' } }, value === '' ? '—' : value)))))
+          : dialog.kind === 'delete'
+            ? h('p', { style: { margin: 0, fontSize: 13, color: 'var(--dsw-alias-label-secondary)' } }, t('label.deleteHint'))
+            : h('div', { style: { display: 'flex', flexDirection: 'column', gap: 6 } },
+              h('span', { style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)' } },
+                dialog.kind === 'create'
+                  ? t('label.newName')
+                  : t('label.renameHint', { name: dialog.target.name })),
+              h('input', {
+                type: 'text',
+                value: dialog.value,
+                autoFocus: true,
+                'data-testid': 'host-file-explorer-dialog-input',
+                'aria-label': dialog.kind === 'create' ? t('label.newName') : t('label.renameHint', { name: dialog.target.name }),
+                onChange: (event) => setDialog((state) => state === null ? null : { ...state, value: event.target.value }),
+                onKeyDown: (event) => {
+                  if (event.key !== 'Enter') return;
+                  event.preventDefault();
+                  submitDialog();
+                },
+                style: {
+                  padding: '6px 10px',
+                  font: 'inherit',
+                  fontSize: 13,
+                  color: 'var(--dsw-alias-label-primary)',
+                  background: 'var(--dsw-alias-bg-layer-1)',
+                  border: '1px solid var(--dsw-alias-border-l1)',
+                  borderRadius: 8,
+                },
+              }));
+        return h('div', {
+          'data-testid': 'host-file-explorer-dialog',
+          onMouseDown: (event) => {
+            if (event.target !== event.currentTarget || dialog.busy === true) return;
+            setDialog(null);
+          },
+          style: {
+            position: 'fixed',
+            inset: 0,
+            zIndex: 50,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 16,
+            background: 'rgba(0, 0, 0, .32)',
+          },
+        },
+          h('div', {
+            role: 'dialog',
+            'aria-modal': 'true',
+            onMouseDown: (event) => event.stopPropagation(),
+            style: {
+              width: 'min(94vw, 480px)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 12,
+              padding: 18,
+              border: '1px solid var(--dsw-alias-border-l1)',
+              borderRadius: 12,
+              background: 'var(--dsw-alias-bg-layer-2)',
+              boxShadow: '0 24px 64px rgba(0, 0, 0, .36)',
+            },
+          },
+            h('div', {
+              style: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 },
+            },
+              h('h2', {
+                style: { margin: 0, fontSize: 15, fontWeight: 600, color: 'var(--dsw-alias-label-primary)', wordBreak: 'break-all' },
+              }, title),
+              h('button', {
+                type: 'button',
+                onClick: () => setDialog(null),
+                disabled: dialog.busy === true,
+                style: { ...buttonStyle, padding: '2px 8px', fontSize: 12 },
+              }, t('action.close'))),
+            dialog.error !== '' && dialog.kind !== 'properties'
+              ? h('div', { style: { fontSize: 12, color: 'var(--dsw-alias-state-error-primary)' } }, dialog.error)
+              : null,
+            form,
+            h('div', {
+              style: { display: 'flex', justifyContent: 'flex-end', gap: 8 },
+            },
+              h('button', {
+                type: 'button',
+                onClick: () => setDialog(null),
+                disabled: dialog.busy === true,
+                style: buttonStyle,
+              }, dialog.kind === 'properties' ? t('action.close') : t('action.cancel')),
+              dialog.kind === 'properties'
+                ? null
+                : h('button', {
+                  type: 'button',
+                  onClick: submitDialog,
+                  disabled: dialog.busy === true
+                    || ((dialog.kind === 'create' || dialog.kind === 'rename') && String(dialog.value).trim() === ''),
+                  'data-testid': 'host-file-explorer-dialog-confirm',
+                  style: confirmStyle,
+                }, confirmLabel))));
+      })();
+
       return h('section', {
         'aria-label': t('page.title'),
         'data-testid': 'host-file-explorer-page',
@@ -3189,19 +4112,33 @@ window.__ModuleLoader__.load({
           }, t('label.uploadingProgress', { done: uploadProgress.done, total: uploadProgress.total }))
           : null),
         h('div', {
+          'data-testid': 'host-file-explorer-tab-region',
           style: {
             display: 'flex',
+            flexDirection: 'column',
             flex: '1 1 auto',
-            flexWrap: 'wrap',
             minHeight: 0,
             borderTop: '1px solid var(--dsw-alias-border-l1)',
           },
         },
-          h('div', {
-            style: { flex: '1 1 380px', minWidth: 0, padding: 12, overflow: 'auto' },
-          }, listBody, terminalOpen ? terminal : null),
-          previewPane,
-        ),
+          tabBar,
+          shownTab === 'terminal'
+            ? terminalPanel
+            : h('div', {
+              'data-testid': 'host-file-explorer-list-panel',
+              style: {
+                display: 'flex',
+                flexWrap: narrow ? 'wrap' : 'nowrap',
+                flex: '1 1 auto',
+                minHeight: 0,
+              },
+            },
+              h('div', {
+                'data-testid': 'host-file-explorer-list',
+                onContextMenu: (event) => openMenu(event, null),
+                style: { flex: '1 1 380px', minWidth: 0, padding: 12, overflow: 'auto' },
+              }, listBody),
+              selected !== null && selected.kind === 'file' ? previewPane : null)),
         h('footer', {
           style: {
             padding: '8px 20px',
@@ -3219,6 +4156,29 @@ window.__ModuleLoader__.load({
             h('div', { className: 'hfe-drop-box' },
               h('div', { style: { fontWeight: 600 } }, t('label.dropTitle')),
               h('div', { style: { color: 'var(--dsw-alias-label-secondary)', marginTop: 4 } }, t('label.dropHint'))))
+          : null,
+        contextMenu,
+        dialogNode,
+        toast !== ''
+          ? h('div', {
+            role: 'status',
+            'data-testid': 'host-file-explorer-toast',
+            style: {
+              position: 'fixed',
+              left: '50%',
+              bottom: 28,
+              zIndex: 60,
+              transform: 'translateX(-50%)',
+              maxWidth: 'min(92vw, 420px)',
+              padding: '8px 14px',
+              fontSize: 13,
+              color: 'var(--dsw-alias-label-primary)',
+              background: 'var(--dsw-alias-bg-layer-3)',
+              border: '1px solid var(--dsw-alias-border-l1)',
+              borderRadius: 999,
+              boxShadow: '0 8px 24px rgba(0, 0, 0, .24)',
+            },
+          }, toast)
           : null,
       );
     }
@@ -3304,6 +4264,8 @@ window.__ModuleLoader__.load({
         mkdir: (path, name) => call('mkdir', [path, name]),
         mkdirp: (path, relative) => call('mkdirp', [path, relative]),
         createFile: (path, name) => call('createFile', [path, name]),
+        rename: (path, name) => call('rename', [path, name]),
+        deleteEntry: (path) => call('deleteEntry', [path]),
         upload: (path, name, data) => call('upload', [path, name, data]),
         search: (path, query) => call('search', [path, query]),
         git: (path) => call('git', [path]),
