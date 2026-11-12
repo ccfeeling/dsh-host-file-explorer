@@ -2040,6 +2040,7 @@ window.__ModuleLoader__.load({
     function FileExplorerPage(props) {
       const t = props.t;
       const api = props.api;
+      const openNativeTerminal = props.openNativeTerminal;
       const [directory, setDirectory] = useState('');
       const [input, setInput] = useState('');
       const [listing, setListing] = useState(null);
@@ -2715,18 +2716,6 @@ window.__ModuleLoader__.load({
         setActiveTab('terminal');
       }, [directory, listing]);
 
-      /** Add the terminal tab, or remove it when it is already there. */
-      const toggleTerminal = useCallback(() => {
-        if (terminalOpen) {
-          setTerminalOpen(false);
-          setActiveTab('list');
-          return;
-        }
-        setTerminalDir(listing?.path ?? directory);
-        setTerminalOpen(true);
-        setActiveTab('terminal');
-      }, [directory, listing, terminalOpen]);
-
       /** Remove the terminal tab and fall back to the listing. */
       const closeTerminal = useCallback(() => {
         setTerminalOpen(false);
@@ -2980,9 +2969,8 @@ window.__ModuleLoader__.load({
         }, t('action.sourceControl')),
         h('button', {
           type: 'button',
-          onClick: toggleTerminal,
-          'aria-pressed': terminalOpen,
-          'data-testid': 'host-file-explorer-toggle-terminal',
+          onClick: openNativeTerminal,
+          'data-testid': 'host-file-explorer-open-terminal',
           style: buttonStyle,
           className: 'hfe-btn',
         }, t('action.terminal')),
@@ -4051,7 +4039,7 @@ window.__ModuleLoader__.load({
     };
 
     /** The Client services this half contributes through. */
-    const inject = ['slots', 'locale', 'remote', 'sessions', 'layout'];
+    const inject = ['slots', 'locale', 'remote', 'sessions', 'layout', 'sidebarRight'];
 
     /**
      * Register the sidebar entry, the panel it opens, and the Remote namespace
@@ -4127,6 +4115,30 @@ window.__ModuleLoader__.load({
         release = null;
       }, 'host-file-explorer: remote namespace');
 
+      /**
+       * Open the Harness's own terminal in the right sidebar.
+       *
+       * A main panel fills the main column, so the sidebar's public `openTab`
+       * has no on-screen Session to act on; the Session that retained the
+       * panel is the one the terminal belongs to. The right sidebar is drawn
+       * over the Conversation only, so the page hands the column back before
+       * the terminal becomes visible. The terminal type is the native one —
+       * when its plugin is not loaded there is nothing to open.
+       */
+      const openNativeTerminal = () => {
+        if (ctx.get('sidebarRightTabs')?.get('terminal') === undefined) return;
+        const snapshot = ctx.sessions?.list?.getSnapshot?.();
+        const retained = Object.entries(snapshot?.byId ?? {})
+          .find(([, row]) => (row?.retainedBy?.mainView ?? 0) > 0);
+        try {
+          if (retained !== undefined) ctx.sidebarRight.openTabIn(retained[0], 'terminal');
+          else ctx.sidebarRight.openTab('terminal');
+          if (ctx.layout.panelInfo.getSnapshot().activePanelId !== null) ctx.layout.selectPanel(null);
+        } catch (error) {
+          console.warn('host-file-explorer: the terminal could not be opened', error);
+        }
+      };
+
       ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
         name: 'sidebar.panellist',
         id: PANEL_ID,
@@ -4142,6 +4154,7 @@ window.__ModuleLoader__.load({
         inject: () => ({
           api,
           sessions: ctx.sessions,
+          openNativeTerminal,
         }),
       }, FileExplorerPage));
     }
