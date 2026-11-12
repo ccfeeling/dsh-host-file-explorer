@@ -17,7 +17,7 @@
  */
 import { createHash } from 'node:crypto';
 import { execFile as runFile } from 'node:child_process';
-import { mkdir as makeDirectory, open, readdir, stat as statPath, writeFile } from 'node:fs/promises';
+import { mkdir as makeDirectory, open, readdir, rename as renamePath, rm, stat as statPath, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join, parse, resolve } from 'node:path';
 import { promisify } from 'node:util';
@@ -504,6 +504,56 @@ class HostFiles {
   }
 
   /**
+   * Rename one entry inside the directory that holds it.
+   *
+   * The new name is a single path segment, so the entry stays where it is; a
+   * name that is already taken is refused instead of replaced, and a name
+   * equal to the current one is answered without touching the disk.
+   *
+   * @param path - the file or directory to rename.
+   * @param name - the new single-segment name.
+   * @param signal - caller lifetime.
+   * @returns the entry's new absolute path and name.
+   */
+  async rename(path, name, signal) {
+    const source = this.resolve(path);
+    const segment = safeSegment(name);
+    if (signal?.aborted === true) throw new Error('the rename was cancelled');
+    const target = join(dirname(source), segment);
+    if (target === source) return { path: source, name: segment };
+    let exists = false;
+    try {
+      await statPath(target);
+      exists = true;
+    } catch (cause) {
+      if (cause?.code !== 'ENOENT') throw cause;
+    }
+    if (exists) throw new Error(`"${segment}" already exists`);
+    await renamePath(source, target);
+    return { path: target, name: segment };
+  }
+
+  /**
+   * Delete one file or one directory and everything under it.
+   *
+   * The root of the filesystem is never a target: the page may delete the
+   * folder it is showing, but not the whole machine.
+   *
+   * @param path - the file or directory to delete.
+   * @param signal - caller lifetime.
+   * @returns the absolute path that was removed.
+   */
+  async deleteEntry(path, signal) {
+    const target = this.resolve(path);
+    if (target === parse(target).root) {
+      throw new Error('the filesystem root cannot be removed');
+    }
+    if (signal?.aborted === true) throw new Error('the deletion was cancelled');
+    await rm(target, { recursive: true, force: false });
+    return { path: target };
+  }
+
+  /**
    * Find the entries whose name holds a string.
    *
    * The walk starts at one directory and goes down, bounded by the depth and
@@ -840,7 +890,7 @@ Object.defineProperty(HostFiles.prototype, REMOTE_METHODS, {
   value: Object.freeze({
     version: 1,
     methods: Object.freeze(
-      ['roots', 'list', 'stat', 'read', 'inspect', 'mkdir', 'mkdirp', 'createFile', 'upload', 'search', 'git', 'exec', 'limits'].map((method) =>
+      ['roots', 'list', 'stat', 'read', 'inspect', 'mkdir', 'mkdirp', 'createFile', 'rename', 'deleteEntry', 'upload', 'search', 'git', 'exec', 'limits'].map((method) =>
         Object.freeze({ method, invocation: Object.freeze({ kind: 'direct' }) }),
       ),
     ),
