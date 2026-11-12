@@ -36,6 +36,10 @@ Durchsuchen Sie das Dateisystem des Host-Rechners direkt aus dem Harness heraus:
 | Verzeichnisüberblick | Zählt Dateien, Ordner und Bytes des geöffneten Verzeichnisses und zeigt, welche Dateitypen Platz brauchen |
 | Liste exportieren | Schreibt die offene Liste in eine CSV- oder JSON-Datei, die der Browser herunterlädt |
 | Lange Zeilen umbrechen | Eine Umschaltung in der Vorschau bricht lange Zeilen um; der Browser merkt sich die Wahl |
+| Datei anlegen | Legt im geöffneten Verzeichnis eine leere Datei an; ein bereits vergebener Name wird nie überschrieben |
+| Suche nach Name | Sucht im geöffneten Baum nach Dateien, deren Name den eingegebenen Text enthält |
+| Repository-Status | Zeigt Branch und geänderte Dateien des Repositorys, zu dem das geöffnete Verzeichnis gehört |
+| Befehlskonsole | Führt einen Befehl im geöffneten Verzeichnis aus und zeigt seine Ausgabe |
 
 ## Installation
 
@@ -86,7 +90,7 @@ Nach der Installation erscheint ein **Ordnersymbol** in der Seitenleiste, hinter
 Das plugin ist ein Standard-DSH-Bundle mit einer Host-Hälfte und einer Client-Hälfte:
 
 ```
-index.js   (Host)    ctx.hostFiles  ——  seven verbs over node:fs/promises
+index.js   (Host)    ctx.hostFiles  ——  thirteen verbs over node:fs/promises
 client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 ```
 
@@ -103,6 +107,10 @@ Die **Host-Hälfte** stellt einen `ctx.hostFiles`-Service bereit und markiert de
 | `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
 | `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | Die größte Datei, die ein Download tragen darf |
+| `createFile(path, name, signal)` | `path`, `name` | `{ path, name, size }` |
+| `search(path, query, signal)` | `path`, `query` | `{ path, entries[{ name, path, kind, size, modified, mime, hidden }], truncated }` |
+| `git(path, signal)` | `path` | `{ path, root, branch, changes[{ status, path }] }` |
+| `exec(path, command, signal)` | `path`, `command` | `{ command, code, stdout, stderr }` |
 
 `signal` muss der letzte Parameter sein: Das Gateway parst die Methodensignatur mit `Function.prototype.toString()`, um die Wire-Parameter abzuleiten, und eine fehlerhafte Signatur lässt den Aufruf scheitern.
 
@@ -127,12 +135,13 @@ Die **Client-Hälfte** schreibt einen Typert-Remote-Beitrag von Hand, bindet ihn
 
    Ausgelieferte plugins können `inject: ['remote.agentPresets']` nur deshalb angeben, weil ein anderes Paket diese Namespaces einbindet, was es einem Konsumenten freistellt, die Abhängigkeit zu deklarieren.
 
-2. **Die Client-Hälfte hängt von keinem Harness-Client-Paket ab.** Dieses plugin verwendet nur `react` und `zod`, stylt sich mit `--dsw-alias-*`-Theme-Tokens und importiert nichts aus `@deepseek-ai/dsh-client-ui-primitives` oder dessen Geschwistern.
+2. **Die Client-Hälfte nutzt zwei Harness-Clientdienste.** Das Panel liest die Sitzungsliste (`@deepseek-ai/dsh-api-session-controller`), um im Arbeitsverzeichnis der Sitzung zu öffnen, und meldet `@deepseek-ai/dsh-client-ui-layout`, dass es sichtbar ist, damit die rechte Seitenleiste zurückweicht. Sonst kommt es nur mit `react` und `zod` aus.
 
 ## Berechtigungen und Grenzen
 
 - Das plugin liest das Dateisystem des Hosts mit den **Rechten des Harness-Prozesses selbst**: Es kann alles lesen, was das Konto, das ihn ausführt, lesen kann. Das liegt im Wesen eines Host-Dateiexplorers, aktivieren Sie ihn daher nur auf Rechnern und Konten, denen Sie vertrauen.
-- Das Plugin ist **nur lesend, dazu das Anlegen von Ordnern und das Hochladen von Dateien**. Es kann eine vorhandene Datei weder ändern noch löschen oder umbenennen: ein Upload ersetzt nie eine gleichnamige Datei, sondern wird daneben unter einem freien Namen geschrieben.
+- Das Plugin ist **nur lesend, abgesehen von dem, was die Seite selbst schreibt**: Es legt eine Datei oder einen Ordner an und lädt eine Datei hoch. Es ändert, löscht oder benennt keine vorhandene Datei um: ein Upload ersetzt nie eine Datei, er wird daneben unter einem freien Namen geschrieben.
+- Das Plugin kann im geöffneten Verzeichnis einen **Befehl ausführen** und Branch und Änderungen des umgebenden Repositorys lesen. Der Befehl ist der, den die Person getippt hat; das Harness begrenzt ihn auf 20 Sekunden und 64 KiB Ausgabe.
 - Eine Liste liefert höchstens 2000 Einträge, und eine Vorschau liest höchstens 256 KiB.
 - Ein Download trägt höchstens das Anhangs-Byte-Limit des Harness (standardmäßig 20 MiB); bei Überschreitung erklärt die Leiste zuerst den Grund.
 

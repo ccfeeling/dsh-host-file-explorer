@@ -36,6 +36,10 @@ Harness'in içinden host makinesinin dosya sisteminde gezin: türleri, boyutlar�
 | Dizin özeti | Açık dizindeki dosya, klasör ve bayt sayılarını özetler, yer kaplayan dosya türlerini gösterir |
 | Listeyi dışa aktarma | Açık listeyi tarayıcının indirdiği bir CSV veya JSON dosyasına yazar |
 | Uzun satırları kaydırma | Önizleme bölmesindeki bir düğme uzun satırları kaydırır; tarayıcı seçimi hatırlar |
+| Dosya oluşturma | Açılan dizinin içinde boş bir dosya oluşturur; alınmış bir ad hiçbir zaman üzerine yazılmaz |
+| Adla arama | Açılan ağaçta adı yazılan metni içeren dosyaları arar |
+| Depo durumu | Açılan dizinin ait olduğu deponun dalını ve değişen dosyalarını gösterir |
+| Komut konsolu | Açılan dizinde bir komut çalıştırır ve verdiği yanıtı yazar |
 
 ## Kurulum
 
@@ -86,7 +90,7 @@ Kurulumdan sonra kenar çubuğunda, Plugins ve Schedules öğelerinden sonra bir
 Plugin, bir Host yarısı ve bir Client yarısı olan standart bir DSH bundle'ıdır:
 
 ```
-index.js   (Host)    ctx.hostFiles  ——  seven verbs over node:fs/promises
+index.js   (Host)    ctx.hostFiles  ——  thirteen verbs over node:fs/promises
 client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 ```
 
@@ -103,6 +107,10 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 | `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
 | `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | Tek bir indirmenin taşıyabileceği en büyük dosya |
+| `createFile(path, name, signal)` | `path`, `name` | `{ path, name, size }` |
+| `search(path, query, signal)` | `path`, `query` | `{ path, entries[{ name, path, kind, size, modified, mime, hidden }], truncated }` |
+| `git(path, signal)` | `path` | `{ path, root, branch, changes[{ status, path }] }` |
+| `exec(path, command, signal)` | `path`, `command` | `{ command, code, stdout, stderr }` |
 
 `signal` son parametre olmak zorunda: gateway, wire parametrelerini türetmek için metot imzasını `Function.prototype.toString()` ile ayrıştırır ve bozuk bir imza, çağrının başarısız olmasına neden olur.
 
@@ -127,12 +135,13 @@ Tek bir yanıt, Harness'ın ek bayt sınırıyla sınırlıdır (varsayılan 20 
 
    Dağıtılan plugin'lar `inject: ['remote.agentPresets']` yazabilir, çünkü o namespace'leri başka bir paket mount eder; bu da bir tüketicinin bağımlılığı kendi isteğiyle tanımlamasına izin verir.
 
-2. **Client yarısı hiçbir Harness client paketine bağımlı değildir.** Bu plugin yalnızca `react` ve `zod` kullanır, stilini `--dsw-alias-*` tema token'larıyla belirler ve `@deepseek-ai/dsh-client-ui-primitives` ya da kardeşlerinden hiçbir şey içe aktarmaz.
+2. **İstemci yarısı iki Harness istemci servisine dayanır.** Panel, oturumun çalışma dizininde açmak için oturum listesini (`@deepseek-ai/dsh-api-session-controller`) okur ve ekranda olduğunu `@deepseek-ai/dsh-client-ui-layout` servisine bildirir; böylece sağ kenar çubuğu yol verir. Geri kalan her şey yalnızca `react` ve `zod` kullanır.
 
 ## İzinler ve sınırlar
 
 - Plugin, host dosya sistemini **Harness sürecinin kendi ayrıcalıklarıyla** okur: onu çalıştıran hesabın okuyabildiği her şeyi okuyabilir. Bu, bir host dosya gezgininin doğasında yer alan bir durumdur; bu yüzden yalnızca güvendiğiniz makinelerde ve hesaplarda etkinleştirin.
-- Plugin **yalnızca okur, ayrıca klasör oluşturur ve dosya yükler**. Var olan bir dosyayı değiştiremez, silemez veya yeniden adlandıramaz: yükleme aynı adlı bir dosyanın üzerine yazmaz, onun yanına boş bir adla yazılır.
+- Eklenti **yalnızca okur; sayfanın kendi yazdıkları dışında yazmaz**: bir dosya ya da klasör oluşturur ve dosya yükler. Var olan bir dosyayı değiştirmez, silmez veya yeniden adlandırmaz: bir yükleme mevcut bir dosyanın yerine geçmez, boş bir adla yanına yazılır.
+- Eklenti açılan dizinde **bir komut çalıştırabilir** ve çevresindeki deponun dalını ve değişikliklerini okuyabilir. Komut, klavyeyi kullanan kişinin yazdığı komuttur; Harness bunu 20 saniye ve 64 KiB çıktı ile sınırlar.
 - Tek bir liste en fazla 2000 girdi döndürür ve tek bir önizleme en fazla 256 KiB okur.
 - Tek bir indirme en fazla Harness'ın ek bayt sınırını (varsayılan 20 MiB) taşır; sınır aşılırsa panel önce nedenini söyler.
 

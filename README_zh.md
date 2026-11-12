@@ -36,6 +36,10 @@
 | 目录概览 | 统计当前目录的文件数、目录数与字节数，并显示占空间最多的文件类型 |
 | 列表导出 | 把当前列表导出为 CSV 或 JSON 文件，由浏览器下载 |
 | 长行折行 | 预览区的折行开关，浏览器会记住这个选择 |
+| 新建文件 | 在当前目录中新建一个空文件；同名文件不会被覆盖 |
+| 按名称搜索 | 在当前目录树中查找文件名包含所输入内容的文件 |
+| 源代码状态 | 显示当前目录所属仓库的分支与变更文件 |
+| 命令控制台 | 在当前目录中执行命令，并打印命令的输出 |
 
 ## 安装
 
@@ -86,7 +90,7 @@ dsh plugin --profile web add github:ccfeeling/dsh-host-file-explorer
 本 plugin 是一个标准的 DSH bundle，由 Host 端和 Client 端两部分组成：
 
 ```
-index.js   (Host)    ctx.hostFiles  ——  seven verbs over node:fs/promises
+index.js   (Host)    ctx.hostFiles  ——  thirteen verbs over node:fs/promises
 client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 ```
 
@@ -103,6 +107,10 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 | `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
 | `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | 单次下载可携带的最大文件大小 |
+| `createFile(path, name, signal)` | `path`, `name` | `{ path, name, size }` |
+| `search(path, query, signal)` | `path`, `query` | `{ path, entries[{ name, path, kind, size, modified, mime, hidden }], truncated }` |
+| `git(path, signal)` | `path` | `{ path, root, branch, changes[{ status, path }] }` |
+| `exec(path, command, signal)` | `path`, `command` | `{ command, code, stdout, stderr }` |
 
 `signal` 必须是最后一个参数：网关使用 `Function.prototype.toString()` 解析方法签名以推导出线上参数，一旦签名出错，调用就会失败。
 
@@ -127,12 +135,13 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 
    随附发布的 plugin 之所以能写 `inject: ['remote.agentPresets']`，是因为另一个 package 挂载了这些命名空间，从而让使用方可以自由声明该依赖。
 
-2. **Client 端不依赖任何 Harness client package。** 本 plugin 只使用 `react` 和 `zod`，用 `--dsw-alias-*` 主题 token 为自身设置样式，并且不从 `@deepseek-ai/dsh-client-ui-primitives` 或其同级 package 导入任何内容。
+2. **浏览器端依赖两个 Harness 客户端服务。** 面板通过 `@deepseek-ai/dsh-api-session-controller` 读取会话列表，从而在会话的工作目录中打开；通过 `@deepseek-ai/dsh-client-ui-layout` 告知自身正在显示，面板打开时右侧边栏让位。其余部分仍然只依赖 `react` 与 `zod`。
 
 ## 权限与边界
 
 - 本 plugin 读取宿主文件系统时使用的是 **Harness 进程自身的权限**：它能读到运行它的账号所能读取的一切。这是 host 文件浏览器固有的特性，因此请只在你信任的机器和账号上启用它。
-- 插件**只读，另外可以新建文件夹与上传文件**。它不会修改、删除或重命名已存在的文件：上传不会覆盖同名文件，而是写在旁边，采用一个空闲的名称。
+- 插件**以只读方式读取文件，除页面自身的写入之外**：新建文件、新建目录与上传文件。它不会修改、删除或重命名已有文件：上传不会覆盖同名文件，而是在旁边以空闲名称写入。
+- 插件可以在当前目录中**执行命令**，并读取该目录所属仓库的分支与变更。命令由使用者输入，Harness 对它设有限制：20 秒、64 KiB 输出。
 - 单次列表最多返回 2000 个条目，单次预览最多读取 256 KiB。
 - 单次下载最多携带 Harness 附件字节上限（默认 20 MiB）的内容；超限时面板会先说明原因。
 

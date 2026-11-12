@@ -36,6 +36,10 @@ Parcourez le système de fichiers de la machine Host depuis le Harness : listes 
 | Aperçu du dossier | Compte les fichiers, les dossiers et les octets du dossier ouvert et montre quels types de fichiers occupent l’espace |
 | Export de la liste | Écrit la liste ouverte dans un fichier CSV ou JSON que le navigateur télécharge |
 | Retour à la ligne | Un bouton dans l’aperçu replie les lignes longues ; le navigateur retient le choix |
+| Création de fichier | Crée un fichier vide dans le répertoire ouvert ; un nom déjà pris n'est jamais écrasé |
+| Recherche par nom | Cherche dans l'arborescence ouverte les fichiers dont le nom contient ce qui a été tapé |
+| État du dépôt | Montre la branche et les fichiers modifiés du dépôt auquel appartient le répertoire ouvert |
+| Console de commandes | Exécute une commande dans le répertoire ouvert et affiche ce qu'elle a répondu |
 
 ## Installation
 
@@ -86,7 +90,7 @@ Après l'installation, une **icône de dossier** apparaît dans la barre latéra
 Le plugin est un bundle DSH standard avec une moitié Host et une moitié Client :
 
 ```
-index.js   (Host)    ctx.hostFiles  ——  seven verbs over node:fs/promises
+index.js   (Host)    ctx.hostFiles  ——  thirteen verbs over node:fs/promises
 client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 ```
 
@@ -103,6 +107,10 @@ La **moitié Host** fournit un service `ctx.hostFiles` et marque ses verbes pour
 | `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
 | `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | Le plus grand fichier qu'un téléchargement peut transporter |
+| `createFile(path, name, signal)` | `path`, `name` | `{ path, name, size }` |
+| `search(path, query, signal)` | `path`, `query` | `{ path, entries[{ name, path, kind, size, modified, mime, hidden }], truncated }` |
+| `git(path, signal)` | `path` | `{ path, root, branch, changes[{ status, path }] }` |
+| `exec(path, command, signal)` | `path`, `command` | `{ command, code, stdout, stderr }` |
 
 `signal` doit être le dernier paramètre : la passerelle analyse la signature de la méthode avec `Function.prototype.toString()` pour en déduire les paramètres transmis, et une signature incorrecte fait échouer l'appel.
 
@@ -127,12 +135,13 @@ La **moitié Client** écrit à la main une contribution Remote Typert, la monte
 
    Les plugins publiés ne peuvent écrire `inject: ['remote.agentPresets']` que parce qu'un autre package monte ces espaces de noms, ce qui laisse un consommateur libre de déclarer la dépendance.
 
-2. **La moitié Client ne dépend d'aucun package client du Harness.** Ce plugin utilise uniquement `react` et `zod`, se stylise avec les jetons de thème `--dsw-alias-*`, et n'importe rien de `@deepseek-ai/dsh-client-ui-primitives` ni de ses frères.
+2. **La moitié client s'appuie sur deux services client du Harness.** Le panneau lit la liste des sessions (`@deepseek-ai/dsh-api-session-controller`) pour s'ouvrir dans le répertoire de travail de la session, et signale à `@deepseek-ai/dsh-client-ui-layout` qu'il est à l'écran, si bien que la barre latérale droite s'efface. Le reste ne dépend que de `react` et de `zod`.
 
 ## Permissions et limites
 
 - Le plugin lit le système de fichiers de la machine Host avec les **privilèges du processus Harness lui-même** : il peut lire tout ce que le compte qui l'exécute peut lire. C'est inhérent à ce qu'est un explorateur de fichiers Host, donc ne l'activez que sur les machines et les comptes de confiance.
-- Le plugin est **en lecture seule, et crée des dossiers et accepte des fichiers**. Il ne modifie, ne supprime et ne renomme aucun fichier existant : un téléversement ne remplace jamais un fichier du même nom, il est écrit à côté sous un nom libre.
+- Le plugin est **en lecture seule, hormis ce que la page écrit elle-même** : il crée un fichier ou un dossier et envoie un fichier. Il ne modifie, ne supprime et ne renomme aucun fichier déjà présent : un envoi ne remplace jamais un fichier, il est écrit à côté sous un nom libre.
+- Le plugin peut **exécuter une commande** dans le répertoire ouvert et lire la branche et les modifications du dépôt qui l'entoure. La commande est celle que la personne a tapée ; le Harness la borne à 20 secondes et 64 KiB de sortie.
 - Un listage renvoie au plus 2000 entrées, et un aperçu lit au plus 256 KiB.
 - Un téléchargement transporte au plus la limite d'octets des pièces jointes du Harness (20 Mio par défaut) ; au-delà, le panneau explique d'abord pourquoi.
 

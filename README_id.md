@@ -36,6 +36,10 @@ Jelajahi sistem berkas mesin host dari dalam Harness: daftar direktori beserta j
 | Ringkasan direktori | Menghitung berkas, folder, dan byte pada direktori yang terbuka serta menunjukkan tipe berkas yang memakan ruang |
 | Ekspor daftar | Menulis daftar yang terbuka ke berkas CSV atau JSON yang diunduh peramban |
 | Bungkus baris panjang | Tombol di panel pratinjau membungkus baris panjang; peramban mengingat pilihan itu |
+| Pembuatan berkas | Membuat berkas kosong di dalam direktori yang terbuka; nama yang sudah dipakai tidak pernah ditimpa |
+| Pencarian nama | Mencari di pohon yang terbuka berkas yang namanya memuat teks yang diketik |
+| Status repositori | Menampilkan cabang dan berkas yang berubah pada repositori tempat direktori yang terbuka berada |
+| Konsol perintah | Menjalankan perintah di direktori yang terbuka dan menampilkan keluarannya |
 
 ## Instalasi
 
@@ -86,7 +90,7 @@ Setelah pemasangan, sebuah **ikon folder** muncul di sidebar, setelah Plugins da
 Plugin ini adalah bundle DSH standar dengan separuh Host dan separuh Client:
 
 ```
-index.js   (Host)    ctx.hostFiles  ——  seven verbs over node:fs/promises
+index.js   (Host)    ctx.hostFiles  ——  thirteen verbs over node:fs/promises
 client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 ```
 
@@ -103,6 +107,10 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 | `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
 | `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | Berkas terbesar yang boleh diangkut satu unduhan |
+| `createFile(path, name, signal)` | `path`, `name` | `{ path, name, size }` |
+| `search(path, query, signal)` | `path`, `query` | `{ path, entries[{ name, path, kind, size, modified, mime, hidden }], truncated }` |
+| `git(path, signal)` | `path` | `{ path, root, branch, changes[{ status, path }] }` |
+| `exec(path, command, signal)` | `path`, `command` | `{ command, code, stdout, stderr }` |
 
 `signal` harus menjadi parameter terakhir: gateway mengurai tanda tangan method dengan `Function.prototype.toString()` untuk menurunkan parameter wire, dan tanda tangan yang rusak membuat pemanggilan gagal.
 
@@ -127,12 +135,13 @@ Satu jawaban dibatasi oleh batas byte lampiran Harness (20 MiB secara bawaan). H
 
    Plugin yang sudah dirilis dapat menulis `inject: ['remote.agentPresets']` hanya karena paket lain memasang namespace tersebut, sehingga konsumen bebas mendeklarasikan dependensinya.
 
-2. **Separuh client tidak bergantung pada paket client Harness apa pun.** Plugin ini hanya menggunakan `react` dan `zod`, menata dirinya sendiri dengan token tema `--dsw-alias-*`, dan mengimpor apa pun dari `@deepseek-ai/dsh-client-ui-primitives` atau saudara-saudaranya.
+2. **Separuh client bergantung pada dua layanan client Harness.** Panel membaca daftar sesi (`@deepseek-ai/dsh-api-session-controller`) untuk membuka di direktori kerja sesi, dan memberi tahu `@deepseek-ai/dsh-client-ui-layout` bahwa panel sedang tampil, sehingga bilah sisi kanan menyingkir. Selebihnya hanya memakai `react` dan `zod`.
 
 ## Izin dan batasan
 
 - Plugin membaca sistem berkas host dengan **hak akses proses Harness itu sendiri**: ia dapat membaca semua yang dapat dibaca oleh akun yang menjalankannya. Hal ini melekat pada apa itu penjelajah file host, jadi hanya aktifkan di mesin dan akun yang Anda percaya.
-- Plugin ini **hanya membaca, selain itu membuat folder dan mengunggah berkas**. Ia tidak mengubah, menghapus, atau mengganti nama berkas yang sudah ada: unggahan tidak pernah menimpa berkas bernama sama, melainkan ditulis di sebelahnya dengan nama yang kosong.
+- Plugin ini **hanya membaca, selain tulisan yang dilakukan halaman itu sendiri**: ia membuat berkas atau folder dan mengunggah berkas. Ia tidak mengubah, menghapus, atau mengganti nama berkas yang sudah ada: unggahan tidak pernah menggantikan berkas, melainkan ditulis di sebelahnya dengan nama yang kosong.
+- Plugin ini dapat **menjalankan perintah** di direktori yang terbuka dan membaca branch serta perubahan repositori di sekitarnya. Perintah itu adalah yang diketik orang tersebut; Harness membatasi pada 20 detik dan 64 KiB keluaran.
 - Satu daftar mengembalikan paling banyak 2000 entri, dan satu pratinjau membaca paling banyak 256 KiB.
 - Satu unduhan mengangkut paling banyak batas byte lampiran Harness (20 MiB secara bawaan); bila terlampaui, panel menjelaskan alasannya lebih dulu.
 

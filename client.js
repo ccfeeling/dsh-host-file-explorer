@@ -3,9 +3,11 @@
  *
  * The page opens from a left-sidebar entry and shows the machine's filesystem:
  * a directory listing with the entries' kinds and sizes, a preview pane for
- * text files, and one action that creates a directory. Every read crosses the
- * Host/Client Remote boundary through the namespace this half mounts, so the
- * page never touches the filesystem itself.
+ * text files, and a function bar that carries what the sidebar used to carry —
+ * creating a file or a folder, searching the tree, reading the repository
+ * status, and running a command. Every read crosses the Host/Client Remote
+ * boundary through the namespace this half mounts, so the page never touches
+ * the filesystem itself.
  *
  * The module contributes two slot entries: the sidebar button that opens the
  * panel, and the panel itself. Both are named by one panel id, which is how
@@ -63,7 +65,7 @@ window.__ModuleLoader__.load({
         'summary.types': 'Largest file types',
         'summary.noExtension': 'no extension',
         'panel': 'Files',
-        'page.title': 'Host files',
+        'page.title': 'Files',
         'page.intro': 'Browse the filesystem of the machine running this Harness.',
         'action.home': 'Home',
         'action.up': 'Up',
@@ -97,6 +99,28 @@ window.__ModuleLoader__.load({
         'error.title': 'The directory could not be read.',
         'error.create': 'The directory could not be created.',
         'error.upload': 'The file could not be uploaded.',
+        'action.newFile': 'New file',
+        'action.search': 'Search',
+        'action.sourceControl': 'Source control',
+        'action.terminal': 'Terminal',
+        'action.close': 'Close',
+        'label.newName': 'Name',
+        'label.searchQuery': 'File name',
+        'label.searchResults': 'Search results ({count})',
+        'label.searchEmpty': 'No file matches.',
+        'label.searchBack': 'Back to the folder',
+        'label.gitBranch': 'Branch',
+        'label.gitRepository': 'Repository',
+        'label.gitChanges': 'Changes',
+        'label.gitClean': 'The working tree has no change.',
+        'label.command': 'Command',
+        'label.commandHint': 'Runs in the folder shown above.',
+        'state.searching': 'Searching…',
+        'state.gitLoading': 'Reading the repository status…',
+        'state.commandRunning': 'Running…',
+        'error.git': 'The repository status could not be read.',
+        'error.command': 'The command could not be run.',
+        'error.createFile': 'The file could not be created.',
       },
       zh: {
         'action.wrap': '自动换行',
@@ -114,7 +138,7 @@ window.__ModuleLoader__.load({
         'summary.types': '占用最多的文件类型',
         'summary.noExtension': '无扩展名',
         'panel': '文件',
-        'page.title': '宿主机文件',
+        'page.title': '文件',
         'page.intro': '浏览运行本 Harness 的机器上的文件系统。',
         'action.home': '主目录',
         'action.up': '上一级',
@@ -148,6 +172,28 @@ window.__ModuleLoader__.load({
         'error.title': '无法读取该目录。',
         'error.create': '无法创建该目录。',
         'error.upload': '无法上传该文件。',
+        'action.newFile': '新建文件',
+        'action.search': '搜索',
+        'action.sourceControl': '源代码管理',
+        'action.terminal': '终端',
+        'action.close': '关闭',
+        'label.newName': '名称',
+        'label.searchQuery': '文件名',
+        'label.searchResults': '搜索结果（{count}）',
+        'label.searchEmpty': '没有匹配的文件。',
+        'label.searchBack': '返回目录',
+        'label.gitBranch': '分支',
+        'label.gitRepository': '仓库',
+        'label.gitChanges': '变更',
+        'label.gitClean': '工作区没有变更。',
+        'label.command': '命令',
+        'label.commandHint': '在上面的目录中运行。',
+        'state.searching': '正在搜索…',
+        'state.gitLoading': '正在读取仓库状态…',
+        'state.commandRunning': '正在运行…',
+        'error.git': '无法读取仓库状态。',
+        'error.command': '无法运行命令。',
+        'error.createFile': '无法创建文件。',
       },
       'zh-TW': {
         'action.wrap': '自動換行',
@@ -165,7 +211,7 @@ window.__ModuleLoader__.load({
         'summary.types': '占用最多的檔案類型',
         'summary.noExtension': '無副檔名',
         'panel': '檔案',
-        'page.title': '主機檔案',
+        'page.title': '檔案',
         'page.intro': '瀏覽執行本 Harness 的機器上的檔案系統。',
         'action.home': '主目錄',
         'action.up': '上一層',
@@ -199,6 +245,28 @@ window.__ModuleLoader__.load({
         'error.title': '無法讀取該目錄。',
         'error.create': '無法建立該目錄。',
         'error.upload': '無法上傳該檔案。',
+        'action.newFile': '新建檔案',
+        'action.search': '搜尋',
+        'action.sourceControl': '原始碼管理',
+        'action.terminal': '終端機',
+        'action.close': '關閉',
+        'label.newName': '名稱',
+        'label.searchQuery': '檔案名稱',
+        'label.searchResults': '搜尋結果（{count}）',
+        'label.searchEmpty': '沒有符合的檔案。',
+        'label.searchBack': '返回目錄',
+        'label.gitBranch': '分支',
+        'label.gitRepository': '儲存庫',
+        'label.gitChanges': '變更',
+        'label.gitClean': '工作區沒有變更。',
+        'label.command': '命令',
+        'label.commandHint': '在上面的目錄中執行。',
+        'state.searching': '正在搜尋…',
+        'state.gitLoading': '正在讀取儲存庫狀態…',
+        'state.commandRunning': '正在執行…',
+        'error.git': '無法讀取儲存庫狀態。',
+        'error.command': '無法執行命令。',
+        'error.createFile': '無法建立檔案。',
       },
       ja: {
         'action.wrap': '折り返し',
@@ -216,7 +284,7 @@ window.__ModuleLoader__.load({
         'summary.types': 'サイズの大きいファイル種別',
         'summary.noExtension': '拡張子なし',
         'panel': 'ファイル',
-        'page.title': 'ホストファイル',
+        'page.title': 'ファイル',
         'page.intro': 'この Harness が動作しているマシンのファイルシステムを閲覧します。',
         'action.home': 'ホーム',
         'action.up': '上へ',
@@ -250,6 +318,28 @@ window.__ModuleLoader__.load({
         'error.title': 'ディレクトリを読み込めませんでした。',
         'error.create': 'ディレクトリを作成できませんでした。',
         'error.upload': 'ファイルをアップロードできませんでした。',
+        'action.newFile': '新しいファイル',
+        'action.search': '検索',
+        'action.sourceControl': 'ソース管理',
+        'action.terminal': 'ターミナル',
+        'action.close': '閉じる',
+        'label.newName': '名前',
+        'label.searchQuery': 'ファイル名',
+        'label.searchResults': '検索結果（{count}）',
+        'label.searchEmpty': '一致するファイルはありません。',
+        'label.searchBack': 'フォルダに戻る',
+        'label.gitBranch': 'ブランチ',
+        'label.gitRepository': 'リポジトリ',
+        'label.gitChanges': '変更',
+        'label.gitClean': '作業ツリーに変更はありません。',
+        'label.command': 'コマンド',
+        'label.commandHint': '上のフォルダで実行されます。',
+        'state.searching': '検索中…',
+        'state.gitLoading': 'リポジトリの状態を読み込み中…',
+        'state.commandRunning': '実行中…',
+        'error.git': 'リポジトリの状態を読み取れませんでした。',
+        'error.command': 'コマンドを実行できませんでした。',
+        'error.createFile': 'ファイルを作成できませんでした。',
       },
       ko: {
         'action.wrap': '줄 바꿈',
@@ -267,7 +357,7 @@ window.__ModuleLoader__.load({
         'summary.types': '가장 큰 파일 형식',
         'summary.noExtension': '확장자 없음',
         'panel': '파일',
-        'page.title': '호스트 파일',
+        'page.title': '파일',
         'page.intro': '이 Harness가 실행 중인 컴퓨터의 파일 시스템을 살펴봅니다.',
         'action.home': '홈',
         'action.up': '상위 폴더',
@@ -301,6 +391,28 @@ window.__ModuleLoader__.load({
         'error.title': '디렉터리를 읽을 수 없습니다.',
         'error.create': '디렉터리를 만들 수 없습니다.',
         'error.upload': '파일을 업로드할 수 없습니다.',
+        'action.newFile': '새 파일',
+        'action.search': '검색',
+        'action.sourceControl': '소스 관리',
+        'action.terminal': '터미널',
+        'action.close': '닫기',
+        'label.newName': '이름',
+        'label.searchQuery': '파일 이름',
+        'label.searchResults': '검색 결과 ({count})',
+        'label.searchEmpty': '일치하는 파일이 없습니다.',
+        'label.searchBack': '폴더로 돌아가기',
+        'label.gitBranch': '브랜치',
+        'label.gitRepository': '저장소',
+        'label.gitChanges': '변경',
+        'label.gitClean': '작업 트리에 변경이 없습니다.',
+        'label.command': '명령',
+        'label.commandHint': '위 폴더에서 실행됩니다.',
+        'state.searching': '검색 중…',
+        'state.gitLoading': '저장소 상태를 읽는 중…',
+        'state.commandRunning': '실행 중…',
+        'error.git': '저장소 상태를 읽을 수 없습니다.',
+        'error.command': '명령을 실행할 수 없습니다.',
+        'error.createFile': '파일을 만들 수 없습니다.',
       },
       fr: {
         'action.wrap': 'Retour à la ligne',
@@ -318,7 +430,7 @@ window.__ModuleLoader__.load({
         'summary.types': 'Principaux types de fichiers',
         'summary.noExtension': 'sans extension',
         'panel': 'Fichiers',
-        'page.title': 'Fichiers de l’hôte',
+        'page.title': 'Fichiers',
         'page.intro': 'Parcourir le système de fichiers de la machine qui exécute ce Harness.',
         'action.home': 'Dossier personnel',
         'action.up': 'Parent',
@@ -352,6 +464,28 @@ window.__ModuleLoader__.load({
         'error.title': 'Le dossier n’a pas pu être lu.',
         'error.create': 'Le dossier n’a pas pu être créé.',
         'error.upload': 'Le fichier n’a pas pu être téléversé.',
+        'action.newFile': 'Nouveau fichier',
+        'action.search': 'Rechercher',
+        'action.sourceControl': 'Contrôle de version',
+        'action.terminal': 'Terminal',
+        'action.close': 'Fermer',
+        'label.newName': 'Nom',
+        'label.searchQuery': 'Nom du fichier',
+        'label.searchResults': 'Résultats de la recherche ({count})',
+        'label.searchEmpty': 'Aucun fichier ne correspond.',
+        'label.searchBack': 'Retour au dossier',
+        'label.gitBranch': 'Branche',
+        'label.gitRepository': 'Dépôt',
+        'label.gitChanges': 'Modifications',
+        'label.gitClean': 'L’arbre de travail ne présente aucune modification.',
+        'label.command': 'Commande',
+        'label.commandHint': 'Exécutée dans le dossier ci-dessus.',
+        'state.searching': 'Recherche…',
+        'state.gitLoading': 'Lecture de l’état du dépôt…',
+        'state.commandRunning': 'En cours…',
+        'error.git': 'L’état du dépôt n’a pas pu être lu.',
+        'error.command': 'La commande n’a pas pu être exécutée.',
+        'error.createFile': 'Le fichier n’a pas pu être créé.',
       },
       de: {
         'action.wrap': 'Zeilenumbruch',
@@ -369,7 +503,7 @@ window.__ModuleLoader__.load({
         'summary.types': 'Größte Dateitypen',
         'summary.noExtension': 'ohne Endung',
         'panel': 'Dateien',
-        'page.title': 'Host-Dateien',
+        'page.title': 'Dateien',
         'page.intro': 'Das Dateisystem des Rechners durchsuchen, auf dem dieses Harness läuft.',
         'action.home': 'Persönlicher Ordner',
         'action.up': 'Übergeordnet',
@@ -403,6 +537,28 @@ window.__ModuleLoader__.load({
         'error.title': 'Der Ordner konnte nicht gelesen werden.',
         'error.create': 'Der Ordner konnte nicht angelegt werden.',
         'error.upload': 'Die Datei konnte nicht hochgeladen werden.',
+        'action.newFile': 'Neue Datei',
+        'action.search': 'Suchen',
+        'action.sourceControl': 'Versionsverwaltung',
+        'action.terminal': 'Terminal',
+        'action.close': 'Schließen',
+        'label.newName': 'Name',
+        'label.searchQuery': 'Dateiname',
+        'label.searchResults': 'Suchergebnisse ({count})',
+        'label.searchEmpty': 'Keine Datei passt.',
+        'label.searchBack': 'Zurück zum Ordner',
+        'label.gitBranch': 'Branch',
+        'label.gitRepository': 'Repository',
+        'label.gitChanges': 'Änderungen',
+        'label.gitClean': 'Der Arbeitsbaum hat keine Änderung.',
+        'label.command': 'Befehl',
+        'label.commandHint': 'Wird im oben gezeigten Ordner ausgeführt.',
+        'state.searching': 'Suche läuft…',
+        'state.gitLoading': 'Repository-Status wird gelesen…',
+        'state.commandRunning': 'Läuft…',
+        'error.git': 'Der Repository-Status konnte nicht gelesen werden.',
+        'error.command': 'Der Befehl konnte nicht ausgeführt werden.',
+        'error.createFile': 'Die Datei konnte nicht erstellt werden.',
       },
       es: {
         'action.wrap': 'Ajuste de línea',
@@ -420,7 +576,7 @@ window.__ModuleLoader__.load({
         'summary.types': 'Tipos de archivo más grandes',
         'summary.noExtension': 'sin extensión',
         'panel': 'Archivos',
-        'page.title': 'Archivos del host',
+        'page.title': 'Archivos',
         'page.intro': 'Explora el sistema de archivos de la máquina que ejecuta este Harness.',
         'action.home': 'Inicio',
         'action.up': 'Subir',
@@ -454,6 +610,28 @@ window.__ModuleLoader__.load({
         'error.title': 'No se pudo leer el directorio.',
         'error.create': 'No se pudo crear el directorio.',
         'error.upload': 'No se pudo subir el archivo.',
+        'action.newFile': 'Nuevo archivo',
+        'action.search': 'Buscar',
+        'action.sourceControl': 'Control de versiones',
+        'action.terminal': 'Terminal',
+        'action.close': 'Cerrar',
+        'label.newName': 'Nombre',
+        'label.searchQuery': 'Nombre de archivo',
+        'label.searchResults': 'Resultados de la búsqueda ({count})',
+        'label.searchEmpty': 'Ningún archivo coincide.',
+        'label.searchBack': 'Volver a la carpeta',
+        'label.gitBranch': 'Rama',
+        'label.gitRepository': 'Repositorio',
+        'label.gitChanges': 'Cambios',
+        'label.gitClean': 'El árbol de trabajo no tiene cambios.',
+        'label.command': 'Comando',
+        'label.commandHint': 'Se ejecuta en la carpeta de arriba.',
+        'state.searching': 'Buscando…',
+        'state.gitLoading': 'Leyendo el estado del repositorio…',
+        'state.commandRunning': 'Ejecutando…',
+        'error.git': 'No se pudo leer el estado del repositorio.',
+        'error.command': 'No se pudo ejecutar el comando.',
+        'error.createFile': 'No se pudo crear el archivo.',
       },
       ru: {
         'action.wrap': 'Перенос строк',
@@ -471,7 +649,7 @@ window.__ModuleLoader__.load({
         'summary.types': 'Крупнейшие типы файлов',
         'summary.noExtension': 'без расширения',
         'panel': 'Файлы',
-        'page.title': 'Файлы хоста',
+        'page.title': 'Файлы',
         'page.intro': 'Просмотр файловой системы машины, на которой работает этот Harness.',
         'action.home': 'Домашний каталог',
         'action.up': 'Вверх',
@@ -505,6 +683,28 @@ window.__ModuleLoader__.load({
         'error.title': 'Не удалось прочитать каталог.',
         'error.create': 'Не удалось создать каталог.',
         'error.upload': 'Не удалось загрузить файл.',
+        'action.newFile': 'Новый файл',
+        'action.search': 'Поиск',
+        'action.sourceControl': 'Контроль версий',
+        'action.terminal': 'Терминал',
+        'action.close': 'Закрыть',
+        'label.newName': 'Имя',
+        'label.searchQuery': 'Имя файла',
+        'label.searchResults': 'Результаты поиска ({count})',
+        'label.searchEmpty': 'Нет подходящих файлов.',
+        'label.searchBack': 'Назад к папке',
+        'label.gitBranch': 'Ветка',
+        'label.gitRepository': 'Репозиторий',
+        'label.gitChanges': 'Изменения',
+        'label.gitClean': 'В рабочем дереве нет изменений.',
+        'label.command': 'Команда',
+        'label.commandHint': 'Выполняется в папке, показанной выше.',
+        'state.searching': 'Поиск…',
+        'state.gitLoading': 'Чтение состояния репозитория…',
+        'state.commandRunning': 'Выполняется…',
+        'error.git': 'Не удалось прочитать состояние репозитория.',
+        'error.command': 'Не удалось выполнить команду.',
+        'error.createFile': 'Не удалось создать файл.',
       },
       'pt-BR': {
         'action.wrap': 'Quebra de linha',
@@ -522,7 +722,7 @@ window.__ModuleLoader__.load({
         'summary.types': 'Maiores tipos de arquivo',
         'summary.noExtension': 'sem extensão',
         'panel': 'Arquivos',
-        'page.title': 'Arquivos do host',
+        'page.title': 'Arquivos',
         'page.intro': 'Explore o sistema de arquivos da máquina que executa este Harness.',
         'action.home': 'Início',
         'action.up': 'Acima',
@@ -556,6 +756,28 @@ window.__ModuleLoader__.load({
         'error.title': 'Não foi possível ler o diretório.',
         'error.create': 'Não foi possível criar o diretório.',
         'error.upload': 'Não foi possível enviar o arquivo.',
+        'action.newFile': 'Novo arquivo',
+        'action.search': 'Pesquisar',
+        'action.sourceControl': 'Controle de versão',
+        'action.terminal': 'Terminal',
+        'action.close': 'Fechar',
+        'label.newName': 'Nome',
+        'label.searchQuery': 'Nome do arquivo',
+        'label.searchResults': 'Resultados da busca ({count})',
+        'label.searchEmpty': 'Nenhum arquivo corresponde.',
+        'label.searchBack': 'Voltar à pasta',
+        'label.gitBranch': 'Ramo',
+        'label.gitRepository': 'Repositório',
+        'label.gitChanges': 'Alterações',
+        'label.gitClean': 'A árvore de trabalho não tem alterações.',
+        'label.command': 'Comando',
+        'label.commandHint': 'Executa na pasta acima.',
+        'state.searching': 'Buscando…',
+        'state.gitLoading': 'Lendo o estado do repositório…',
+        'state.commandRunning': 'Executando…',
+        'error.git': 'Não foi possível ler o estado do repositório.',
+        'error.command': 'Não foi possível executar o comando.',
+        'error.createFile': 'Não foi possível criar o arquivo.',
       },
       it: {
         'action.wrap': 'Manda a capo',
@@ -573,7 +795,7 @@ window.__ModuleLoader__.load({
         'summary.types': 'Tipi di file più grandi',
         'summary.noExtension': 'senza estensione',
         'panel': 'File',
-        'page.title': 'File dell’host',
+        'page.title': 'File',
         'page.intro': 'Sfoglia il file system della macchina che esegue questo Harness.',
         'action.home': 'Cartella home',
         'action.up': 'Superiore',
@@ -607,6 +829,28 @@ window.__ModuleLoader__.load({
         'error.title': 'Impossibile leggere la cartella.',
         'error.create': 'Impossibile creare la cartella.',
         'error.upload': 'Impossibile caricare il file.',
+        'action.newFile': 'Nuovo file',
+        'action.search': 'Cerca',
+        'action.sourceControl': 'Controllo versione',
+        'action.terminal': 'Terminal',
+        'action.close': 'Chiudi',
+        'label.newName': 'Nome',
+        'label.searchQuery': 'Nome file',
+        'label.searchResults': 'Risultati della ricerca ({count})',
+        'label.searchEmpty': 'Nessun file corrisponde.',
+        'label.searchBack': 'Torna alla cartella',
+        'label.gitBranch': 'Ramo',
+        'label.gitRepository': 'Repository',
+        'label.gitChanges': 'Modifiche',
+        'label.gitClean': 'L’albero di lavoro non ha modifiche.',
+        'label.command': 'Comando',
+        'label.commandHint': 'Viene eseguito nella cartella qui sopra.',
+        'state.searching': 'Ricerca in corso…',
+        'state.gitLoading': 'Lettura dello stato del repository…',
+        'state.commandRunning': 'In esecuzione…',
+        'error.git': 'Non è stato possibile leggere lo stato del repository.',
+        'error.command': 'Non è stato possibile eseguire il comando.',
+        'error.createFile': 'Non è stato possibile creare il file.',
       },
       tr: {
         'action.wrap': 'Satır kaydırma',
@@ -624,7 +868,7 @@ window.__ModuleLoader__.load({
         'summary.types': 'En büyük dosya türleri',
         'summary.noExtension': 'uzantısız',
         'panel': 'Dosyalar',
-        'page.title': 'Host dosyaları',
+        'page.title': 'Dosyalar',
         'page.intro': 'Bu Harness’in çalıştığı makinenin dosya sistemine göz atın.',
         'action.home': 'Ev dizini',
         'action.up': 'Üst dizin',
@@ -658,6 +902,28 @@ window.__ModuleLoader__.load({
         'error.title': 'Dizin okunamadı.',
         'error.create': 'Dizin oluşturulamadı.',
         'error.upload': 'Dosya yüklenemedi.',
+        'action.newFile': 'Yeni dosya',
+        'action.search': 'Ara',
+        'action.sourceControl': 'Kaynak denetimi',
+        'action.terminal': 'Terminal',
+        'action.close': 'Kapat',
+        'label.newName': 'Ad',
+        'label.searchQuery': 'Dosya adı',
+        'label.searchResults': 'Arama sonuçları ({count})',
+        'label.searchEmpty': 'Eşleşen dosya yok.',
+        'label.searchBack': 'Klasöre dön',
+        'label.gitBranch': 'Dal',
+        'label.gitRepository': 'Depo',
+        'label.gitChanges': 'Değişiklikler',
+        'label.gitClean': 'Çalışma ağacında değişiklik yok.',
+        'label.command': 'Komut',
+        'label.commandHint': 'Yukarıdaki klasörde çalışır.',
+        'state.searching': 'Aranıyor…',
+        'state.gitLoading': 'Depo durumu okunuyor…',
+        'state.commandRunning': 'Çalışıyor…',
+        'error.git': 'Depo durumu okunamadı.',
+        'error.command': 'Komut çalıştırılamadı.',
+        'error.createFile': 'Dosya oluşturulamadı.',
       },
     };
 
@@ -958,6 +1224,157 @@ window.__ModuleLoader__.load({
           },
         },
         {
+          id: '@local/dsh-host-file-explorer#hostFiles/createFile',
+          service: NAMESPACE,
+          namespace: NAMESPACE,
+          method: 'createFile',
+          invocation: { kind: 'direct' },
+          parameters: [
+            {
+              name: 'path',
+              wire: 'path',
+              source: 'json',
+              codec: {
+                mode: 'strict',
+                typeSymbol: '@local/dsh-host-file-explorer#hostFiles/createFile:path',
+                create: () => z.string(),
+              },
+            },
+            {
+              name: 'name',
+              wire: 'name',
+              source: 'json',
+              codec: {
+                mode: 'strict',
+                typeSymbol: '@local/dsh-host-file-explorer#hostFiles/createFile:name',
+                create: () => z.string(),
+              },
+            },
+          ],
+          cancellation: { parameter: 'signal' },
+          result: {
+            mode: 'strict',
+            typeSymbol: '@local/dsh-host-file-explorer#hostFiles/createFile:result',
+            create: () => z.object({
+              path: z.string(),
+              name: z.string(),
+              size: z.number(),
+            }),
+          },
+        },
+        {
+          id: '@local/dsh-host-file-explorer#hostFiles/search',
+          service: NAMESPACE,
+          namespace: NAMESPACE,
+          method: 'search',
+          invocation: { kind: 'direct' },
+          parameters: [
+            {
+              name: 'path',
+              wire: 'path',
+              source: 'json',
+              codec: {
+                mode: 'strict',
+                typeSymbol: '@local/dsh-host-file-explorer#hostFiles/search:path',
+                create: () => z.string(),
+              },
+            },
+            {
+              name: 'query',
+              wire: 'query',
+              source: 'json',
+              codec: {
+                mode: 'strict',
+                typeSymbol: '@local/dsh-host-file-explorer#hostFiles/search:query',
+                create: () => z.string(),
+              },
+            },
+          ],
+          cancellation: { parameter: 'signal' },
+          result: {
+            mode: 'strict',
+            typeSymbol: '@local/dsh-host-file-explorer#hostFiles/search:result',
+            create: () => z.object({
+              path: z.string(),
+              entries: z.array(entrySchema),
+              truncated: z.boolean(),
+            }),
+          },
+        },
+        {
+          id: '@local/dsh-host-file-explorer#hostFiles/git',
+          service: NAMESPACE,
+          namespace: NAMESPACE,
+          method: 'git',
+          invocation: { kind: 'direct' },
+          parameters: [
+            {
+              name: 'path',
+              wire: 'path',
+              source: 'json',
+              codec: {
+                mode: 'strict',
+                typeSymbol: '@local/dsh-host-file-explorer#hostFiles/git:path',
+                create: () => z.string(),
+              },
+            },
+          ],
+          cancellation: { parameter: 'signal' },
+          result: {
+            mode: 'strict',
+            typeSymbol: '@local/dsh-host-file-explorer#hostFiles/git:result',
+            create: () => z.object({
+              path: z.string(),
+              root: z.string(),
+              branch: z.string(),
+              changes: z.array(z.object({
+                status: z.string(),
+                path: z.string(),
+              })),
+            }),
+          },
+        },
+        {
+          id: '@local/dsh-host-file-explorer#hostFiles/exec',
+          service: NAMESPACE,
+          namespace: NAMESPACE,
+          method: 'exec',
+          invocation: { kind: 'direct' },
+          parameters: [
+            {
+              name: 'path',
+              wire: 'path',
+              source: 'json',
+              codec: {
+                mode: 'strict',
+                typeSymbol: '@local/dsh-host-file-explorer#hostFiles/exec:path',
+                create: () => z.string(),
+              },
+            },
+            {
+              name: 'command',
+              wire: 'command',
+              source: 'json',
+              codec: {
+                mode: 'strict',
+                typeSymbol: '@local/dsh-host-file-explorer#hostFiles/exec:command',
+                create: () => z.string(),
+              },
+            },
+          ],
+          cancellation: { parameter: 'signal' },
+          result: {
+            mode: 'strict',
+            typeSymbol: '@local/dsh-host-file-explorer#hostFiles/exec:result',
+            create: () => z.object({
+              command: z.string(),
+              code: z.number(),
+              stdout: z.string(),
+              stderr: z.string(),
+            }),
+          },
+        },
+        {
           id: '@local/dsh-host-file-explorer#hostFiles/limits',
           service: NAMESPACE,
           namespace: NAMESPACE,
@@ -991,6 +1408,107 @@ window.__ModuleLoader__.load({
     function formatTime(modified) {
       if (typeof modified !== 'number' || !Number.isFinite(modified)) return '';
       return new Date(modified).toLocaleString();
+    }
+
+    /**
+     * The number of columns the shell lays out on its own.
+     *
+     * The shell owns the left sidebar, the centre and the right bar. A column
+     * beside them belongs to a plugin that asked for one of its own.
+     */
+    const SHELL_COLUMNS = 3;
+
+    /**
+     * Split a list of grid tracks into the tracks themselves.
+     *
+     * A track may hold a function such as `minmax(0px, 1fr)`, whose arguments
+     * are separated by a space of their own, so the split follows the
+     * parentheses rather than the spaces.
+     *
+     * @param value - the value of a `grid-template-columns` property.
+     * @returns the tracks of that value.
+     */
+    function splitTracks(value) {
+      const tracks = [];
+      let depth = 0;
+      let current = '';
+      for (const character of String(value ?? '')) {
+        if (character === '(') depth += 1;
+        if (character === ')') depth = Math.max(0, depth - 1);
+        if (character === ' ' && depth === 0) {
+          if (current !== '') {
+            tracks.push(current);
+            current = '';
+          }
+          continue;
+        }
+        current += character;
+      }
+      if (current !== '') tracks.push(current);
+      return tracks;
+    }
+
+    /**
+     * Take the width a column beside the shell's own was holding.
+     *
+     * The shell lays out three columns of its own — the left sidebar, the
+     * centre and the right bar — and a plugin that wants a column of its own
+     * adds a fourth one and writes the track it sits in. The file browser's
+     * panel takes the whole width, so that column steps aside while the panel
+     * is open and comes back when the panel is left.
+     *
+     * The track list is set through a stylesheet of this plugin's own: the
+     * plugin that wrote the track watches the list and writes it again, so a
+     * list written from here would be fought over.
+     *
+     * @returns a function that puts the column back.
+     */
+    function stepTheSidebarAside() {
+      const grid = document.querySelector('[data-rightbar-col]')?.parentElement ?? null;
+      if (grid === null || grid === undefined) return () => {};
+      const columns = [];
+      for (const child of grid.children) {
+        const start = Number.parseInt(getComputedStyle(child).gridColumnStart, 10);
+        if (!Number.isFinite(start) || start <= SHELL_COLUMNS) continue;
+        columns.push({
+          element: child,
+          display: child.style.display,
+          left: child.getBoundingClientRect().left,
+        });
+      }
+      if (columns.length === 0) return () => {};
+      const style = document.createElement('style');
+      style.textContent = '[data-hfe-shell-grid]{grid-template-columns:var(--hfe-shell-columns)!important;grid-auto-columns:0!important}';
+      document.head.appendChild(style);
+      grid.setAttribute('data-hfe-shell-grid', '');
+      const handles = [];
+      for (const child of grid.children) {
+        if (getComputedStyle(child).position !== 'absolute') continue;
+        const left = child.getBoundingClientRect().left;
+        if (!columns.some((column) => Math.abs(column.left - left) <= 12)) continue;
+        handles.push({ element: child, display: child.style.display });
+        child.style.display = 'none';
+      }
+      for (const column of columns) column.element.style.display = 'none';
+      const sync = () => {
+        const tracks = splitTracks(grid.style.gridTemplateColumns);
+        if (tracks.length <= SHELL_COLUMNS) {
+          grid.style.removeProperty('--hfe-shell-columns');
+          return;
+        }
+        grid.style.setProperty('--hfe-shell-columns', tracks.slice(0, SHELL_COLUMNS).join(' '));
+      };
+      sync();
+      const observer = new MutationObserver(sync);
+      observer.observe(grid, { attributes: true, attributeFilter: ['style'] });
+      return () => {
+        observer.disconnect();
+        grid.removeAttribute('data-hfe-shell-grid');
+        grid.style.removeProperty('--hfe-shell-columns');
+        style.remove();
+        for (const entry of columns) entry.element.style.display = entry.display;
+        for (const entry of handles) entry.element.style.display = entry.display;
+      };
     }
 
     /**
@@ -1326,9 +1844,6 @@ window.__ModuleLoader__.load({
       const [selected, setSelected] = useState(null);
       const [preview, setPreview] = useState(null);
       const [previewStatus, setPreviewStatus] = useState('idle');
-      const [folderName, setFolderName] = useState('');
-      const [creating, setCreating] = useState(false);
-      const [createError, setCreateError] = useState('');
       const [revision, setRevision] = useState(0);
       const [maxBytes, setMaxBytes] = useState(null);
       const [imageFailed, setImageFailed] = useState(false);
@@ -1340,11 +1855,49 @@ window.__ModuleLoader__.load({
       const [wrap, setWrap] = useState(readWrapPreference);
       const [dragging, setDragging] = useState(false);
       const [narrow, setNarrow] = useState(false);
+      const [newName, setNewName] = useState('');
+      const [newKind, setNewKind] = useState(null);
+      const [creating, setCreating] = useState(false);
+      const [createError, setCreateError] = useState('');
+      const [searchQuery, setSearchQuery] = useState('');
+      const [searchOpen, setSearchOpen] = useState(false);
+      const [searchResults, setSearchResults] = useState(null);
+      const [searching, setSearching] = useState(false);
+      const [searchError, setSearchError] = useState('');
+      const [gitOpen, setGitOpen] = useState(false);
+      const [gitStatus, setGitStatus] = useState('idle');
+      const [gitInfo, setGitInfo] = useState(null);
+      const [gitError, setGitError] = useState('');
+      const [terminalOpen, setTerminalOpen] = useState(false);
+      const [command, setCommand] = useState('');
+      const [commandOutput, setCommandOutput] = useState([]);
+      const [commandRunning, setCommandRunning] = useState(false);
       const listingRequest = useRef(0);
       const previewRequest = useRef(0);
       const fileInput = useRef(null);
       const rootRef = useRef(null);
       const dragDepth = useRef(0);
+      const started = useRef(false);
+
+      /**
+       * The directory the session in front of the browser works in.
+       *
+       * This is the project the person is in, and it is the directory the
+       * sidebar shows its tree of. The panel opens there when it has no
+       * directory of its own yet; a session that holds none leaves the Host to
+       * answer with the directory the Harness itself runs in.
+       *
+       * @param sessions - the sessions service the app hands to the panel.
+       * @returns the session's working directory, or an empty string.
+       */
+      const sessionDirectory = (sessions) => {
+        const snapshot = sessions?.list?.getSnapshot?.();
+        if (snapshot === undefined || snapshot === null) return '';
+        const rows = Object.values(snapshot.byId ?? {});
+        const held = rows.find((row) => (row?.retainedBy?.mainView ?? 0) > 0);
+        const cwd = held?.cwd ?? '';
+        return typeof cwd === 'string' ? cwd : '';
+      };
 
       /**
        * The panel's own width decides whether it shows one column or two.
@@ -1372,6 +1925,66 @@ window.__ModuleLoader__.load({
           cancelled = true;
         };
       }, [api]);
+
+      /**
+       * Open the directory the session in front of the browser works in.
+       *
+       * The session list arrives after the panel does, so the directory is
+       * looked for a few times and taken as soon as it is there. A person who
+       * has already navigated somewhere else keeps what they chose.
+       */
+      useEffect(() => {
+        const sessions = props.sessions;
+        if (sessions === undefined || sessions === null) return undefined;
+        let timer = null;
+        let attempts = 0;
+        const look = () => {
+          attempts += 1;
+          const path = sessionDirectory(sessions);
+          if (path !== '') {
+            if (!started.current) {
+              started.current = true;
+              setDirectory(path);
+            }
+            return;
+          }
+          if (attempts < 20) timer = setTimeout(look, 250);
+        };
+        look();
+        return () => {
+          if (timer !== null) clearTimeout(timer);
+        };
+      }, [props.sessions]);
+
+      /**
+       * Give the whole page to the panel while the panel is open.
+       *
+       * The page carries what the sidebar used to carry, so the sidebar has
+       * nothing left to show while it is here. The sidebar comes back when the
+       * panel is left.
+       */
+      useEffect(() => {
+        const layout = props.layout;
+        if (layout === undefined || layout === null) return undefined;
+        layout.closeRightbar();
+        return () => {
+          layout.openRightbar(true, false);
+        };
+      }, [props.layout]);
+
+      /**
+       * Step the columns beside the page aside while the panel is open.
+       *
+       * The shell lays out three columns of its own — the left sidebar, the
+       * centre and the right bar — and a plugin that wants a column of its own
+       * puts one beside them. The file browser's panel takes the whole width,
+       * so such a column steps aside while the panel is open and comes back
+       * when the panel is left.
+       */
+      useEffect(() => {
+        const restore = stepTheSidebarAside();
+        return restore;
+      }, []);
 
       useEffect(() => {
         let cancelled = false;
@@ -1401,11 +2014,14 @@ window.__ModuleLoader__.load({
       }, [api, directory, revision]);
 
       const open = useCallback((path) => {
+        started.current = true;
         setDirectory(path);
         setSelected(null);
         setPreview(null);
         setInspected(null);
         setPreviewStatus('idle');
+        setSearchResults(null);
+        setSearchError('');
       }, []);
 
       const refresh = useCallback(() => {
@@ -1471,20 +2087,92 @@ window.__ModuleLoader__.load({
         });
       }, [api]);
 
-      const createFolder = useCallback(() => {
-        const name = folderName.trim();
-        if (name === '') return;
+      /**
+       * Create one file or one folder in the directory that is open.
+       *
+       * The name is a single path segment, so what is created stays inside the
+       * directory the page is showing, and a name that is already taken is
+       * never replaced: the Host refuses the write and the page says so.
+       *
+       * @param kind - 'file' for a new file, 'directory' for a new folder.
+       */
+      const createEntry = useCallback((kind) => {
+        const name = newName.trim();
+        if (name === '' || kind === null) return;
         setCreating(true);
         setCreateError('');
-        api.mkdir(directory, name).then(() => {
-          setFolderName('');
+        const call = kind === 'directory' ? api.mkdir(directory, name) : api.createFile(directory, name);
+        call.then(() => {
+          setNewName('');
+          setNewKind(null);
           setCreating(false);
           refresh();
         }).catch((cause) => {
           setCreating(false);
           setCreateError(cause?.message ?? String(cause));
         });
-      }, [api, directory, folderName, refresh]);
+      }, [api, directory, newName, refresh]);
+
+      /**
+       * Look for the files whose name holds what was typed.
+       *
+       * The search runs under the directory that is open, so it answers the
+       * question the listing cannot: where is that file, in this tree?
+       */
+      const runSearch = useCallback(() => {
+        const query = searchQuery.trim();
+        if (query === '') return;
+        setSearching(true);
+        setSearchError('');
+        api.search(directory, query).then((result) => {
+          setSearching(false);
+          setSearchResults(result);
+        }).catch((cause) => {
+          setSearching(false);
+          setSearchError(cause?.message ?? String(cause));
+        });
+      }, [api, directory, searchQuery]);
+
+      /**
+       * Read the repository status of the directory that is open.
+       */
+      const loadGit = useCallback(() => {
+        setGitStatus('loading');
+        setGitError('');
+        api.git(directory).then((result) => {
+          setGitStatus('ready');
+          setGitInfo(result);
+        }).catch((cause) => {
+          setGitStatus('error');
+          setGitInfo(null);
+          setGitError(cause?.message ?? String(cause));
+        });
+      }, [api, directory]);
+
+      /**
+       * Run one command in the directory that is open and print what it said.
+       *
+       * The command is the one the person wrote, so it runs in a shell of its
+       * own, in the folder the page is showing, and the Host bounds the run.
+       */
+      const runCommand = useCallback(() => {
+        const line = command.trim();
+        if (line === '') return;
+        setCommandRunning(true);
+        api.exec(directory, line).then((result) => {
+          setCommandRunning(false);
+          setCommandOutput((items) => [...items, result].slice(-50));
+          setCommand('');
+        }).catch((cause) => {
+          setCommandRunning(false);
+          setCommandOutput((items) => [...items, {
+            command: line,
+            code: 1,
+            stdout: '',
+            stderr: cause?.message ?? String(cause),
+          }].slice(-50));
+        });
+      }, [api, command, directory]);
 
       /**
        * Hand files to the host, a few at a time.
@@ -1697,6 +2385,7 @@ window.__ModuleLoader__.load({
 
       const current = listing?.path ?? directory;
       const rows = listing?.entries ?? [];
+      const shownRows = searchResults !== null ? searchResults.entries : rows;
 
       const toolbar = h('div', {
         style: { display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
@@ -1736,6 +2425,95 @@ window.__ModuleLoader__.load({
           style: buttonStyle,
         }, t('action.up')),
         h('button', { type: 'button', onClick: refresh, style: buttonStyle }, t('action.refresh')),
+        h('button', {
+          type: 'button',
+          onClick: () => {
+            setNewKind('directory');
+            setNewName('');
+            setCreateError('');
+          },
+          style: buttonStyle,
+          className: 'hfe-btn',
+        }, t('action.newFolder')),
+        h('button', {
+          type: 'button',
+          onClick: () => {
+            setNewKind('file');
+            setNewName('');
+            setCreateError('');
+          },
+          style: buttonStyle,
+          className: 'hfe-btn',
+        }, t('action.newFile')),
+        newKind !== null
+          ? h('input', {
+            type: 'text',
+            value: newName,
+            'aria-label': t('label.newName'),
+            placeholder: t('label.newName'),
+            onChange: (event) => setNewName(event.target.value),
+            onKeyDown: (event) => {
+              if (event.key !== 'Enter') return;
+              event.preventDefault();
+              createEntry(newKind);
+            },
+            style: {
+              flex: '0 1 200px',
+              minWidth: 0,
+              padding: '6px 10px',
+              font: 'inherit',
+              fontSize: 13,
+              color: 'var(--dsw-alias-label-primary)',
+              background: 'var(--dsw-alias-bg-layer-2)',
+              border: '1px solid var(--dsw-alias-border-l1)',
+              borderRadius: 8,
+            },
+          })
+          : null,
+        newKind !== null
+          ? h('button', {
+            type: 'button',
+            onClick: () => createEntry(newKind),
+            disabled: creating || newName.trim() === '',
+            style: buttonStyle,
+          }, t('action.create'))
+          : null,
+        newKind !== null
+          ? h('button', {
+            type: 'button',
+            onClick: () => {
+              setNewKind(null);
+              setNewName('');
+              setCreateError('');
+            },
+            style: buttonStyle,
+          }, t('action.cancel'))
+          : null,
+        h('button', {
+          type: 'button',
+          onClick: () => {
+            setSearchOpen((value) => !value);
+            setSearchError('');
+          },
+          style: buttonStyle,
+          className: 'hfe-btn',
+        }, t('action.search')),
+        h('button', {
+          type: 'button',
+          onClick: () => {
+            const next = !gitOpen;
+            setGitOpen(next);
+            if (next && gitStatus === 'idle') loadGit();
+          },
+          style: buttonStyle,
+          className: 'hfe-btn',
+        }, t('action.sourceControl')),
+        h('button', {
+          type: 'button',
+          onClick: () => setTerminalOpen((value) => !value),
+          style: buttonStyle,
+          className: 'hfe-btn',
+        }, t('action.terminal')),
         h('input', {
           type: 'file',
           multiple: true,
@@ -1874,6 +2652,223 @@ window.__ModuleLoader__.load({
         );
       }, [rows, status, t]);
 
+      /**
+       * The row that asks for a name to search for.
+       */
+      const searchBar = h('div', {
+        'data-testid': 'host-file-explorer-search',
+        style: { display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
+      },
+        h('input', {
+          type: 'text',
+          value: searchQuery,
+          'aria-label': t('label.searchQuery'),
+          placeholder: t('label.searchQuery'),
+          onChange: (event) => setSearchQuery(event.target.value),
+          onKeyDown: (event) => {
+            if (event.key !== 'Enter') return;
+            event.preventDefault();
+            runSearch();
+          },
+          style: {
+            flex: '0 1 260px',
+            minWidth: 0,
+            padding: '6px 10px',
+            font: 'inherit',
+            fontSize: 13,
+            color: 'var(--dsw-alias-label-primary)',
+            background: 'var(--dsw-alias-bg-layer-2)',
+            border: '1px solid var(--dsw-alias-border-l1)',
+            borderRadius: 8,
+          },
+        }),
+        h('button', {
+          type: 'button',
+          onClick: runSearch,
+          disabled: searching || searchQuery.trim() === '',
+          style: buttonStyle,
+          className: 'hfe-btn',
+        }, searching ? t('state.searching') : t('action.search')),
+        h('button', {
+          type: 'button',
+          onClick: () => {
+            setSearchOpen(false);
+            setSearchQuery('');
+            setSearchResults(null);
+            setSearchError('');
+          },
+          style: buttonStyle,
+        }, t('action.close')),
+      );
+
+      /**
+       * What the repository of the open directory holds.
+       */
+      const gitPanel = h('div', {
+        'data-testid': 'host-file-explorer-git',
+        style: {
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 6,
+          padding: '10px 12px',
+          border: '1px solid var(--dsw-alias-border-l1)',
+          borderRadius: 10,
+          background: 'var(--dsw-alias-bg-layer-1)',
+        },
+      },
+        h('div', {
+          style: { display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' },
+        },
+          h('span', {
+            style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)' },
+          }, `${t('label.gitRepository')}: ${gitInfo?.root ?? current}`),
+          h('span', {
+            style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)' },
+          }, `${t('label.gitBranch')}: ${gitInfo?.branch ?? ''}`),
+          h('button', {
+            type: 'button',
+            onClick: loadGit,
+            style: { ...buttonStyle, padding: '3px 10px', fontSize: 12 },
+            className: 'hfe-btn',
+          }, t('action.refresh')),
+          h('button', {
+            type: 'button',
+            onClick: () => setGitOpen(false),
+            style: { ...buttonStyle, padding: '3px 10px', fontSize: 12 },
+          }, t('action.close'))),
+        gitStatus === 'loading'
+          ? h('div', { style: noteStyle }, t('state.gitLoading'))
+          : null,
+        gitStatus === 'error'
+          ? h('div', { style: { ...noteStyle, color: 'var(--dsw-alias-state-error-primary)' } }, gitError)
+          : null,
+        gitStatus === 'ready' && gitInfo !== null && gitInfo.changes.length === 0
+          ? h('div', { style: noteStyle }, t('label.gitClean'))
+          : null,
+        gitStatus === 'ready' && gitInfo !== null && gitInfo.changes.length > 0
+          ? h('div', {
+            style: { display: 'flex', flexDirection: 'column', gap: 2, maxHeight: 160, overflow: 'auto' },
+          }, gitInfo.changes.map((change) => h('div', {
+            key: `${change.status}:${change.path}`,
+            style: { fontSize: 12, color: 'var(--dsw-alias-label-primary)', wordBreak: 'break-all' },
+          }, `${change.status} ${change.path}`)))
+          : null,
+      );
+
+      /**
+       * The console: what the commands asked for, and what they answered.
+       */
+      const terminal = h('div', {
+        'data-testid': 'host-file-explorer-terminal',
+        style: {
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 8,
+          marginTop: 12,
+          padding: '10px 12px',
+          border: '1px solid var(--dsw-alias-border-l1)',
+          borderRadius: 10,
+          background: 'var(--dsw-alias-bg-layer-1)',
+        },
+      },
+        h('div', {
+          style: { display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
+        },
+          h('span', {
+            style: { fontSize: 12, fontWeight: 600, color: 'var(--dsw-alias-label-primary)' },
+          }, t('label.command')),
+          h('span', {
+            style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)' },
+          }, t('label.commandHint')),
+          h('button', {
+            type: 'button',
+            onClick: () => setTerminalOpen(false),
+            style: { ...buttonStyle, padding: '3px 10px', fontSize: 12 },
+          }, t('action.close'))),
+        h('div', {
+          style: { display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
+        },
+          h('input', {
+            type: 'text',
+            value: command,
+            'aria-label': t('label.command'),
+            placeholder: t('label.command'),
+            onChange: (event) => setCommand(event.target.value),
+            onKeyDown: (event) => {
+              if (event.key !== 'Enter') return;
+              event.preventDefault();
+              runCommand();
+            },
+            style: {
+              flex: '1 1 260px',
+              minWidth: 0,
+              padding: '6px 10px',
+              font: 'inherit',
+              fontSize: 13,
+              color: 'var(--dsw-alias-label-primary)',
+              background: 'var(--dsw-alias-bg-layer-2)',
+              border: '1px solid var(--dsw-alias-border-l1)',
+              borderRadius: 8,
+            },
+          }),
+          h('button', {
+            type: 'button',
+            onClick: runCommand,
+            disabled: commandRunning || command.trim() === '',
+            style: buttonStyle,
+            className: 'hfe-btn',
+          }, commandRunning ? t('state.commandRunning') : t('action.terminal'))),
+        h('div', {
+          style: {
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 6,
+            maxHeight: 220,
+            overflow: 'auto',
+          },
+        }, commandOutput.map((item, index) => h('div', {
+          key: `${index}:${item.command}`,
+          style: {
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 2,
+            padding: '6px 8px',
+            borderRadius: 6,
+            background: 'var(--dsw-alias-bg-layer-2)',
+          },
+        },
+          h('span', {
+            style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)' },
+          }, `$ ${item.command}`),
+          item.stdout !== ''
+            ? h('pre', {
+              style: {
+                margin: 0,
+                fontSize: 12,
+                lineHeight: 1.5,
+                whiteSpace: 'pre-wrap',
+                wordBreak: 'break-word',
+                color: 'var(--dsw-alias-label-primary)',
+              },
+            }, item.stdout)
+            : null,
+          item.stderr !== ''
+            ? h('pre', {
+              style: {
+                margin: 0,
+                fontSize: 12,
+                lineHeight: 1.5,
+                whiteSpace: 'pre-wrap',
+                wordBreak: 'break-word',
+                color: 'var(--dsw-alias-state-error-primary)',
+              },
+            }, item.stderr)
+            : null,
+          h('span', {
+            style: { fontSize: 11, color: 'var(--dsw-alias-label-secondary)' },
+          }, `exit ${item.code}`)))),
+      );
+
       const header = h('header', {
         style: { display: 'flex', flexDirection: 'column', gap: 10, padding: '16px 20px 12px' },
       },
@@ -1884,6 +2879,8 @@ window.__ModuleLoader__.load({
           style: { margin: 0, fontSize: 13, color: 'var(--dsw-alias-label-secondary)' },
         }, t('page.intro')),
         toolbar,
+        searchOpen ? searchBar : null,
+        gitOpen ? gitPanel : null,
         quickPaths.length > 0 ? h('div', {
           style: { display: 'flex', flexWrap: 'wrap', gap: 6 },
         }, quickPaths) : null,
@@ -1900,17 +2897,38 @@ window.__ModuleLoader__.load({
           ? h('div', { style: { ...noteStyle, color: 'var(--dsw-alias-state-error-primary)' } },
             `${t('error.title')} ${error}`)
           : null,
-        status === 'ready' && rows.length === 0
+        status === 'ready' && rows.length === 0 && searchResults === null
           ? h('div', { style: noteStyle }, t('state.empty'))
           : null,
-        rows.map((entry) => h('button', {
+        searchResults !== null
+          ? h('div', {
+            style: { display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
+          },
+            h('span', {
+              style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)' },
+            }, t('label.searchResults', { count: String(searchResults.entries.length) })),
+            h('button', {
+              type: 'button',
+              onClick: () => {
+                setSearchResults(null);
+                setSearchError('');
+              },
+              style: { ...buttonStyle, padding: '3px 10px', fontSize: 12 },
+              className: 'hfe-btn',
+            }, t('label.searchBack')))
+          : null,
+        searchError !== ''
+          ? h('div', { style: { ...noteStyle, color: 'var(--dsw-alias-state-error-primary)' } }, searchError)
+          : null,
+        searchResults !== null && searchResults.entries.length === 0
+          ? h('div', { style: noteStyle }, t('label.searchEmpty'))
+          : null,
+        shownRows.map((entry) => h('div', {
           key: entry.path,
-          type: 'button',
           className: 'hfe-row',
-          onClick: () => (entry.kind === 'directory' ? open(entry.path) : select(entry)),
           style: {
             display: 'grid',
-            gridTemplateColumns: 'minmax(0, 1fr) 90px 160px',
+            gridTemplateColumns: 'minmax(0, 1fr) 90px 160px 84px',
             gap: 12,
             alignItems: 'center',
             padding: '6px 8px',
@@ -1923,19 +2941,25 @@ window.__ModuleLoader__.load({
               : 'transparent',
             border: '1px solid transparent',
             borderRadius: 6,
-            cursor: 'pointer',
           },
         },
-          h('span', {
+          h('button', {
+            type: 'button',
+            onClick: () => (entry.kind === 'directory' ? open(entry.path) : select(entry)),
             style: {
               display: 'flex',
               alignItems: 'center',
               gap: 8,
               minWidth: 0,
               overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-              color: entry.hidden ? 'var(--dsw-alias-label-secondary)' : undefined,
+              padding: 0,
+              font: 'inherit',
+              fontSize: 13,
+              textAlign: 'left',
+              color: entry.hidden ? 'var(--dsw-alias-label-secondary)' : 'var(--dsw-alias-label-primary)',
+              background: 'transparent',
+              border: 'none',
+              cursor: 'pointer',
             },
           },
             h('span', {
@@ -1953,8 +2977,31 @@ window.__ModuleLoader__.load({
           h('span', {
             style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)' },
           }, formatTime(entry.modified)),
-        )),
+          entry.kind === 'file'
+            ? h('button', {
+              type: 'button',
+              onClick: () => download(entry),
+              disabled: tooLarge(entry),
+              title: tooLarge(entry) ? t('label.tooLarge') : entry.name,
+              style: {
+                padding: '3px 10px',
+                font: 'inherit',
+                fontSize: 12,
+                color: 'var(--dsw-alias-label-primary)',
+                background: 'var(--dsw-alias-bg-layer-2)',
+                border: '1px solid var(--dsw-alias-border-l1)',
+                borderRadius: 8,
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+              },
+              className: 'hfe-btn',
+            }, t('action.download'))
+            : h('span', {})),
+        ),
         listing?.truncated
+          ? h('div', { style: noteStyle }, t('state.truncated'))
+          : null,
+        searchResults?.truncated
           ? h('div', { style: noteStyle }, t('state.truncated'))
           : null,
       );
@@ -2001,20 +3048,11 @@ window.__ModuleLoader__.load({
             style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)' },
           }, `${t('label.detectedType')}: ${inspected.mime ?? inspected.kind}`)
           : null,
-        selected !== null && selected.kind === 'file'
+        selected !== null && selected.kind === 'file' && tooLarge(selected)
           ? h('div', {
             style: { display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
           },
-            h('button', {
-              type: 'button',
-              onClick: () => download(selected),
-              disabled: tooLarge(selected),
-              style: buttonStyle,
-              className: 'hfe-btn',
-            }, t('action.download')),
-            tooLarge(selected)
-              ? h('span', { style: { ...noteStyle, padding: 0 } }, `${t('label.tooLarge')} (${formatBytes(maxBytes)})`)
-              : null)
+            h('span', { style: { ...noteStyle, padding: 0 } }, `${t('label.tooLarge')} (${formatBytes(maxBytes)})`))
           : null,
         previewStatus === 'loading'
           ? h('div', { style: noteStyle }, t('state.loading'))
@@ -2078,46 +3116,6 @@ window.__ModuleLoader__.load({
           : null,
       );
 
-      const createRow = h('div', {
-        style: { display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
-      },
-        h('input', {
-          type: 'text',
-          value: folderName,
-          'aria-label': t('label.folderName'),
-          placeholder: t('label.folderName'),
-          onChange: (event) => setFolderName(event.target.value),
-          style: {
-            flex: '1 1 200px',
-            minWidth: 0,
-            padding: '6px 10px',
-            font: 'inherit',
-            fontSize: 13,
-            color: 'var(--dsw-alias-label-primary)',
-            background: 'var(--dsw-alias-bg-layer-2)',
-            border: '1px solid var(--dsw-alias-border-l1)',
-            borderRadius: 8,
-          },
-        }),
-        h('button', {
-          type: 'button',
-          onClick: createFolder,
-          disabled: creating || folderName.trim() === '',
-          style: buttonStyle,
-        }, t('action.create')),
-        h('button', {
-          type: 'button',
-          onClick: () => {
-            setFolderName('');
-            setCreateError('');
-          },
-          style: buttonStyle,
-        }, t('action.cancel')),
-        createError
-          ? h('span', { style: { fontSize: 12, color: 'var(--dsw-alias-state-error-primary)' } }, createError)
-          : null,
-      );
-
       return h('section', {
         'aria-label': t('page.title'),
         'data-testid': 'host-file-explorer-page',
@@ -2146,10 +3144,15 @@ window.__ModuleLoader__.load({
             gap: 12,
             padding: '0 20px 12px',
           },
-        }, createRow,
-        h('span', {
-          style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)' },
-        }, t('label.uploadHint')),
+        },
+          createError !== ''
+            ? h('span', {
+              style: { fontSize: 12, color: 'var(--dsw-alias-state-error-primary)' },
+            }, createError)
+            : null,
+          h('span', {
+            style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)' },
+          }, t('label.uploadHint')),
         uploadNote
           ? h('span', {
             style: {
@@ -2175,7 +3178,7 @@ window.__ModuleLoader__.load({
         },
           h('div', {
             style: { flex: '1 1 380px', minWidth: 0, padding: 12, overflow: 'auto' },
-          }, listBody),
+          }, listBody, terminalOpen ? terminal : null),
           previewPane,
         ),
         h('footer', {
@@ -2219,7 +3222,7 @@ window.__ModuleLoader__.load({
     };
 
     /** The Client services this half contributes through. */
-    const inject = ['slots', 'locale', 'remote'];
+    const inject = ['slots', 'locale', 'remote', 'sessions', 'layout'];
 
     /**
      * Register the sidebar entry, the panel it opens, and the Remote namespace
@@ -2279,7 +3282,11 @@ window.__ModuleLoader__.load({
         inspect: (path) => call('inspect', [path]),
         mkdir: (path, name) => call('mkdir', [path, name]),
         mkdirp: (path, relative) => call('mkdirp', [path, relative]),
+        createFile: (path, name) => call('createFile', [path, name]),
         upload: (path, name, data) => call('upload', [path, name, data]),
+        search: (path, query) => call('search', [path, query]),
+        git: (path) => call('git', [path]),
+        exec: (path, command) => call('exec', [path, command]),
         limits: () => call('limits', []),
       };
 
@@ -2301,7 +3308,11 @@ window.__ModuleLoader__.load({
         name: 'main',
         key: PANEL_ID,
         locale: NS,
-        inject: () => ({ api }),
+        inject: () => ({
+          api,
+          sessions: ctx.sessions,
+          layout: ctx.layout,
+        }),
       }, FileExplorerPage));
     }
 
