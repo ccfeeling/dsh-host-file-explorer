@@ -36,6 +36,10 @@
 | 目錄概覽 | 統計目前目錄的檔案數、目錄數與位元組數，並顯示占空間最多的檔案類型 |
 | 清單匯出 | 把目前清單匯出為 CSV 或 JSON 檔案，由瀏覽器下載 |
 | 長行換行 | 預覽區的換行開關，瀏覽器會記住這個選擇 |
+| 新增檔案 | 在目前目錄中建立一個空檔案；同名檔案不會被覆寫 |
+| 依名稱搜尋 | 在目前的目錄樹中尋找檔名包含所輸入內容的檔案 |
+| 原始碼狀態 | 顯示目前目錄所屬儲存庫的分支與變更檔案 |
+| 命令主控台 | 在目前目錄中執行命令，並印出命令的輸出 |
 
 ## 安裝
 
@@ -86,7 +90,7 @@ dsh plugin --profile web add github:ccfeeling/dsh-host-file-explorer
 這個 plugin 是標準的 DSH bundle，由 Host 與 Client 兩半組成：
 
 ```
-index.js   (Host)    ctx.hostFiles  ——  seven verbs over node:fs/promises
+index.js   (Host)    ctx.hostFiles  ——  thirteen verbs over node:fs/promises
 client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 ```
 
@@ -103,6 +107,10 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 | `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
 | `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | 單次下載可攜帶的最大檔案大小 |
+| `createFile(path, name, signal)` | `path`, `name` | `{ path, name, size }` |
+| `search(path, query, signal)` | `path`, `query` | `{ path, entries[{ name, path, kind, size, modified, mime, hidden }], truncated }` |
+| `git(path, signal)` | `path` | `{ path, root, branch, changes[{ status, path }] }` |
+| `exec(path, command, signal)` | `path`, `command` | `{ command, code, stdout, stderr }` |
 
 `signal` 必須是最後一個參數：gateway 會以 `Function.prototype.toString()` 解析 method 簽章以推導 wire 參數，簽章一旦損壞就會導致呼叫失敗。
 
@@ -127,12 +135,13 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 
    隨附發佈的 plugin 能寫出 `inject: ['remote.agentPresets']`，是因為另有其他 package 掛載了那些 namespace，這樣一來使用端才能自由宣告該相依性。
 
-2. **client 那一半不依賴任何 Harness client package。** 這個 plugin 只使用 `react` 與 `zod`，以 `--dsw-alias-*` 佈景 token 為自身樣式，且不從 `@deepseek-ai/dsh-client-ui-primitives` 或其同系列套件匯入任何東西。
+2. **瀏覽器端依賴兩個 Harness 客戶端服務。** 面板透過 `@deepseek-ai/dsh-api-session-controller` 讀取工作階段清單，因而在工作階段的工作目錄中開啟；透過 `@deepseek-ai/dsh-client-ui-layout` 告知自身正在顯示，面板開啟時右側邊欄讓位。其餘部分仍然只依賴 `react` 與 `zod`。
 
 ## 權限與界限
 
 - 這個 plugin 讀取 host 檔案系統時，**擁有 Harness 程序本身的權限**：它能讀取執行它的帳戶所能讀取的一切。這是 host 檔案瀏覽器固有的特性，因此只在你信任的機器與帳戶上啟用它。
-- 插件**只讀，另外可以新增資料夾與上傳檔案**。它不會修改、刪除或重新命名已存在的檔案：上傳不會覆寫同名檔案，而是寫在旁邊，採用一個空閒的名稱。
+- 外掛程式**以唯讀方式讀取檔案，除頁面本身的寫入之外**：新增檔案、新增目錄與上傳檔案。它不會修改、刪除或重新命名既有檔案：上傳不會覆寫同名檔案，而是在旁邊以空閒名稱寫入。
+- 外掛程式可以在目前目錄中**執行命令**，並讀取該目錄所屬儲存庫的分支與變更。命令由使用者輸入，Harness 對它設有限制：20 秒、64 KiB 輸出。
 - 一次清單最多回傳 2000 個項目，一次預覽最多讀取 256 KiB。
 - 單次下載最多攜帶 Harness 附件位元組上限（預設 20 MiB）的內容；超限時面板會先說明原因。
 

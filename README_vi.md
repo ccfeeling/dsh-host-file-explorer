@@ -36,6 +36,10 @@ Duyệt hệ thống tệp của máy host từ bên trong Harness: danh sách t
 | Tóm tắt thư mục | Đếm số tệp, số thư mục và số byte của thư mục đang mở, và cho biết loại tệp nào chiếm nhiều chỗ |
 | Xuất danh sách | Ghi danh sách đang mở ra tệp CSV hoặc JSON để trình duyệt tải về |
 | Ngắt dòng dài | Nút trong khung xem trước ngắt các dòng dài; trình duyệt ghi nhớ lựa chọn |
+| Tạo tệp | Tạo một tệp rỗng trong thư mục đang mở; tên đã có không bao giờ bị ghi đè |
+| Tìm theo tên | Tìm trong cây đang mở những tệp có tên chứa nội dung đã gõ |
+| Trạng thái kho mã | Hiện nhánh và các tệp đã thay đổi của kho mã mà thư mục đang mở thuộc về |
+| Bảng điều khiển lệnh | Chạy một lệnh trong thư mục đang mở và in ra kết quả của nó |
 
 ## Cài đặt
 
@@ -86,7 +90,7 @@ Sau khi cài đặt, một **biểu tượng thư mục** xuất hiện trên th
 Plugin này là một bundle DSH tiêu chuẩn, gồm một nửa Host và một nửa Client:
 
 ```
-index.js   (Host)    ctx.hostFiles  ——  seven verbs over node:fs/promises
+index.js   (Host)    ctx.hostFiles  ——  thirteen verbs over node:fs/promises
 client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 ```
 
@@ -103,6 +107,10 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 | `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
 | `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | Kích thước tệp lớn nhất mà một lần tải xuống có thể mang |
+| `createFile(path, name, signal)` | `path`, `name` | `{ path, name, size }` |
+| `search(path, query, signal)` | `path`, `query` | `{ path, entries[{ name, path, kind, size, modified, mime, hidden }], truncated }` |
+| `git(path, signal)` | `path` | `{ path, root, branch, changes[{ status, path }] }` |
+| `exec(path, command, signal)` | `path`, `command` | `{ command, code, stdout, stderr }` |
 
 `signal` phải là tham số cuối cùng: gateway phân tích chữ ký của phương thức bằng `Function.prototype.toString()` để suy ra các tham số trên wire, và một chữ ký sai lệch sẽ khiến lời gọi thất bại.
 
@@ -127,12 +135,13 @@ Một câu trả lời bị giới hạn bởi giới hạn byte đính kèm c�
 
    Plugin được phát hành có thể viết `inject: ['remote.agentPresets']` chỉ vì một package khác đã mount các namespace đó, điều này để cho bên sử dụng tự do khai báo phụ thuộc.
 
-2. **Nửa Client không phụ thuộc vào bất kỳ client package nào của Harness.** Plugin này chỉ dùng `react` và `zod`, tự tạo kiểu bằng các theme token `--dsw-alias-*`, và không import gì từ `@deepseek-ai/dsh-client-ui-primitives` hay các package cùng nhóm.
+2. **Nửa phía client dựa vào hai dịch vụ client của Harness.** Bảng điều khiển đọc danh sách phiên (`@deepseek-ai/dsh-api-session-controller`) để mở trong thư mục làm việc của phiên, và báo cho `@deepseek-ai/dsh-client-ui-layout` biết nó đang hiển thị, nên thanh bên phải lùi lại. Mọi phần khác chỉ dùng `react` và `zod`.
 
 ## Quyền hạn và ranh giới
 
 - Plugin đọc hệ thống tệp của host với **quyền của chính tiến trình Harness**: nó có thể đọc mọi thứ mà tài khoản đang chạy nó có quyền đọc. Điều này là đặc tính cố hữu của một trình duyệt tệp trên host, vì vậy chỉ hãy bật nó trên những máy và tài khoản mà bạn tin tưởng.
-- Plugin **chỉ đọc, thêm vào đó là tạo thư mục và tải tệp lên**. Nó không sửa, không xóa và không đổi tên một tệp đã có: tải lên không bao giờ ghi đè tệp cùng tên, mà được ghi bên cạnh dưới một tên còn trống.
+- Eklugin **chỉ đọc, ngoại trừ những gì chính trang ghi**: nó tạo một tệp hoặc một thư mục và tải lên một tệp. Nó không sửa, không xóa và không đổi tên một tệp đã có: một lần tải lên không bao giờ thay thế tệp, mà được ghi ra bên cạnh dưới một tên còn trống.
+- Eklugin có thể **chạy một lệnh** trong thư mục đang mở và đọc nhánh cùng các thay đổi của kho mã xung quanh. Lệnh là lệnh mà người dùng đã gõ; Harness giới hạn ở 20 giây và 64 KiB đầu ra.
 - Một lần liệt kê trả về nhiều nhất 2000 mục, và một lần xem trước đọc nhiều nhất 256 KiB.
 - Một lần tải xuống chỉ mang tối đa giới hạn byte đính kèm của Harness (mặc định 20 MiB); nếu vượt quá, bảng điều khiển sẽ nói rõ lý do trước.
 

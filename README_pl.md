@@ -36,6 +36,10 @@ Przeglądaj system plików maszyny Host z wnętrza Harness: listy katalogów z r
 | Podsumowanie katalogu | Liczy pliki, foldery i bajty otwartego katalogu oraz pokazuje, jakie typy plików zajmują miejsce |
 | Eksport listy | Zapisuje otwartą listę w pliku CSV lub JSON, który pobiera przeglądarka |
 | Zawijanie długich wierszy | Przełącznik w podglądzie zawija długie wiersze; przeglądarka zapamiętuje wybór |
+| Tworzenie pliku | Tworzy pusty plik w otwartym katalogu; nazwa już zajęta nigdy nie jest nadpisywana |
+| Wyszukiwanie po nazwie | Przeszukuje otwarte drzewo w poszukiwaniu plików, których nazwa zawiera wpisany tekst |
+| Stan repozytorium | Pokazuje gałąź i zmienione pliki repozytorium, do którego należy otwarty katalog |
+| Konsola poleceń | Wykonuje polecenie w otwartym katalogu i wypisuje jego wynik |
 
 ## Instalacja
 
@@ -86,7 +90,7 @@ Po instalacji na pasku bocznym, za Plugins i Schedules, pojawia się **ikona fol
 Plugin to standardowy bundle DSH z połową Host i połową Client:
 
 ```
-index.js   (Host)    ctx.hostFiles  ——  seven verbs over node:fs/promises
+index.js   (Host)    ctx.hostFiles  ——  thirteen verbs over node:fs/promises
 client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 ```
 
@@ -103,6 +107,10 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 | `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
 | `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | Największy plik, jaki jedno pobranie może przenieść |
+| `createFile(path, name, signal)` | `path`, `name` | `{ path, name, size }` |
+| `search(path, query, signal)` | `path`, `query` | `{ path, entries[{ name, path, kind, size, modified, mime, hidden }], truncated }` |
+| `git(path, signal)` | `path` | `{ path, root, branch, changes[{ status, path }] }` |
+| `exec(path, command, signal)` | `path`, `command` | `{ command, code, stdout, stderr }` |
 
 `signal` musi być ostatnim parametrem: brama parsuje sygnaturę metody za pomocą `Function.prototype.toString()`, aby wyznaczyć parametry przesyłane po łączu, a uszkodzona sygnatura powoduje niepowodzenie wywołania.
 
@@ -127,12 +135,13 @@ Jedna odpowiedź jest ograniczona limitem bajtów załączników Harness (domyś
 
    Dystrybuowane pluginy mogą wpisać `inject: ['remote.agentPresets']` tylko dlatego, że inny pakiet montuje te przestrzenie nazw, co pozwala konsumentowi swobodnie zadeklarować zależność.
 
-2. **Połowa Client nie zależy od żadnego pakietu klienta Harness.** Ten plugin używa wyłącznie `react` i `zod`, stylizuje się tokenami motywu `--dsw-alias-*` i nie importuje niczego z `@deepseek-ai/dsh-client-ui-primitives` ani z jego rodzeństwa.
+2. **Połowa kliencka opiera się na dwóch usługach klienckich Harnessa.** Panel odczytuje listę sesji (`@deepseek-ai/dsh-api-session-controller`), aby otworzyć się w katalogu roboczym sesji, i informuje `@deepseek-ai/dsh-client-ui-layout`, że jest na ekranie, więc prawy pasek boczny ustępuje miejsca. Reszta opiera się tylko na `react` i `zod`.
 
 ## Uprawnienia i granice
 
 - Plugin czyta system plików hosta z **uprawnieniami samego procesu Harness**: może odczytać wszystko, co może odczytać konto, które go uruchamia. To jest nieodłączne od natury eksploratora plików hosta, więc włączaj go tylko na maszynach i kontach, którym ufasz.
-- Wtyczka **tylko odczytuje, a poza tym tworzy foldery i przyjmuje pliki**. Nie modyfikuje, nie usuwa i nie zmienia nazwy istniejącego pliku: przesłanie nigdy nie zastępuje pliku o tej samej nazwie, lecz trafia obok pod wolną nazwą.
+- Wtyczka **tylko odczytuje, poza tym, co sama strona zapisuje**: tworzy plik lub katalog i wgrywa plik. Nie modyfikuje, nie usuwa i nie zmienia nazwy pliku, który już istnieje: wgranie nigdy nie zastępuje pliku, zapisuje się obok pod wolną nazwą.
+- Wtyczka może **wykonać polecenie** w otwartym katalogu i odczytać gałąź oraz zmiany otaczającego repozytorium. Poleceniem jest to, co wpisała osoba; Harness ogranicza je do 20 sekund i 64 KiB wyniku.
 - Jedno listowanie zwraca najwyżej 2000 wpisów, a jeden podgląd odczytuje najwyżej 256 KiB.
 - Jedno pobranie przenosi najwyżej limit bajtów załączników Harness (domyślnie 20 MiB); przy przekroczeniu panel najpierw wyjaśnia powód.
 

@@ -36,6 +36,10 @@ Browse the filesystem of the host machine from inside the Harness: directory lis
 | Directory insights | Counts the files, folders, and bytes of the open directory and shows which file types take up the space |
 | Listing export | Writes the open listing to a CSV or a JSON file the browser downloads |
 | Wrap long lines | A toggle in the preview pane that wraps long lines; the browser remembers the choice |
+| File creation | Creates an empty file inside the directory that is open; a name that is taken is never overwritten |
+| Name search | Looks through the open tree for the files whose name holds what was typed |
+| Repository status | Shows the branch and the changed files of the repository the open directory belongs to |
+| Command console | Runs a command in the directory that is open and prints what it answered |
 
 ## Install
 
@@ -86,7 +90,7 @@ After installation a **folder icon** appears in the sidebar, after Plugins and S
 The plugin is a standard DSH bundle with a Host half and a Client half:
 
 ```
-index.js   (Host)    ctx.hostFiles  ——  seven verbs over node:fs/promises
+index.js   (Host)    ctx.hostFiles  ——  thirteen verbs over node:fs/promises
 client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 ```
 
@@ -103,6 +107,10 @@ The **Host half** provides a `ctx.hostFiles` service and marks its verbs for the
 | `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
 | `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | The largest file one download may carry |
+| `createFile(path, name, signal)` | `path`, `name` | `{ path, name, size }` |
+| `search(path, query, signal)` | `path`, `query` | `{ path, entries[{ name, path, kind, size, modified, mime, hidden }], truncated }` |
+| `git(path, signal)` | `path` | `{ path, root, branch, changes[{ status, path }] }` |
+| `exec(path, command, signal)` | `path`, `command` | `{ command, code, stdout, stderr }` |
 
 `signal` has to be the last parameter: the gateway parses the method signature with `Function.prototype.toString()` to derive the wire parameters, and a broken signature makes the call fail.
 
@@ -127,12 +135,13 @@ The **Client half** hand-writes a Typert Remote contribution, mounts it with `ct
 
    Shipped plugins can write `inject: ['remote.agentPresets']` only because another package mounts those namespaces, which leaves a consumer free to declare the dependency.
 
-2. **The client half depends on no Harness client package.** This plugin uses `react` and `zod` only, styles itself with `--dsw-alias-*` theme tokens, and imports nothing from `@deepseek-ai/dsh-client-ui-primitives` or its siblings.
+2. **The client half reaches for two Harness client services.** The panel reads the session list (`@deepseek-ai/dsh-api-session-controller`) to open in the directory the session works in, and tells `@deepseek-ai/dsh-client-ui-layout` that it is on screen, so the right sidebar steps aside while the panel is open. Everything else stays on `react` and `zod`.
 
 ## Permissions and boundaries
 
 - The plugin reads the host filesystem with the **privileges of the Harness process itself**: it can read everything the account running it can read. That is inherent to what a host file explorer is, so only enable it on machines and accounts you trust.
-- The plugin is **read-only plus folder creation and file uploads**. It cannot modify, delete, or rename a file that is already there: an upload never replaces one, it is written beside it under a free name.
+- The plugin is **read-only, apart from what the page itself writes**: it creates a file or a folder and uploads a file. It cannot modify, delete, or rename a file that is already there: an upload never replaces one, it is written beside it under a free name.
+- The plugin can **run a command** in the directory that is open, and read the branch and the changes of the repository around it. The command is the one the person typed; the Harness bounds it at 20 seconds and 64 KiB of output.
 - One listing returns at most 2000 entries, and one preview reads at most 256 KiB.
 - One download carries at most the Harness's attachment byte limit (20 MiB by default); the panel says so before it starts an oversized transfer.
 

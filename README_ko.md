@@ -36,6 +36,10 @@ Harness 안에서 호스트 컴퓨터의 파일 시스템을 탐색할 수 있�
 | 디렉터리 요약 | 열려 있는 디렉터리의 파일 수, 폴더 수, 바이트 수를 집계하고 공간을 많이 차지하는 파일 형식을 보여줍니다 |
 | 목록 내보내기 | 열려 있는 목록을 CSV 또는 JSON 파일로 내보내 브라우저가 내려받습니다 |
 | 긴 줄 줄바꿈 | 미리 보기 창의 긴 줄을 줄바꿈하는 전환; 브라우저가 선택을 기억합니다 |
+| 파일 만들기 | 열려 있는 디렉터리 안에 빈 파일을 만든다. 같은 이름의 파일은 덮어쓰지 않는다 |
+| 이름으로 검색 | 열려 있는 트리에서 이름에 입력한 문자열이 들어 있는 파일을 찾는다 |
+| 저장소 상태 | 열려 있는 디렉터리가 속한 저장소의 브랜치와 변경된 파일을 보여준다 |
+| 명령 콘솔 | 열려 있는 디렉터리에서 명령을 실행하고 그 출력을 보여준다 |
 
 ## 설치
 
@@ -86,7 +90,7 @@ dsh plugin --profile web add github:ccfeeling/dsh-host-file-explorer
 이 plugin은 Host 절반과 Client 절반으로 이루어진 표준 DSH bundle입니다:
 
 ```
-index.js   (Host)    ctx.hostFiles  ——  seven verbs over node:fs/promises
+index.js   (Host)    ctx.hostFiles  ——  thirteen verbs over node:fs/promises
 client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 ```
 
@@ -103,6 +107,10 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 | `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
 | `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | 한 번의 다운로드가 담을 수 있는 최대 파일 크기 |
+| `createFile(path, name, signal)` | `path`, `name` | `{ path, name, size }` |
+| `search(path, query, signal)` | `path`, `query` | `{ path, entries[{ name, path, kind, size, modified, mime, hidden }], truncated }` |
+| `git(path, signal)` | `path` | `{ path, root, branch, changes[{ status, path }] }` |
+| `exec(path, command, signal)` | `path`, `command` | `{ command, code, stdout, stderr }` |
 
 `signal`은 반드시 마지막 매개변수여야 합니다: 게이트웨이는 `Function.prototype.toString()`으로 메서드 시그니처를 파싱해 와이어 매개변수를 도출하며, 시그니처가 깨져 있으면 호출이 실패합니다.
 
@@ -127,12 +135,13 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 
    배포된 plugin들이 `inject: ['remote.agentPresets']`라고 쓸 수 있는 것은 다른 패키지가 해당 네임스페이스를 마운트하기 때문이며, 덕분에 소비자가 의존성을 자유롭게 선언할 수 있습니다.
 
-2. **client 절반은 어떤 Harness client 패키지에도 의존하지 않습니다.** 이 plugin은 `react`와 `zod`만 사용하고, `--dsw-alias-*` 테마 토큰으로 자체 스타일을 지정하며, `@deepseek-ai/dsh-client-ui-primitives`나 그 형제 패키지에서는 아무것도 가져오지 않습니다.
+2. **클라이언트 쪽은 Harness 클라이언트 서비스 두 개를 사용한다.** 패널은 `@deepseek-ai/dsh-api-session-controller`에서 세션 목록을 읽어 세션의 작업 디렉터리에서 열고, `@deepseek-ai/dsh-client-ui-layout`에 자신이 표시 중임을 알려 오른쪽 사이드바가 비켜준다. 나머지는 `react`와 `zod`만 사용한다.
 
 ## 권한과 경계
 
 - 이 plugin은 **Harness 프로세스 자체의 권한**으로 호스트 파일 시스템을 읽습니다: 즉, 실행 중인 계정이 읽을 수 있는 모든 내용을 읽을 수 있습니다. 이는 호스트 파일 탐색기 본연의 성질이므로 신뢰할 수 있는 컴퓨터와 계정에서만 활성화하세요.
-- 플러그인은 **읽기 전용이며 폴더 생성과 파일 업로드만 할 수 있습니다**. 이미 있는 파일을 수정하거나 삭제하거나 이름을 바꾸지 않습니다. 업로드는 같은 이름의 파일을 덮어쓰지 않고, 비어 있는 이름 옆에 기록됩니다.
+- 플러그인은**읽기 전용이며 페이지가 직접 쓰는 것만 씁니다**. 파일이나 폴더를 만들고 파일을 올립니다. 이미 있는 파일을 수정하거나 삭제하거나 이름을 바꾸지는 않습니다. 업로드는 같은 이름의 파일을 대체하지 않고 비어 있는 이름 옆에 기록합니다.
+- 플러그인은 열려 있는 디렉터리에서 **명령을 실행**하고 그 디렉터리가 속한 저장소의 브랜치와 변경 사항을 읽을 수 있습니다. 명령은 사용자가 입력한 것이 그대로 실행되며, Harness가 20초와 64 KiB 출력으로 제한합니다.
 - 한 번의 목록 조회로 최대 2000개의 항목이 반환되며, 한 번의 미리보기는 최대 256 KiB를 읽습니다.
 - 한 번의 다운로드가 담는 크기는 Harness의 첨부 바이트 한도(기본 20 MiB)까지이며, 넘으면 패널이 먼저 이유를 알려준다.
 

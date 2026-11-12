@@ -16,9 +16,11 @@
  * protocol version this Harness runs.
  */
 import { createHash } from 'node:crypto';
+import { execFile as runFile } from 'node:child_process';
 import { mkdir as makeDirectory, open, readdir, stat as statPath, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join, parse, resolve } from 'node:path';
+import { promisify } from 'node:util';
 
 /**
  * The slot `@deepseek-ai/dsh-typert-protocol` keeps the Remote markers on.
@@ -30,11 +32,31 @@ const REMOTE_METHODS = '@deepseek-ai/dsh-typert-protocol/remote-methods';
 /** The Cordis service key, and the Remote namespace the Gateway exposes it under. */
 const NAMESPACE = 'hostFiles';
 
+/** The one child-process call this service makes, in its promised form. */
+const execFile = promisify(runFile);
+
 /** The largest directory level one listing materializes. */
 const MAX_ENTRIES = 2000;
 
 /** The largest file prefix one preview reads. */
 const MAX_PREVIEW_BYTES = 256 * 1024;
+
+/**
+ * The deepest level one name search walks.
+ *
+ * A search is a look for a name, not a crawl of the whole disk: the walk stops
+ * at this depth so a search under a large tree still answers in a moment.
+ */
+const MAX_SEARCH_DEPTH = 8;
+
+/** The largest number of entries one name search reports. */
+const MAX_SEARCH_RESULTS = 500;
+
+/** The largest output one command may print. */
+const MAX_COMMAND_OUTPUT = 64 * 1024;
+
+/** The longest one command may run. */
+const COMMAND_TIMEOUT_MS = 20_000;
 
 /**
  * The bytes one content probe reads.
@@ -267,6 +289,10 @@ class HostFiles {
   /**
    * The places the page offers as one-click jumps.
    *
+   * The directory the Harness itself runs in comes first: it is the project
+   * the session works in, and it is where the page opens when it has no
+   * directory of its own yet.
+   *
    * @returns the absolute paths worth jumping to.
    */
   async roots() {
@@ -279,9 +305,9 @@ class HostFiles {
       seen.add(absolute);
       paths.push(absolute);
     };
+    add(process.cwd());
     add(homedir());
     add(tmpdir());
-    add(process.cwd());
     add(parse(process.cwd()).root);
     return paths;
   }
@@ -289,7 +315,8 @@ class HostFiles {
   /**
    * The direct children of one directory, with the metadata the page lists.
    *
-   * @param path - the directory to list; absent or empty lists the home directory.
+   * @param path - the directory to list; absent or empty lists the directory
+   *               the Harness itself runs in.
    * @param signal - caller lifetime.
    * @returns the directory's children, its parent, and whether the level was cut.
    */
@@ -456,6 +483,188 @@ class HostFiles {
   }
 
   /**
+   * Create one empty file inside a directory.
+   *
+   * The name has to be a single path segment, which keeps the target inside
+   * the directory the page is showing, and a name that is already taken is
+   * never replaced: the write fails instead of emptying a file that is there.
+   *
+   * @param path - the parent directory.
+   * @param name - the new file's single path segment.
+   * @param signal - caller lifetime.
+   * @returns the written file's absolute path and its size.
+   */
+  async createFile(path, name, signal) {
+    const parent = await this.resolveDirectory(path);
+    const segment = safeSegment(name);
+    if (signal?.aborted === true) throw new Error('the creation was cancelled');
+    const target = join(parent, segment);
+    await writeFile(target, '', { flag: 'wx' });
+    return { path: target, name: segment, size: 0 };
+  }
+
+  /**
+   * Find the entries whose name holds a string.
+   *
+   * The walk starts at one directory and goes down, bounded by the depth and
+   * by the number of results, so a search answers in a moment and never walks
+   * a whole disk. A symbolic link is never followed, so the walk cannot loop.
+   *
+   * @param path - the directory to search under.
+   * @param query - the text the name has to hold.
+   * @param signal - caller lifetime.
+   * @returns the matching entries and whether the walk was cut short.
+   */
+  async search(path, query, signal) {
+    const root = await this.resolveDirectory(path);
+    const needle = String(query ?? '').trim().toLowerCase();
+    if (needle === '') return { path: root, entries: [], truncated: false };
+    const entries = [];
+    let truncated = false;
+    const walk = async (directory, depth) => {
+      let dirents;
+      try {
+        dirents = await readdir(directory, { withFileTypes: true });
+      } catch {
+        return;
+      }
+      for (const dirent of dirents) {
+        if (signal?.aborted === true) throw new Error('the search was cancelled');
+        if (entries.length >= MAX_SEARCH_RESULTS) {
+          truncated = true;
+          return;
+        }
+        const child = join(directory, dirent.name);
+        if (dirent.name.toLowerCase().includes(needle)) {
+          let kind = KIND_OTHER;
+          let size;
+          let modified;
+          try {
+            const info = await statPath(child);
+            kind = info.isDirectory() ? KIND_DIRECTORY : info.isFile() ? KIND_FILE : KIND_OTHER;
+            size = info.size;
+            modified = info.mtimeMs;
+          } catch {
+            kind = KIND_OTHER;
+          }
+          entries.push({
+            name: dirent.name,
+            path: child,
+            kind,
+            size,
+            modified,
+            mime: kind === KIND_FILE ? mimeFor(dirent.name) : undefined,
+            hidden: dirent.name.startsWith('.'),
+          });
+        }
+        if (dirent.isDirectory() && depth < MAX_SEARCH_DEPTH) await walk(child, depth + 1);
+      }
+    };
+    await walk(root, 0);
+    entries.sort((left, right) => {
+      if (left.kind !== right.kind) return left.kind === KIND_DIRECTORY ? -1 : 1;
+      return left.name.localeCompare(right.name);
+    });
+    return { path: root, entries, truncated };
+  }
+
+  /**
+   * What the repository around one directory has changed.
+   *
+   * Git is asked, not guessed: the command reads the status of the working
+   * tree and prints one line per change, with the branch in the first line.
+   *
+   * @param path - the directory inside the repository.
+   * @param signal - caller lifetime.
+   * @returns the branch, the changes, and the directory that was read.
+   */
+  async git(path, signal) {
+    const directory = await this.resolveDirectory(path);
+    if (signal?.aborted === true) throw new Error('the probe was cancelled');
+    let root;
+    try {
+      const result = await execFile('git', ['rev-parse', '--show-toplevel'], {
+        cwd: directory,
+        timeout: COMMAND_TIMEOUT_MS,
+        maxBuffer: MAX_COMMAND_OUTPUT,
+        windowsHide: true,
+      });
+      root = result.stdout.trim();
+    } catch (cause) {
+      if (cause?.code === 'ENOENT') throw new Error('git is not installed on this machine');
+      throw new Error('this directory is not inside a Git repository');
+    }
+    let stdout;
+    try {
+      const result = await execFile('git', ['status', '--porcelain=v1', '--branch'], {
+        cwd: directory,
+        timeout: COMMAND_TIMEOUT_MS,
+        maxBuffer: MAX_COMMAND_OUTPUT,
+        windowsHide: true,
+      });
+      stdout = result.stdout;
+    } catch (cause) {
+      const stderr = String(cause?.stderr ?? '');
+      throw new Error(stderr.trim() === '' ? 'git could not be read' : stderr.trim());
+    }
+    const changes = [];
+    let branch = '';
+    for (const line of stdout.split('\n')) {
+      if (line === '') continue;
+      if (line.startsWith('##')) {
+        branch = line.slice(2).split('...')[0].trim();
+        continue;
+      }
+      changes.push({ status: line.slice(0, 2).trim(), path: line.slice(3).trim() });
+    }
+    return { path: directory, root, branch, changes };
+  }
+
+  /**
+   * Run one command in a directory and report what it printed.
+   *
+   * The command is the one the person at the keyboard wrote, so it runs in a
+   * shell of its own. The run is bounded in time and in output, and it starts
+   * in the directory the page is showing.
+   *
+   * @param path - the directory to run in.
+   * @param command - the command line to run.
+   * @param signal - caller lifetime.
+   * @returns the command, its exit code, and what it printed.
+   */
+  async exec(path, command, signal) {
+    const directory = await this.resolveDirectory(path);
+    const line = String(command ?? '').trim();
+    if (line === '') throw new Error('the command is empty');
+    if (signal?.aborted === true) throw new Error('the command was cancelled');
+    try {
+      const result = await execFile(line, {
+        cwd: directory,
+        shell: true,
+        timeout: COMMAND_TIMEOUT_MS,
+        maxBuffer: MAX_COMMAND_OUTPUT,
+        windowsHide: true,
+      });
+      return { command: line, code: 0, stdout: result.stdout, stderr: result.stderr };
+    } catch (cause) {
+      if (cause?.killed === true || cause?.signal === 'SIGTERM') {
+        return {
+          command: line,
+          code: 124,
+          stdout: String(cause?.stdout ?? ''),
+          stderr: 'the command ran too long and was stopped',
+        };
+      }
+      return {
+        command: line,
+        code: typeof cause?.code === 'number' ? cause.code : 1,
+        stdout: String(cause?.stdout ?? ''),
+        stderr: String(cause?.stderr ?? '') || String(cause?.message ?? '').replace(/^Command failed:[^\n]*\n?/, ''),
+      };
+    }
+  }
+
+  /**
    * Create one directory inside another, with the directories above it.
    *
    * A dropped folder arrives as a path of segments, and the tree it holds has
@@ -602,7 +811,7 @@ class HostFiles {
    * @returns the absolute path.
    */
   resolve(path) {
-    if (typeof path !== 'string' || path.trim() === '') return resolve(homedir());
+    if (typeof path !== 'string' || path.trim() === '') return resolve(process.cwd());
     return resolve(path);
   }
 
@@ -631,7 +840,7 @@ Object.defineProperty(HostFiles.prototype, REMOTE_METHODS, {
   value: Object.freeze({
     version: 1,
     methods: Object.freeze(
-      ['roots', 'list', 'stat', 'read', 'inspect', 'mkdir', 'mkdirp', 'upload', 'limits'].map((method) =>
+      ['roots', 'list', 'stat', 'read', 'inspect', 'mkdir', 'mkdirp', 'createFile', 'upload', 'search', 'git', 'exec', 'limits'].map((method) =>
         Object.freeze({ method, invocation: Object.freeze({ kind: 'direct' }) }),
       ),
     ),

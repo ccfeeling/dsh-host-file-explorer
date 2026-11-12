@@ -36,6 +36,10 @@ Sfoglia il file system della macchina host dall'interno dell'Harness: elenchi di
 | Riepilogo della cartella | Conta file, cartelle e byte della cartella aperta e mostra quali tipi di file occupano spazio |
 | Esportazione dell'elenco | Scrive l'elenco aperto in un file CSV o JSON che il browser scarica |
 | Manda a capo le righe lunghe | Un interruttore nell'anteprima manda a capo le righe lunghe; il browser ricorda la scelta |
+| Creazione di file | Crea un file vuoto nella cartella aperta; un nome già preso non viene mai sovrascritto |
+| Ricerca per nome | Cerca nell'albero aperto i file il cui nome contiene ciò che è stato digitato |
+| Stato del repository | Mostra il branch e i file modificati del repository a cui appartiene la cartella aperta |
+| Console dei comandi | Esegue un comando nella cartella aperta e stampa ciò che ha risposto |
 
 ## Installazione
 
@@ -86,7 +90,7 @@ Dopo l'installazione compare una **icona di cartella** nella barra laterale, dop
 Il plugin è un bundle DSH standard con una metà Host e una metà Client:
 
 ```
-index.js   (Host)    ctx.hostFiles  ——  seven verbs over node:fs/promises
+index.js   (Host)    ctx.hostFiles  ——  thirteen verbs over node:fs/promises
 client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 ```
 
@@ -103,6 +107,10 @@ La **metà Host** fornisce il servizio `ctx.hostFiles` e contrassegna i suoi ver
 | `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
 | `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
 | `limits()` | — | Il file più grande che un download può trasportare |
+| `createFile(path, name, signal)` | `path`, `name` | `{ path, name, size }` |
+| `search(path, query, signal)` | `path`, `query` | `{ path, entries[{ name, path, kind, size, modified, mime, hidden }], truncated }` |
+| `git(path, signal)` | `path` | `{ path, root, branch, changes[{ status, path }] }` |
+| `exec(path, command, signal)` | `path`, `command` | `{ command, code, stdout, stderr }` |
 
 `signal` deve essere l'ultimo parametro: il gateway analizza la firma del metodo con `Function.prototype.toString()` per ricavare i parametri sul filo e una firma malformata fa fallire la chiamata.
 
@@ -127,12 +135,13 @@ La **metà Client** scrive a mano un contributo Typert Remote, lo monta con `ctx
 
    I plugin distribuiti possono scrivere `inject: ['remote.agentPresets']` solo perché un altro package monta quei namespace, il che lascia a un consumatore la libertà di dichiarare la dipendenza.
 
-2. **La metà client non dipende da alcun package client dell'Harness.** Questo plugin usa solo `react` e `zod`, si stilizza con i token del tema `--dsw-alias-*` e non importa nulla da `@deepseek-ai/dsh-client-ui-primitives` o dai suoi fratelli.
+2. **La metà client si appoggia a due servizi client del Harness.** Il pannello legge l'elenco delle sessioni (`@deepseek-ai/dsh-api-session-controller`) per aprirsi nella cartella di lavoro della sessione e segnala a `@deepseek-ai/dsh-client-ui-layout` che è a schermo, così la barra laterale destra si fa da parte. Per il resto dipende solo da `react` e `zod`.
 
 ## Permessi e confini
 
 - Il plugin legge il file system dell'host con i **privilegi del processo Harness stesso**: può leggere tutto ciò che l'account che lo esegue è in grado di leggere. Questo è intrinseco a ciò che un esploratore di file dell'host è, quindi abilitalo solo su macchine e account di cui ti fidi.
-- Il plugin è **in sola lettura, e in più crea cartelle e accetta file**. Non modifica, non elimina e non rinomina un file che esiste già: un caricamento non sostituisce mai un file omonimo, ma viene scritto accanto con un nome libero.
+- Il plugin è **in sola lettura, a parte di ciò che scrive la pagina stessa**: crea un file o una cartella e carica un file. Non modifica, non elimina e non rinomina un file già presente: un caricamento non sostituisce mai un file, viene scritto accanto con un nome libero.
+- Il plugin può **eseguire un comando** nella cartella aperta e leggere il branch e le modifiche del repository circostante. Il comando è quello digitato dalla persona; l'Harness lo limita a 20 secondi e 64 KiB di output.
 - Un elenco restituisce al massimo 2000 voci e un'anteprima legge al massimo 256 KiB.
 - Un download trasporta al massimo il limite di byte degli allegati di Harness (20 MiB per impostazione predefinita); se lo supera, il riquadro spiega prima il motivo.
 
