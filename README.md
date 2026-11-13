@@ -22,7 +22,7 @@ Browse the filesystem of the host machine from inside the Harness: directory lis
 
 | Feature | Description |
 | --- | --- |
-| File download | Hands the file to the browser through the Harness's authenticated file route, under the file's own name |
+| File download | Streams the file to the browser through the panel's own authenticated route, under the file's own name and without a byte cap |
 | Image preview | Shows a PNG, JPEG, GIF, WebP, AVIF, or SVG image inline, instead of reading it as text |
 | Directory listing | Directories first, then files, each with size and modification time; hidden entries are dimmed |
 | Path navigation | Jump to an absolute path, go to the parent, or use the shortcuts for HOME, tmp, cwd, and the filesystem root |
@@ -106,7 +106,7 @@ The **Host half** provides a `ctx.hostFiles` service and marks its verbs for the
 | `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, name, size, deduplicated }` |
 | `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
 | `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
-| `limits()` | — | The largest file one download may carry |
+| `limits()` | — | The largest file one upload may carry |
 | `createFile(path, name, signal)` | `path`, `name` | `{ path, name, size }` |
 | `search(path, query, signal)` | `path`, `query` | `{ path, entries[{ name, path, kind, size, modified, mime, hidden }], truncated }` |
 | `git(path, signal)` | `path` | `{ path, root, branch, changes[{ status, path }] }` |
@@ -116,9 +116,9 @@ The **Host half** provides a `ctx.hostFiles` service and marks its verbs for the
 
 ### How files reach the browser
 
-The page never carries file bytes over the Remote channel. It asks the Host for the file's address on the Harness's own authenticated file route — the same route the shipped document preview uses for the images inside a Markdown document — and the browser fetches it with the session the page already holds. A download keeps the file's own name, and a preview gets the file's own content type, so a PNG renders as a PNG.
+The page never carries file bytes over the Remote channel. For a preview it asks the Host for the file's address on the Harness's own authenticated file route — the same route the shipped document preview uses for the images inside a Markdown document — and the browser fetches it with the session the page already holds, so the preview gets the file's own content type and a PNG renders as a PNG.
 
-One response is bounded by the Harness's attachment byte limit (20 MiB by default). The page reads that number from the Host and refuses an oversized download with an explanation, instead of starting a transfer that would fail.
+That route buffers one response under the Harness's attachment byte limit (20 MiB by default), which would cut a larger download short. A download therefore uses a route the Host half registers itself, inside the same authentication fence: it streams the file from disk with a flat memory cost, sends the file's own name and content type, and has no byte cap, so a file larger than the attachment limit downloads in full.
 
 The **Client half** hand-writes a Typert Remote contribution, mounts it with `ctx.remote.$mount(...)`, and then registers two slots:
 
@@ -143,7 +143,7 @@ The **Client half** hand-writes a Typert Remote contribution, mounts it with `ct
 - The plugin is **read-only, apart from what the page itself writes**: it creates a file or a folder and uploads a file. It cannot modify, delete, or rename a file that is already there: an upload never replaces one, it is written beside it under a free name.
 - The plugin can **run a command** in the directory that is open, and read the branch and the changes of the repository around it. The command is the one the person typed; the Harness bounds it at 20 seconds and 64 KiB of output.
 - One listing returns at most 2000 entries, and one preview reads at most 256 KiB.
-- One download carries at most the Harness's attachment byte limit (20 MiB by default); the panel says so before it starts an oversized transfer.
+- A download streams from disk with no byte cap, so a file larger than the Harness's attachment byte limit still arrives in full.
 
 ## Development
 

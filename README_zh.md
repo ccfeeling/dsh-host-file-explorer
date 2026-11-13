@@ -22,7 +22,7 @@
 
 | 功能 | 说明 |
 | --- | --- |
-| 文件下载 | 通过 Harness 自带的鉴权文件路由把文件交给浏览器，并保留文件原名 |
+| 文件下载 | 通过本插件自己的鉴权路由把文件流式交给浏览器，保留文件原名，不限制文件大小 |
 | 图片预览 | 内联显示 PNG、JPEG、GIF、WebP、AVIF、SVG 等图片，不再当作文本读取 |
 | 目录列表 | 先列目录，后列文件，各自带大小和修改时间；隐藏条目以暗色显示 |
 | 路径导航 | 跳转到绝对路径、返回上级目录，或使用 HOME、tmp、cwd 与文件系统根目录的快捷入口 |
@@ -106,7 +106,7 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 | `upload(path, name, data, signal)` | `path`, `name`, `data` | `{ path, name, size, deduplicated }` |
 | `inspect(path, signal)` | `path` | `{ path, kind, mime, size, modified }` |
 | `mkdirp(path, relative, signal)` | `path`, `relative` | `{ path }` |
-| `limits()` | — | 单次下载可携带的最大文件大小 |
+| `limits()` | — | 单次上传可携带的最大文件大小 |
 | `createFile(path, name, signal)` | `path`, `name` | `{ path, name, size }` |
 | `search(path, query, signal)` | `path`, `query` | `{ path, entries[{ name, path, kind, size, modified, mime, hidden }], truncated }` |
 | `git(path, signal)` | `path` | `{ path, root, branch, changes[{ status, path }] }` |
@@ -116,9 +116,9 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 
 ### 文件如何到达浏览器
 
-页面不会把文件字节塞进 Remote 通道。它向 Host 询问该文件在 Harness 自带的鉴权文件路由上的地址——官方文档预览渲染 Markdown 内嵌图片时用的正是这条路由——浏览器再用页面已有的会话去取。于是下载保留文件原名，预览拿到文件自己的内容类型，PNG 就是按 PNG 渲染的。
+页面不会把文件字节塞进 Remote 通道。预览时，它向 Host 询问该文件在 Harness 自带的鉴权文件路由上的地址——官方文档预览渲染 Markdown 内嵌图片时用的正是这条路由——浏览器再用页面已有的会话去取，所以预览拿到文件自己的内容类型，PNG 就是按 PNG 渲染的。
 
-单次响应受 Harness 附件字节上限约束（默认 20 MiB）。页面会从 Host 读到这个数字，遇到超限文件直接说明原因，而不是发起注定失败的传输。
+这条路由会把整份响应读进内存，并受 Harness 附件字节上限（默认 20 MiB）约束，大文件下载会被截断。因此下载改走 Host 端自己注册、挂在同一道鉴权栅栏里的路由：它从磁盘流式读取，内存占用恒定，带上文件原名与内容类型，且没有字节上限，所以超过附件上限的文件也能完整下载。
 
 **Client 端**手写了一份 Typert Remote 贡献，用 `ctx.remote.$mount(...)` 将其挂载，然后注册两个插槽：
 
@@ -143,7 +143,7 @@ client.js  (Client)  sidebar entry + main panel + Remote namespace mount
 - 插件**以只读方式读取文件，除页面自身的写入之外**：新建文件、新建目录与上传文件。它不会修改、删除或重命名已有文件：上传不会覆盖同名文件，而是在旁边以空闲名称写入。
 - 插件可以在当前目录中**执行命令**，并读取该目录所属仓库的分支与变更。命令由使用者输入，Harness 对它设有限制：20 秒、64 KiB 输出。
 - 单次列表最多返回 2000 个条目，单次预览最多读取 256 KiB。
-- 单次下载最多携带 Harness 附件字节上限（默认 20 MiB）的内容；超限时面板会先说明原因。
+- 下载从磁盘流式传输，不设字节上限；超过 Harness 附件字节上限（默认 20 MiB）的文件也能完整下载。
 
 ## 开发
 
