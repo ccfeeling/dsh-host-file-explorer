@@ -17,9 +17,11 @@
  */
 import { createHash } from 'node:crypto';
 import { execFile as runFile } from 'node:child_process';
+import { createReadStream } from 'node:fs';
 import { mkdir as makeDirectory, open, readdir, rename as renamePath, rm, stat as statPath, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
-import { dirname, join, parse, resolve } from 'node:path';
+import { dirname, isAbsolute, join, parse, resolve } from 'node:path';
+import { Readable } from 'node:stream';
 import { promisify } from 'node:util';
 
 /**
@@ -87,15 +89,25 @@ const KIND_BINARY = 'binary';
 const MAX_NAME_ATTEMPTS = 1000;
 
 /**
- * The byte limit the browser's file route enforces, when no attachment
- * service states one.
+ * The byte limit one upload may carry, when no attachment service states one.
  *
- * The route the page downloads through is served by the Harness itself, and
- * it bounds one response with the attachment image limit. The page learns the
- * real number from {@link HostFiles.limits} so it can refuse an oversized
- * download before the browser starts one.
+ * An upload travels as one Remote call, so it is bounded by the attachment
+ * image limit. The page learns the real number from {@link HostFiles.limits}
+ * so it can refuse an oversized upload before reading its bytes. Downloads do
+ * not go through that limit: they stream from disk over the route below.
  */
 const DEFAULT_MAX_BYTES = 20 * 1024 * 1024;
+
+/**
+ * The path the page downloads a host file from.
+ *
+ * The Harness's own file route buffers one response under the attachment
+ * image limit, so it cannot hand over a larger file. This route streams the
+ * same absolute host path from disk instead, with flat memory cost, and it is
+ * registered inside the Connection's authentication fence, so only the page's
+ * own peer reaches it.
+ */
+const DOWNLOAD_PATH = '/api/host-files/download';
 
 /**
  * The content types the page tells images apart by.
@@ -880,6 +892,78 @@ class HostFiles {
 }
 
 /**
+ * One download name, phrased for a Content-Disposition header.
+ *
+ * A filename is not a header value: quotes, backslashes, control characters
+ * and non-ASCII bytes all need a form the header grammar admits. The ASCII
+ * fallback is quoted for old clients, and the RFC 5987 form carries the real
+ * name to everything current.
+ *
+ * @param name - the file's own name.
+ * @returns the Content-Disposition header value.
+ */
+function contentDisposition(name) {
+  const fallback = name.replace(/[^\x20-\x7e]/g, '_').replace(/["\\]/g, '_') || 'download';
+  const encoded = encodeURIComponent(name).replace(
+    /['()*]/g,
+    (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`,
+  );
+  return `attachment; filename="${fallback}"; filename*=UTF-8''${encoded}`;
+}
+
+/**
+ * Answer one download request by streaming a host file to the browser.
+ *
+ * A download hands over the whole file, so it runs on its own route instead
+ * of the Harness's file route, which buffers a response under the attachment
+ * image limit. The file is streamed from disk with a flat memory cost, and
+ * the Connection's authentication fence keeps the route to the page's own
+ * peer. The browser saves the response under the file's own name.
+ *
+ * @param request - the authenticated GET or HEAD request.
+ * @returns the file's stream, or the response that says why there is none.
+ */
+async function serveDownload(request) {
+  const fail = (status, text) => new Response(request.method === 'HEAD' ? null : text, {
+    status,
+    headers: {
+      'cache-control': 'private, no-store',
+      'x-content-type-options': 'nosniff',
+    },
+  });
+  const path = new URL(request.url).searchParams.get('path');
+  if (path === null || path.length === 0) return fail(400, 'missing path');
+  if (path.includes('\0') || !isAbsolute(path)) return fail(400, 'absolute path required');
+  let info;
+  try {
+    info = await statPath(path);
+  } catch (cause) {
+    if (cause?.code === 'ENOENT' || cause?.code === 'ENOTDIR') return fail(404, 'not found');
+    if (cause?.code === 'EACCES' || cause?.code === 'EPERM') return fail(403, 'permission denied');
+    throw cause;
+  }
+  if (!info.isFile()) return fail(403, 'not a regular file');
+  const name = parse(path).base;
+  const headers = {
+    // `no-transform` keeps the Web server's gzip middleware off a response
+    // that is already a file's own bytes, so Content-Length survives and a
+    // large binary is not re-compressed on the way out.
+    'cache-control': 'private, no-store, no-transform',
+    'content-type': mimeFor(name) ?? 'application/octet-stream',
+    'content-length': String(info.size),
+    'content-disposition': contentDisposition(name),
+    'x-content-type-options': 'nosniff',
+    'content-security-policy': "sandbox; default-src 'none'",
+  };
+  if (request.method === 'HEAD') return new Response(null, { headers });
+  const stream = createReadStream(path);
+  const abort = () => stream.destroy();
+  request.signal.addEventListener('abort', abort, { once: true });
+  stream.once('close', () => request.signal.removeEventListener('abort', abort));
+  return new Response(Readable.toWeb(stream), { headers });
+}
+
+/**
  * Mark the service's methods as remotely callable.
  *
  * The descriptor is the one the protocol package writes for its own `@Remote`
@@ -906,4 +990,12 @@ export function apply(ctx) {
   const service = new HostFiles(ctx);
   service.typertRemote = Object.freeze({ service, serviceKey: NAMESPACE, namespace: NAMESPACE });
   ctx.provide(NAMESPACE, service);
+  ctx.inject(['connection'], (scope) => {
+    scope.effect(() => scope.connection.fetch.register({
+      path: DOWNLOAD_PATH,
+      methods: ['GET', 'HEAD'],
+      requestBody: 'buffered',
+      fetch: (request) => serveDownload(request),
+    }), 'host-file-explorer: download route');
+  });
 }

@@ -88,7 +88,6 @@ window.__ModuleLoader__.load({
         'label.truncated': 'Only the first part of this file is shown.',
         'label.imageFailed': 'This image could not be displayed.',
         'label.imageUnserved': 'This file holds an image, but the browser serves it by its name, so it cannot be shown here.',
-        'label.tooLarge': 'This file is larger than one download may carry.',
         'label.uploadHint': 'Uploaded files are written into the directory shown below.',
         'label.uploadTooLarge': 'This file is larger than one upload may carry.',
         'label.uploaded': 'Uploaded {count} file(s).',
@@ -178,7 +177,6 @@ window.__ModuleLoader__.load({
         'label.truncated': '仅显示了该文件的前一部分内容。',
         'label.imageFailed': '无法显示该图片。',
         'label.imageUnserved': '该文件是一张图片，但浏览器按文件名提供它，因此无法在此显示。',
-        'label.tooLarge': '该文件超过单次下载的大小上限。',
         'label.uploadHint': '上传的文件会写入下方显示的目录。',
         'label.uploadTooLarge': '该文件超过单次上传的大小上限。',
         'label.uploaded': '已上传 {count} 个文件。',
@@ -268,7 +266,6 @@ window.__ModuleLoader__.load({
         'label.truncated': '僅顯示了該檔案的前一部分內容。',
         'label.imageFailed': '無法顯示該圖片。',
         'label.imageUnserved': '該檔案是一張圖片，但瀏覽器按檔名提供它，因此無法在此顯示。',
-        'label.tooLarge': '該檔案超過單次下載的大小上限。',
         'label.uploadHint': '上傳的檔案會寫入下方顯示的目錄。',
         'label.uploadTooLarge': '該檔案超過單次上傳的大小上限。',
         'label.uploaded': '已上傳 {count} 個檔案。',
@@ -358,7 +355,6 @@ window.__ModuleLoader__.load({
         'label.truncated': 'ファイルの先頭部分のみ表示しています。',
         'label.imageFailed': 'この画像は表示できませんでした。',
         'label.imageUnserved': 'このファイルは画像ですが、ブラウザは名前で配信するため、ここでは表示できません。',
-        'label.tooLarge': 'このファイルは 1 回のダウンロードの上限を超えています。',
         'label.uploadHint': 'アップロードしたファイルは下に表示されているディレクトリに書き込まれます。',
         'label.uploadTooLarge': 'このファイルは 1 回のアップロードの上限を超えています。',
         'label.uploaded': '{count} 件のファイルをアップロードしました。',
@@ -448,7 +444,6 @@ window.__ModuleLoader__.load({
         'label.truncated': '파일의 앞부분만 표시합니다.',
         'label.imageFailed': '이 이미지를 표시할 수 없습니다.',
         'label.imageUnserved': '이 파일은 이미지이지만 브라우저가 이름으로 제공하므로 여기에서 표시할 수 없습니다.',
-        'label.tooLarge': '이 파일은 한 번의 다운로드 한도를 넘습니다.',
         'label.uploadHint': '업로드한 파일은 아래에 표시된 디렉터리에 기록됩니다.',
         'label.uploadTooLarge': '이 파일은 한 번의 업로드 한도를 넘습니다.',
         'label.uploaded': '파일 {count}개를 업로드했습니다.',
@@ -538,7 +533,6 @@ window.__ModuleLoader__.load({
         'label.truncated': 'Seule la première partie de ce fichier est affichée.',
         'label.imageFailed': 'Cette image n’a pas pu être affichée.',
         'label.imageUnserved': 'Ce fichier est une image, mais le navigateur la sert selon son nom ; elle ne peut pas être affichée ici.',
-        'label.tooLarge': 'Ce fichier dépasse la limite d’un téléchargement.',
         'label.uploadHint': 'Les fichiers téléversés sont écrits dans le dossier affiché ci-dessous.',
         'label.uploadTooLarge': 'Ce fichier dépasse la limite d’un téléversement.',
         'label.uploaded': '{count} fichier(s) téléversé(s).',
@@ -628,7 +622,6 @@ window.__ModuleLoader__.load({
         'label.truncated': 'Nur der erste Teil dieser Datei wird angezeigt.',
         'label.imageFailed': 'Dieses Bild konnte nicht angezeigt werden.',
         'label.imageUnserved': 'Diese Datei ist ein Bild, aber der Browser liefert sie nach ihrem Namen; hier kann sie nicht angezeigt werden.',
-        'label.tooLarge': 'Diese Datei ist größer als ein Download tragen darf.',
         'label.uploadHint': 'Hochgeladene Dateien werden in den unten angezeigten Ordner geschrieben.',
         'label.uploadTooLarge': 'Diese Datei ist größer als ein Upload tragen darf.',
         'label.uploaded': '{count} Datei(en) hochgeladen.',
@@ -718,7 +711,6 @@ window.__ModuleLoader__.load({
         'label.truncated': 'Solo se muestra la primera parte de este archivo.',
         'label.imageFailed': 'No se pudo mostrar esta imagen.',
         'label.imageUnserved': 'Este archivo es una imagen, pero el navegador lo sirve por su nombre, así que no puede mostrarse aquí.',
-        'label.tooLarge': 'Este archivo supera el límite de una descarga.',
         'label.uploadHint': 'Los archivos subidos se escriben en el directorio que se muestra abajo.',
         'label.uploadTooLarge': 'Este archivo supera el límite de una subida.',
         'label.uploaded': 'Se subieron {count} archivo(s).',
@@ -808,7 +800,6 @@ window.__ModuleLoader__.load({
         'label.truncated': 'Показана только первая часть файла.',
         'label.imageFailed': 'Не удалось показать это изображение.',
         'label.imageUnserved': 'Это изображение, но браузер отдаёт его по имени, поэтому здесь его показать нельзя.',
-        'label.tooLarge': 'Этот файл больше, чем может нести одна загрузка.',
         'label.uploadHint': 'Загруженные файлы записываются в каталог, показанный ниже.',
         'label.uploadTooLarge': 'Этот файл больше, чем может нести одна отправка.',
         'label.uploaded': 'Загружено файлов: {count}.',
@@ -898,7 +889,6 @@ window.__ModuleLoader__.load({
         'label.truncated': 'Apenas a primeira parte deste arquivo é exibida.',
         'label.imageFailed': 'Não foi possível exibir esta imagem.',
         'label.imageUnserved': 'Este arquivo é uma imagem, mas o navegador o serve pelo nome, então não pode ser mostrado aqui.',
-        'label.tooLarge': 'Este arquivo é maior do que um download pode carregar.',
         'label.uploadHint': 'Os arquivos enviados são gravados no diretório mostrado abaixo.',
         'label.uploadTooLarge': 'Este arquivo é maior do que um envio pode carregar.',
         'label.uploaded': '{count} arquivo(s) enviado(s).',
@@ -988,7 +978,6 @@ window.__ModuleLoader__.load({
         'label.truncated': 'È mostrata solo la prima parte di questo file.',
         'label.imageFailed': 'Non è stato possibile mostrare questa immagine.',
         'label.imageUnserved': 'Questo file è un’immagine, ma il browser lo serve in base al nome, quindi non può essere mostrato qui.',
-        'label.tooLarge': 'Questo file supera il limite di un download.',
         'label.uploadHint': 'I file caricati vengono scritti nella cartella mostrata sotto.',
         'label.uploadTooLarge': 'Questo file supera il limite di un caricamento.',
         'label.uploaded': 'Caricati {count} file.',
@@ -1078,7 +1067,6 @@ window.__ModuleLoader__.load({
         'label.truncated': 'Yalnızca bu dosyanın ilk bölümü gösteriliyor.',
         'label.imageFailed': 'Bu görsel gösterilemedi.',
         'label.imageUnserved': 'Bu dosya bir görsel, ancak tarayıcı onu adına göre sunduğu için burada gösterilemez.',
-        'label.tooLarge': 'Bu dosya tek bir indirmenin taşıyabileceğinden büyük.',
         'label.uploadHint': 'Yüklenen dosyalar aşağıda gösterilen dizine yazılır.',
         'label.uploadTooLarge': 'Bu dosya tek bir yüklemenin taşıyabileceğinden büyük.',
         'label.uploaded': '{count} dosya yüklendi.',
@@ -1727,6 +1715,25 @@ window.__ModuleLoader__.load({
       const base = document.baseURI;
       if (typeof base !== 'string' || base.length === 0) return undefined;
       return new URL(`api/file?path=${encodeURIComponent(path)}`, base).href;
+    }
+
+    /**
+     * The address one host file is downloaded from.
+     *
+     * The Harness's file route bounds one response with the attachment image
+     * limit, which would cut a large download short. The panel's Host half
+     * registers this route inside the same authenticated fence and streams
+     * the file from disk, so a download keeps its name and size regardless of
+     * the attachment limit.
+     *
+     * @param path - the absolute host path.
+     * @returns the download URL, or undefined when the page has no address base.
+     */
+    function downloadUrl(path) {
+      if (typeof document === 'undefined') return undefined;
+      const base = document.baseURI;
+      if (typeof base !== 'string' || base.length === 0) return undefined;
+      return new URL(`api/host-files/download?path=${encodeURIComponent(path)}`, base).href;
     }
 
     /**
@@ -2574,11 +2581,12 @@ window.__ModuleLoader__.load({
       /**
        * Hand one file to the browser as a download.
        *
-       * The bytes travel over the Harness's own authenticated file route, so
-       * the browser saves them under the name the listing shows.
+       * The Host streams the file from disk over its own authenticated route,
+       * so the browser saves it under the name the listing shows and the
+       * download is not bounded by the Harness's attachment byte limit.
        */
       const download = useCallback((entry) => {
-        const url = fileUrl(entry.path);
+        const url = downloadUrl(entry.path);
         if (url === undefined) return;
         const anchor = document.createElement('a');
         anchor.href = url;
@@ -2588,12 +2596,6 @@ window.__ModuleLoader__.load({
         anchor.click();
         anchor.remove();
       }, []);
-
-      /** Whether one file is larger than a single download may carry. */
-      const tooLarge = useCallback((entry) => {
-        if (maxBytes === null || typeof entry.size !== 'number') return false;
-        return entry.size > maxBytes;
-      }, [maxBytes]);
 
       const current = listing?.path ?? directory;
       const rows = listing?.entries ?? [];
@@ -3477,8 +3479,7 @@ window.__ModuleLoader__.load({
             ? h('button', {
               type: 'button',
               onClick: () => download(entry),
-              disabled: tooLarge(entry),
-              title: tooLarge(entry) ? t('label.tooLarge') : entry.name,
+              title: entry.name,
               style: {
                 padding: '3px 10px',
                 font: 'inherit',
@@ -3553,12 +3554,6 @@ window.__ModuleLoader__.load({
           ? h('div', {
             style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)' },
           }, `${t('label.detectedType')}: ${inspected.mime ?? inspected.kind}`)
-          : null,
-        selected !== null && selected.kind === 'file' && tooLarge(selected)
-          ? h('div', {
-            style: { display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
-          },
-            h('span', { style: { ...noteStyle, padding: 0 } }, `${t('label.tooLarge')} (${formatBytes(maxBytes)})`))
           : null,
         previewStatus === 'loading'
           ? h('div', { style: noteStyle }, t('state.loading'))
